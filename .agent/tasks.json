@@ -46,7 +46,7 @@
       "id": "task-3",
       "phase": 1,
       "title": "Leptos 0.7 Reference Fixture & WASM Handshake",
-      "status": "pending",
+      "status": "completed",
       "deliverables": [
         "fixtures/leptos/Cargo.toml",
         "fixtures/leptos/Trunk.toml",
@@ -60,7 +60,7 @@
       "id": "task-4",
       "phase": 1,
       "title": "CI Matrix & Conformance Reporting Badges",
-      "status": "pending",
+      "status": "completed",
       "deliverables": [
         ".github/workflows/conformance.yml",
         "scripts/generate-badges.ts"

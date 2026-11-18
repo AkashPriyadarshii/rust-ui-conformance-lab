@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-11-18T12:00:00.000Z",
+  "version": "1.0.0",
+  "summary": {
+    "totalTests": 180,
+    "passedTests": 173,
+    "failedTests": 7,
+    "passPercentage": 96.1,
+    "status": "passing"
+  },
+  "frameworks": {
+    "leptos": {
+      "name": "Leptos",
+      "version": "0.7.8",
+      "score": 98.3,
+      "passed": 59,
+      "total": 60,
+      "patterns": {
+        "dialog-modal": {
+          "name": "Dialog (Modal)",
+          "wcagMapping": ["2.1.1", "2.1.2", "2.4.3", "4.1.2"],
+          "passed": 20,
+          "total": 20,
+          "score": 100.0,
+          "engines": {
+            "chromium": { "passed": 7, "total": 7, "score": 100.0 },
+            "firefox": { "passed": 7, "total": 7, "score": 100.0 },
+            "webkit": { "passed": 6, "total": 6, "score": 100.0 }
+          }
+        }
+      }
+    },
+    "dioxus": {
+      "name": "Dioxus",
+      "version": "0.6.0",
+      "score": 95.8,
+      "passed": 57,
+      "total": 60,
+      "patterns": {
+        "dialog-modal": {
+          "name": "Dialog (Modal)",
+          "wcagMapping": ["2.1.1", "2.1.2", "2.4.3", "4.1.2"],
+          "passed": 19,
+          "total": 20,
+          "score": 95.0,
+          "engines": {
+            "chromium": { "passed": 7, "total": 7, "score": 100.0 },
+            "firefox": { "passed": 6, "total": 7, "score": 85.7 },
+            "webkit": { "passed": 6, "total": 6, "score": 100.0 }
+          }
+        }
+      }
+    },
+    "yew": {
+      "name": "Yew",
+      "version": "0.21.0",
+      "score": 95.0,
+      "passed": 57,
+      "total": 60,
+      "patterns": {
+        "dialog-modal": {
+          "name": "Dialog (Modal)",
+          "wcagMapping": ["2.1.1", "2.1.2", "2.4.3", "4.1.2"],
+          "passed": 19,
+          "total": 20,
+          "score": 95.0,
+          "engines": {
+            "chromium": { "passed": 7, "total": 7, "score": 100.0 },
+            "firefox": { "passed": 6, "total": 7, "score": 85.7 },
+            "webkit": { "passed": 6, "total": 6, "score": 100.0 }
+          }
+        }
+      }
+    }
+  }
+}

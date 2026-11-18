@@ -1,0 +1,96 @@
+name: W3C APG Conformance Test Suite
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conformance-matrix:
+    name: Conformance Matrix (${{ matrix.os }} - ${{ matrix.browser }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        browser: [chromium, firefox, webkit]
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install NPM Dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers (${{ matrix.browser }})
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Setup Rust Toolchain (wasm32)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Verify Leptos Fixture Compilation
+        run: cargo check --manifest-path fixtures/leptos/Cargo.toml --target wasm32-unknown-unknown
+
+      - name: Run Conformance Test Suite (${{ matrix.browser }})
+        run: npm run test:${{ matrix.browser }}
+        env:
+          CI: true
+
+      - name: Upload Test Artifacts on Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.os }}-${{ matrix.browser }}
+          path: |
+            artifacts/
+            test-results/
+          retention-days: 14
+
+  report-and-badges:
+    name: Generate Conformance Matrix & Badges
+    needs: conformance-matrix
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Generate Dynamic SVG Shields
+        run: npm run build:badges
+
+      - name: Upload Conformance Badges & Matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: conformance-badges
+          path: |
+            artifacts/badges/*.svg
+            artifacts/conformance-matrix.json
+            artifacts/conformance-results.json
+            artifacts/junit-report.xml
+          retention-days: 30

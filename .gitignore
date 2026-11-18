@@ -19,8 +19,10 @@ playwright-report/
 blob-report/
 artifacts/*.png
 artifacts/*.json
+!artifacts/conformance-matrix.json
 artifacts/*.xml
 !artifacts/.gitkeep
+!artifacts/badges/
 
 # Rust WASM artifacts
 Cargo.lock

@@ -10,7 +10,8 @@
     "test": "playwright test",
     "test:chromium": "playwright test --project=chromium",
     "test:firefox": "playwright test --project=firefox",
-    "test:webkit": "playwright test --project=webkit"
+    "test:webkit": "playwright test --project=webkit",
+    "build:badges": "node scripts/generate-badges.ts"
   },
   "keywords": ["rust", "wasm", "a11y", "accessibility", "conformance", "playwright", "wai-aria"],
   "author": "Akash Priyadarshi",

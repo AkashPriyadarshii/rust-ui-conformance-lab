@@ -123,7 +123,7 @@ Every published number comes from `artifacts/conformance-results.json`. `scripts
 ## Docs
 
 - [Method](https://rust-ui-conformance.vercel.app/method.html)
-- [Blueprint](docs/BLUEPRINT.md) · [Phase 0 spec](docs/PHASE-0-SPEC.md)
+- [Blueprint](docs/BLUEPRINT.md)
 - [ADR-001 declarative corpus](docs/adr/ADR-001-declarative-corpus.md) · [ADR-002 dual-mode auditing](docs/adr/ADR-002-dual-mode-accessibility-auditing.md) · [ADR-003 DOM markers](docs/adr/ADR-003-framework-agnostic-dom-markers.md)
 
 ## Contributing

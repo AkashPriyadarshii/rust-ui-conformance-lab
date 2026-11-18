@@ -1,0 +1,26 @@
+# Day-one gitignore
+*.db
+*.log
+.env
+.env.*
+!.env.example
+
+# Build artifacts & dependencies
+target/
+build/
+dist/
+out/
+node_modules/
+.cache/
+
+# Playwright & test reports
+test-results/
+playwright-report/
+blob-report/
+artifacts/*.png
+!artifacts/.gitkeep
+
+# Rust WASM artifacts
+Cargo.lock
+pkg/
+*.wasm

@@ -7,13 +7,26 @@ import type { ConformanceTestPlan } from './types.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+function resolveSchemaPath(): string {
+  const relative = path.join('schemas', 'conformance-test-plan.schema.json');
+  let dir = __dirname;
+  for (;;) {
+    const candidate = path.join(dir, relative);
+    if (fs.existsSync(candidate)) return candidate;
+    const parent = path.dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  return path.join(process.cwd(), relative);
+}
+
 let ajvInstance: Ajv | null = null;
 let validateFunction: ValidateFunction | null = null;
 
 export function getValidator(): ValidateFunction {
   if (!validateFunction) {
     ajvInstance = new Ajv({ allErrors: true, strict: false });
-    const schemaPath = path.resolve(__dirname, '../../schemas/conformance-test-plan.schema.json');
+    const schemaPath = resolveSchemaPath();
     if (!fs.existsSync(schemaPath)) {
       throw new Error(`Schema file not found at: ${schemaPath}`);
     }

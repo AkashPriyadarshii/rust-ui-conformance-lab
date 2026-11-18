@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { parseArgs } from 'node:util';
+import { fileURLToPath } from 'node:url';
 import { chromium, firefox, webkit, type BrowserType } from '@playwright/test';
 import { TestPlanInterpreter } from './runner/interpreter.js';
 import type { ConformanceTestPlan, TestCase } from './runner/types.js';
@@ -41,7 +42,30 @@ export interface CliRunOutput {
   tests: TestResultEntry[];
 }
 
-const PACKAGE_VERSION = '0.1.0';
+function findPackageRoot(start: string): string {
+  let dir = start;
+  for (;;) {
+    if (fs.existsSync(path.join(dir, 'package.json'))) return dir;
+    const parent = path.dirname(dir);
+    if (parent === dir) return start;
+    dir = parent;
+  }
+}
+
+const PACKAGE_ROOT = findPackageRoot(path.dirname(fileURLToPath(import.meta.url)));
+
+function readPackageVersion(): string {
+  try {
+    const raw = fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf-8');
+    const version = (JSON.parse(raw) as { version?: string }).version;
+    return version ?? '0.0.0';
+  } catch {
+    return '0.0.0';
+  }
+}
+
+const PACKAGE_VERSION = readPackageVersion();
+const CORPUS_DIR = path.join(PACKAGE_ROOT, 'corpus');
 
 export function printHelp(): void {
   console.log(`
@@ -70,9 +94,9 @@ Examples:
 }
 
 export function listAvailablePatterns(): void {
-  const corpusDir = path.resolve(process.cwd(), 'corpus');
+  const corpusDir = CORPUS_DIR;
   if (!fs.existsSync(corpusDir)) {
-    console.error('No corpus directory found in current working directory.');
+    console.error(`Error: bundled corpus not found at ${corpusDir}. Reinstall the package.`);
     return;
   }
 
@@ -95,15 +119,21 @@ export function resolvePatternPlanPath(patternArg: string): string {
     return path.resolve(patternArg);
   }
 
-  // 2. Relative to corpus directory
-  const corpusDir = path.resolve(process.cwd(), 'corpus');
-  const directCorpus = path.join(corpusDir, `${patternArg}.json`);
+  // 2. Bundled corpus shipped with the package
+  const directCorpus = path.join(CORPUS_DIR, `${patternArg}.json`);
   if (fs.existsSync(directCorpus)) {
     return directCorpus;
   }
 
-  // 3. Scan corpus files for matching patternId
-  if (fs.existsSync(corpusDir)) {
+  // 3. corpus/ inside the current working directory
+  const localCorpus = path.resolve(process.cwd(), 'corpus', `${patternArg}.json`);
+  if (fs.existsSync(localCorpus)) {
+    return localCorpus;
+  }
+
+  // 4. Scan bundled and local corpus files for a matching patternId
+  for (const corpusDir of [CORPUS_DIR, path.resolve(process.cwd(), 'corpus')]) {
+    if (!fs.existsSync(corpusDir)) continue;
     const files = fs.readdirSync(corpusDir).filter((f) => f.endsWith('.json'));
     for (const file of files) {
       const fullPath = path.join(corpusDir, file);
@@ -142,23 +172,40 @@ export function getBrowserEngine(engineName: string): BrowserType {
 }
 
 export async function runCli(args: string[] = process.argv.slice(2)): Promise<number> {
-  const { values } = parseArgs({
+  const wantsJson = args.includes('--format') && args.includes('json');
+
+  const fail = (message: string, code: number): number => {
+    if (wantsJson) {
+      console.log(JSON.stringify({ error: message, passed: false }));
+    } else {
+      console.error(`Error: ${message}`);
+    }
+    return code;
+  };
+
+  let values: ReturnType<typeof parseArgs>['values'];
+  try {
+    ({ values } = parseArgs({
     args,
     options: {
-      url: { type: 'string', short: 'u' },
-      pattern: { type: 'string', short: 'p' },
-      browser: { type: 'string', short: 'b', default: 'chromium' },
-      timeout: { type: 'string', short: 't', default: '15000' },
-      format: { type: 'string', short: 'f', default: 'pretty' },
-      headless: { type: 'boolean', default: true },
-      'no-headless': { type: 'boolean' },
-      'list-patterns': { type: 'boolean' },
-      help: { type: 'boolean', short: 'h' },
-      version: { type: 'boolean', short: 'v' },
+        url: { type: 'string', short: 'u' },
+        pattern: { type: 'string', short: 'p' },
+        browser: { type: 'string', short: 'b', default: 'chromium' },
+        timeout: { type: 'string', short: 't', default: '15000' },
+        format: { type: 'string', short: 'f', default: 'pretty' },
+        headless: { type: 'boolean', default: true },
+        'no-headless': { type: 'boolean' },
+        'list-patterns': { type: 'boolean' },
+        help: { type: 'boolean', short: 'h' },
+        version: { type: 'boolean', short: 'v' },
     },
-    strict: false,
-    allowPositionals: true,
-  });
+      strict: true,
+      allowPositionals: true,
+    }));
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err);
+    return fail(`${message}. Run "ruic --help" for usage.`, 2);
+  }
 
   if (values.version) {
     console.log(`rust-ui-conformance v${PACKAGE_VERSION}`);
@@ -179,15 +226,22 @@ export async function runCli(args: string[] = process.argv.slice(2)): Promise<nu
   const pattern = typeof values.pattern === 'string' ? values.pattern : undefined;
 
   if (!url || !pattern) {
-    console.error('Error: Both --url and --pattern arguments are required.\n');
+    console.error('Error: both --url and --pattern are required.\n');
     printHelp();
-    return 1;
+    return 2;
   }
 
   const browserName = typeof values.browser === 'string' ? values.browser.toLowerCase() : 'chromium';
-  const timeoutMs = parseInt(typeof values.timeout === 'string' ? values.timeout : '15000', 10);
+  const timeoutMs = Number.parseInt(typeof values.timeout === 'string' ? values.timeout : '15000', 10);
+  if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
+    return fail(`Invalid --timeout "${String(values.timeout)}": pass a positive number of milliseconds.`, 2);
+  }
   const isHeadless = Boolean(values['no-headless'] ? false : (values.headless ?? true));
-  const format = (typeof values.format === 'string' ? values.format.toLowerCase() : 'pretty') === 'json' ? 'json' : 'pretty';
+  const rawFormat = (typeof values.format === 'string' ? values.format.toLowerCase() : 'pretty');
+  if (rawFormat !== 'pretty' && rawFormat !== 'json') {
+    return fail(`Invalid --format "${rawFormat}": use pretty or json.`, 2);
+  }
+  const format = rawFormat;
 
   let planPath: string;
   try {
@@ -215,9 +269,15 @@ export async function runCli(args: string[] = process.argv.slice(2)): Promise<nu
     return 1;
   }
 
-  const interpreter = new TestPlanInterpreter(planPath, {
-    readyTimeoutMs: timeoutMs,
-  });
+  let interpreter: TestPlanInterpreter;
+  try {
+    interpreter = new TestPlanInterpreter(planPath, {
+      readyTimeoutMs: timeoutMs,
+    });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err);
+    return fail(`Cannot load plan "${planPath}": ${message}`, 2);
+  }
 
   const startTime = Date.now();
   const testResults: TestResultEntry[] = [];
@@ -233,7 +293,14 @@ export async function runCli(args: string[] = process.argv.slice(2)): Promise<nu
     console.log(`Executing ${interpreter.plan.tests.length} conformance test sequence(s)...\n`);
   }
 
-  let browserInstance = null;
+  let browserInstance: Awaited<ReturnType<BrowserType['launch']>> | null = null;
+  const closeOnSignal = async (signal: string) => {
+    if (browserInstance) await browserInstance.close().catch(() => undefined);
+    console.error(`\nInterrupted (${signal}).`);
+    process.exit(130);
+  };
+  process.once('SIGINT', () => void closeOnSignal('SIGINT'));
+  process.once('SIGTERM', () => void closeOnSignal('SIGTERM'));
   try {
     browserInstance = await browserEngine.launch({ headless: isHeadless });
     const context = await browserInstance.newContext();

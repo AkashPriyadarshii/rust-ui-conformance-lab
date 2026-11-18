@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
-  testDir: './tests',
+  testDir: './tests/conformance',
   timeout: 30_000,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,

@@ -544,7 +544,7 @@ matrix.json    →  report, badges, PR summary</code></pre>
             <dt>Does the suite test compiled WebAssembly builds?</dt>
             <dd>Not yet. The browser suite drives HTML stubs that mirror each pattern. The Rust fixtures compile for wasm32-unknown-unknown in CI, and linking a served build into the browser run is the next step.</dd>
             <dt>Which browsers are covered?</dt>
-            <dd>The runner supports chromium, firefox and webkit. A report is only green for the engines it actually ran, and the run line names them.</dd>
+            <dd>Chromium and Firefox are the pass bar. WebKit runs are informational: Safari’s default keyboard behavior does not tab to links, so focus-trap plans reach different elements there. A report is only green for the engines it actually ran.</dd>
             <dt>Where do the numbers come from?</dt>
             <dd>From artifacts/conformance-results.json, written by Playwright, and extracted into a matrix by scripts/extract-matrix.ts. The page, the badges and the PR summary all read that one matrix.</dd>
           </dl>
@@ -636,6 +636,7 @@ function llms(matrix: Matrix): string {
     '- The browser suite drives HTML stubs, not compiled WASM bundles. Fixtures compile for wasm32-unknown-unknown in CI; linking a served build into the browser run is next.',
     '- Patterns without a fixture in a crate are not scored for that crate.',
     '- Automated checks do not replace a manual screen reader pass. A green run is evidence, not a certificate.',
+    '- Chromium and Firefox are the pass bar. WebKit runs are informational because Safari does not tab to links by default.',
     '',
     '## Patterns',
     '',

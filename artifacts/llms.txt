@@ -24,6 +24,7 @@ Last run: 41/41 checks passed, 0 failed. Engines configured: chromium, firefox, 
 - The browser suite drives HTML stubs, not compiled WASM bundles. Fixtures compile for wasm32-unknown-unknown in CI; linking a served build into the browser run is next.
 - Patterns without a fixture in a crate are not scored for that crate.
 - Automated checks do not replace a manual screen reader pass. A green run is evidence, not a certificate.
+- Chromium and Firefox are the pass bar. WebKit runs are informational because Safari does not tab to links by default.
 
 ## Patterns
 

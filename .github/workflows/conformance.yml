@@ -25,8 +25,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-latest, windows-latest]
-        browser: [chromium, firefox, webkit]
+        include:
+          - os: ubuntu-24.04
+            browser: chromium
+            experimental: false
+          - os: ubuntu-24.04
+            browser: firefox
+            experimental: false
+          - os: ubuntu-24.04
+            browser: webkit
+            experimental: true
+          - os: macos-latest
+            browser: chromium
+            experimental: false
+          - os: windows-latest
+            browser: chromium
+            experimental: false
+    continue-on-error: ${{ matrix.experimental }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

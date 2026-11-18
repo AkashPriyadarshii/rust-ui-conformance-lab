@@ -1,0 +1,150 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ConformanceTestPlan",
+  "description": "Declarative W3C WAI-ARIA Authoring Practices Guide (APG) conformance test plan schema",
+  "type": "object",
+  "required": [
+    "patternId",
+    "version",
+    "title",
+    "w3cSpec",
+    "wcagCriteria",
+    "fixtures",
+    "tests"
+  ],
+  "properties": {
+    "patternId": {
+      "type": "string",
+      "enum": [
+        "dialog-modal",
+        "combobox-autocomplete",
+        "tabs-automatic",
+        "tabs-manual",
+        "menu-actions",
+        "treeview-navigation"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "w3cSpec": {
+      "type": "string",
+      "format": "uri"
+    },
+    "wcagCriteria": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["2.1.1", "2.1.2", "2.4.3", "4.1.2", "1.4.3"]
+      }
+    },
+    "fixtures": {
+      "type": "object",
+      "required": ["route", "rootRole", "selectors"],
+      "properties": {
+        "route": {
+          "type": "string"
+        },
+        "rootRole": {
+          "type": "string"
+        },
+        "selectors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["testId", "title", "sequence"],
+        "properties": {
+          "testId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "wcagMapping": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sequence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["step", "action", "expected"],
+              "properties": {
+                "step": {
+                  "type": "integer"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "object",
+                  "required": ["type"],
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": ["click", "key_press", "focus", "type_text", "wait"]
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "expected": {
+                  "type": "object",
+                  "properties": {
+                    "focus": {
+                      "type": "string"
+                    },
+                    "visible": {
+                      "type": "string"
+                    },
+                    "hidden": {
+                      "type": "string"
+                    },
+                    "attributes": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "targetForAttributes": {
+                      "type": "string"
+                    },
+                    "inertAncestors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "axeAudit": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Compliant Modal Dialog - APG Conformance Stub</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px;
+      margin: 0;
+      color: #111827;
+      background: #f9fafb;
+    }
+    .btn {
+      padding: 8px 16px;
+      font-size: 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+    .btn:focus, input:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+    [data-conformance-role="backdrop"] {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+    }
+    [data-conformance-role="dialog"] {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      width: 320px;
+    }
+    .form-group {
+      margin: 16px 0;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 8px 12px;
+      box-sizing: border-box;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div id="conformance-root" data-conformance-ready="true">
+    <main id="background-content">
+      <h1>Compliant W3C APG Modal Dialog</h1>
+      <p>Demonstrating focus trapping, inert background, and focus restoration.</p>
+      <button
+        type="button"
+        class="btn"
+        data-conformance-role="trigger"
+        id="dialog-trigger"
+        aria-haspopup="dialog"
+      >
+        Open Dialog
+      </button>
+      <button type="button" class="btn" id="background-sibling-btn">Background Sibling Action</button>
+    </main>
+
+    <div data-conformance-role="backdrop"></div>
+
+    <div
+      data-conformance-role="dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="compliant-dialog-title"
+      tabindex="-1"
+    >
+      <h2 id="compliant-dialog-title" style="margin-top: 0;">User Profile Details</h2>
+      <div class="form-group">
+        <label for="username-field">Username</label>
+        <input
+          type="text"
+          id="username-field"
+          data-conformance-role="first-field"
+          autocomplete="off"
+        />
+      </div>
+      <div>
+        <button
+          type="button"
+          class="btn"
+          data-conformance-role="close"
+          id="dialog-close-btn"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const trigger = document.getElementById('dialog-trigger');
+      const dialog = document.querySelector('[data-conformance-role="dialog"]');
+      const backdrop = document.querySelector('[data-conformance-role="backdrop"]');
+      const firstField = document.getElementById('username-field');
+      const closeBtn = document.getElementById('dialog-close-btn');
+      const background = document.getElementById('background-content');
+
+      let previouslyFocusedElement = null;
+
+      function openDialog() {
+        previouslyFocusedElement = document.activeElement;
+
+        dialog.style.display = 'block';
+        backdrop.style.display = 'block';
+
+        // Inert background
+        background.setAttribute('inert', '');
+        background.setAttribute('aria-hidden', 'true');
+
+        // Move focus into the first focusable element
+        firstField.focus();
+      }
+
+      function closeDialog() {
+        dialog.style.display = 'none';
+        backdrop.style.display = 'none';
+
+        // Restore background accessibility
+        background.removeAttribute('inert');
+        background.removeAttribute('aria-hidden');
+
+        // Restore focus
+        if (previouslyFocusedElement && typeof previouslyFocusedElement.focus === 'function') {
+          previouslyFocusedElement.focus();
+        }
+      }
+
+      trigger.addEventListener('click', openDialog);
+      closeBtn.addEventListener('click', closeDialog);
+
+      // Keydown trap & Escape handler
+      window.addEventListener('keydown', function (e) {
+        if (dialog.style.display !== 'block') return;
+
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeDialog();
+          return;
+        }
+
+        if (e.key === 'Tab') {
+          const focusable = [firstField, closeBtn];
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (e.shiftKey) {
+            if (document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else {
+            if (document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

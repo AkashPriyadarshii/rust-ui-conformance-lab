@@ -18,6 +18,8 @@ test-results/
 playwright-report/
 blob-report/
 artifacts/*.png
+artifacts/*.json
+artifacts/*.xml
 !artifacts/.gitkeep
 
 # Rust WASM artifacts

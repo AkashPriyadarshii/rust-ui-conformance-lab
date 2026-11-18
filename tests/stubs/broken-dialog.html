@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Broken Dialog - TDD Negative Stub</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    .dialog { display: none; border: 2px solid red; padding: 20px; background: #fff; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div id="conformance-root" data-conformance-ready="true">
+    <div id="main-content">
+      <h1>Negative Stub: Broken Dialog</h1>
+      <p>This dialog opens, but does NOT trap focus, does NOT set background inert, and does NOT restore focus.</p>
+      <button type="button" data-conformance-role="trigger" id="open-btn">Open Broken Dialog</button>
+      <button type="button" id="outside-interactive">Outside Background Button</button>
+    </div>
+
+    <div data-conformance-role="backdrop" style="display:none;"></div>
+    <div
+      data-conformance-role="dialog"
+      class="dialog"
+      role="dialog"
+      aria-modal="true"
+    >
+      <h2>Broken Dialog Content</h2>
+      <div>
+        <label for="broken-input">First Field:</label>
+        <input type="text" id="broken-input" data-conformance-role="first-field" />
+      </div>
+      <div>
+        <!-- Notice: no focus trap, so tabbing from this close button will escape to body -->
+        <button type="button" data-conformance-role="close" id="close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const trigger = document.getElementById('open-btn');
+    const dialog = document.querySelector('[data-conformance-role="dialog"]');
+    const backdrop = document.querySelector('[data-conformance-role="backdrop"]');
+    const firstField = document.getElementById('broken-input');
+    const closeBtn = document.getElementById('close-btn');
+
+    trigger.addEventListener('click', () => {
+      dialog.style.display = 'block';
+      backdrop.style.display = 'block';
+      firstField.focus();
+      // INTENTIONALLY BROKEN:
+      // 1. Background elements (#main-content, #outside-interactive) are NOT inert or aria-hidden.
+      // 2. No Tab keydown trap is attached.
+      // 3. No Escape key handler or focus restoration to trigger.
+    });
+
+    closeBtn.addEventListener('click', () => {
+      dialog.style.display = 'none';
+      backdrop.style.display = 'none';
+      // INTENTIONALLY BROKEN: does not restore focus to trigger
+    });
+  </script>
+</body>
+</html>

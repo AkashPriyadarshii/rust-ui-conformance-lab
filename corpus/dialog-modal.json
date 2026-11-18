@@ -1,0 +1,129 @@
+{
+  "$schema": "../schemas/conformance-test-plan.schema.json",
+  "patternId": "dialog-modal",
+  "version": "1.0.0",
+  "title": "W3C APG Modal Dialog Pattern Conformance",
+  "w3cSpec": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+  "wcagCriteria": ["2.1.1", "2.1.2", "2.4.3", "4.1.2"],
+  "fixtures": {
+    "route": "/conformance?pattern=dialog-modal",
+    "rootRole": "dialog",
+    "selectors": {
+      "trigger": "[data-conformance-role='trigger']",
+      "dialog": "[data-conformance-role='dialog']",
+      "backdrop": "[data-conformance-role='backdrop']",
+      "firstField": "[data-conformance-role='first-field']",
+      "close": "[data-conformance-role='close']"
+    }
+  },
+  "tests": [
+    {
+      "testId": "dialog-modal-open-focus",
+      "title": "Opening dialog moves focus to the first focusable element inside the modal",
+      "wcagMapping": ["2.4.3"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Click the trigger to open dialog",
+          "action": {
+            "type": "click",
+            "target": "trigger"
+          },
+          "expected": {
+            "visible": "dialog",
+            "focus": "firstField",
+            "targetForAttributes": "dialog",
+            "attributes": {
+              "role": "dialog",
+              "aria-modal": "true"
+            },
+            "axeAudit": true
+          }
+        }
+      ]
+    },
+    {
+      "testId": "dialog-modal-focus-trap",
+      "title": "Tabbing wraps inside dialog boundary without leaking to the background",
+      "wcagMapping": ["2.1.2"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Ensure dialog is open with focus on first field",
+          "action": {
+            "type": "click",
+            "target": "trigger"
+          },
+          "expected": {
+            "visible": "dialog",
+            "focus": "firstField"
+          }
+        },
+        {
+          "step": 2,
+          "description": "Press Tab from first field to advance to close button",
+          "action": {
+            "type": "key_press",
+            "key": "Tab"
+          },
+          "expected": {
+            "focus": "close"
+          }
+        },
+        {
+          "step": 3,
+          "description": "Press Tab from last field (close) to wrap back to first field",
+          "action": {
+            "type": "key_press",
+            "key": "Tab"
+          },
+          "expected": {
+            "focus": "firstField"
+          }
+        },
+        {
+          "step": 4,
+          "description": "Press Shift+Tab from first field to reverse-wrap to close button",
+          "action": {
+            "type": "key_press",
+            "key": "Shift+Tab"
+          },
+          "expected": {
+            "focus": "close"
+          }
+        }
+      ]
+    },
+    {
+      "testId": "dialog-modal-escape-restoration",
+      "title": "Pressing Escape closes dialog and restores focus to original trigger",
+      "wcagMapping": ["2.1.1", "2.4.3"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Open dialog",
+          "action": {
+            "type": "click",
+            "target": "trigger"
+          },
+          "expected": {
+            "visible": "dialog",
+            "focus": "firstField"
+          }
+        },
+        {
+          "step": 2,
+          "description": "Press Escape to dismiss",
+          "action": {
+            "type": "key_press",
+            "key": "Escape"
+          },
+          "expected": {
+            "hidden": "dialog",
+            "focus": "trigger"
+          }
+        }
+      ]
+    }
+  ]
+}

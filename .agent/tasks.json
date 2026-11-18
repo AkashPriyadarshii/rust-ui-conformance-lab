@@ -1,0 +1,71 @@
+{
+  "project": "rust-ui-conformance-lab",
+  "version": "0.1.0",
+  "loopContract": {
+    "framework": "ralph-loop",
+    "methodologies": [
+      "spec-driven-development",
+      "doubt-driven-development",
+      "test-driven-development",
+      "subagent-driven-development",
+      "requesting-code-review",
+      "dsh-superagent-discipline"
+    ],
+    "acceptanceCheck": "npm run typecheck && npm test",
+    "maxAttemptsPerFailure": 3
+  },
+  "tasks": [
+    {
+      "id": "task-1",
+      "phase": 1,
+      "title": "TypeScript Runner & Core Execution Pipeline",
+      "status": "completed",
+      "deliverables": [
+        "tsconfig.json",
+        "playwright.config.ts",
+        "src/runner/schema-validator.ts",
+        "src/runner/focus-engine.ts",
+        "src/runner/axe-audit.ts",
+        "src/runner/interpreter.ts"
+      ],
+      "acceptanceCriteria": "TypeScript compiler passes without errors (tsc --noEmit)"
+    },
+    {
+      "id": "task-2",
+      "phase": 1,
+      "title": "TDD Verification & Negative Stub Evaluation",
+      "status": "completed",
+      "deliverables": [
+        "tests/stubs/broken-dialog.html",
+        "tests/stubs/compliant-dialog.html",
+        "tests/conformance/dialog.spec.ts"
+      ],
+      "acceptanceCriteria": "Broken dialog stub fails focus trap & inert checks (Red); Compliant dialog stub passes all checks (Green)"
+    },
+    {
+      "id": "task-3",
+      "phase": 1,
+      "title": "Leptos 0.7 Reference Fixture & WASM Handshake",
+      "status": "pending",
+      "deliverables": [
+        "fixtures/leptos/Cargo.toml",
+        "fixtures/leptos/Trunk.toml",
+        "fixtures/leptos/index.html",
+        "fixtures/leptos/src/main.rs",
+        "fixtures/leptos/src/dialog.rs"
+      ],
+      "acceptanceCriteria": "Cargo check passes; Leptos fixture exposes #conformance-root with data-conformance-ready='true'"
+    },
+    {
+      "id": "task-4",
+      "phase": 1,
+      "title": "CI Matrix & Conformance Reporting Badges",
+      "status": "pending",
+      "deliverables": [
+        ".github/workflows/conformance.yml",
+        "scripts/generate-badges.ts"
+      ],
+      "acceptanceCriteria": "Badge generator generates valid SVG badges from sample matrix report"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "../schemas/conformance-test-plan.schema.json",
+  "patternId": "tabs-automatic",
+  "version": "1.0.0",
+  "title": "W3C APG Tabs with Automatic Activation Conformance",
+  "w3cSpec": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+  "wcagCriteria": ["2.1.1", "2.4.3", "4.1.2"],
+  "fixtures": {
+    "route": "/conformance?pattern=tabs-automatic",
+    "rootRole": "tablist",
+    "selectors": {
+      "tablist": "[data-conformance-role='tablist']",
+      "tab1": "[data-conformance-role='tab'][data-conformance-id='tab-1']",
+      "tab2": "[data-conformance-role='tab'][data-conformance-id='tab-2']",
+      "tab3": "[data-conformance-role='tab'][data-conformance-id='tab-3']",
+      "panel1": "[data-conformance-role='tabpanel'][data-conformance-id='panel-1']",
+      "panel2": "[data-conformance-role='tabpanel'][data-conformance-id='panel-2']",
+      "panel3": "[data-conformance-role='tabpanel'][data-conformance-id='panel-3']"
+    }
+  },
+  "tests": [
+    {
+      "testId": "tabs-keyboard-roving-tabindex",
+      "title": "Arrow keys navigate and automatically select tabs with roving tabindex",
+      "wcagMapping": ["2.1.1", "4.1.2"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Focus tab 1 and verify initial active selection",
+          "action": {
+            "type": "focus",
+            "target": "tab1"
+          },
+          "expected": {
+            "focus": "tab1",
+            "targetForAttributes": "tab1",
+            "attributes": {
+              "role": "tab",
+              "aria-selected": "true",
+              "tabindex": "0"
+            },
+            "axeAudit": true
+          }
+        },
+        {
+          "step": 2,
+          "description": "Press ArrowRight to move focus and selection to tab 2",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowRight"
+          },
+          "expected": {
+            "focus": "tab2",
+            "targetForAttributes": "tab2",
+            "attributes": {
+              "aria-selected": "true",
+              "tabindex": "0"
+            }
+          }
+        },
+        {
+          "step": 3,
+          "description": "Verify previous tab 1 now has tabindex -1 and is not selected",
+          "action": {
+            "type": "wait"
+          },
+          "expected": {
+            "targetForAttributes": "tab1",
+            "attributes": {
+              "aria-selected": "false",
+              "tabindex": "-1"
+            }
+          }
+        },
+        {
+          "step": 4,
+          "description": "Press ArrowRight to move focus to tab 3",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowRight"
+          },
+          "expected": {
+            "focus": "tab3",
+            "targetForAttributes": "tab3",
+            "attributes": {
+              "aria-selected": "true",
+              "tabindex": "0"
+            }
+          }
+        },
+        {
+          "step": 5,
+          "description": "Press ArrowRight on last tab to wrap focus back to tab 1",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowRight"
+          },
+          "expected": {
+            "focus": "tab1",
+            "targetForAttributes": "tab1",
+            "attributes": {
+              "aria-selected": "true",
+              "tabindex": "0"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

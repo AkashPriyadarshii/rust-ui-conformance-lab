@@ -1,0 +1,25 @@
+{
+  "name": "rust-ui-conformance-lab",
+  "version": "0.1.0",
+  "description": "Shared W3C APG & WCAG conformance test runner for Rust WebAssembly UI frameworks",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit"
+  },
+  "keywords": ["rust", "wasm", "a11y", "accessibility", "conformance", "playwright", "wai-aria"],
+  "author": "Akash Priyadarshi",
+  "license": "MIT",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "1.50.0",
+    "@types/node": "^22.10.1",
+    "ajv": "^8.17.1",
+    "typescript": "^5.7.2"
+  }
+}

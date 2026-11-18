@@ -176,6 +176,44 @@
         ".github/workflows/pages.yml"
       ],
       "acceptanceCriteria": "Automated workflow deploys artifacts/ dashboard and badges to GitHub Pages on release/push"
+    },
+    {
+      "id": "task-14",
+      "phase": 5,
+      "title": "Native Rust WASM Tabs Implementation & Query Routing",
+      "status": "completed",
+      "deliverables": [
+        "fixtures/leptos/src/tabs.rs",
+        "fixtures/leptos/src/main.rs",
+        "fixtures/dioxus/src/tabs.rs",
+        "fixtures/dioxus/src/main.rs",
+        "fixtures/yew/src/tabs.rs",
+        "fixtures/yew/src/main.rs"
+      ],
+      "acceptanceCriteria": "All 3 Rust fixtures implement APG Tabs with roving tabindex and query param pattern routing"
+    },
+    {
+      "id": "task-15",
+      "phase": 5,
+      "title": "Tree View and Accordion W3C APG Specifications",
+      "status": "completed",
+      "deliverables": [
+        "corpus/treeview-navigation.json",
+        "corpus/accordion.json"
+      ],
+      "acceptanceCriteria": "Declarative JSON test plans validate strictly against conformance-test-plan.schema.json"
+    },
+    {
+      "id": "task-16",
+      "phase": 5,
+      "title": "PR Conformance Reporting & Packaging Pipeline",
+      "status": "completed",
+      "deliverables": [
+        ".github/workflows/conformance.yml",
+        "package.json",
+        "artifacts/index.html"
+      ],
+      "acceptanceCriteria": "CI reports markdown scorecard on PRs; package.json ready for distribution; dashboard regenerated"
     }
   ]
 }

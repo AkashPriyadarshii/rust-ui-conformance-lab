@@ -1,0 +1,151 @@
+{
+  "$schema": "../schemas/conformance-test-plan.schema.json",
+  "patternId": "accordion",
+  "version": "1.0.0",
+  "title": "W3C APG Accordion Conformance",
+  "w3cSpec": "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/",
+  "wcagCriteria": ["2.1.1", "2.4.3", "4.1.2"],
+  "fixtures": {
+    "route": "/conformance?pattern=accordion",
+    "rootRole": "region",
+    "selectors": {
+      "header1": "[data-conformance-role='accordion-header'][data-conformance-id='header-1']",
+      "header2": "[data-conformance-role='accordion-header'][data-conformance-id='header-2']",
+      "header3": "[data-conformance-role='accordion-header'][data-conformance-id='header-3']",
+      "panel1": "[data-conformance-role='accordion-panel'][data-conformance-id='panel-1']",
+      "panel2": "[data-conformance-role='accordion-panel'][data-conformance-id='panel-2']",
+      "panel3": "[data-conformance-role='accordion-panel'][data-conformance-id='panel-3']"
+    }
+  },
+  "tests": [
+    {
+      "testId": "accordion-toggle-expansion",
+      "title": "Enter and Space keys toggle panel expansion and collapse",
+      "wcagMapping": ["2.1.1", "4.1.2"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Focus first accordion header and verify collapsed state",
+          "action": {
+            "type": "focus",
+            "target": "header1"
+          },
+          "expected": {
+            "focus": "header1",
+            "hidden": "panel1",
+            "targetForAttributes": "header1",
+            "attributes": {
+              "aria-expanded": "false"
+            },
+            "axeAudit": true
+          }
+        },
+        {
+          "step": 2,
+          "description": "Press Enter to expand first panel",
+          "action": {
+            "type": "key_press",
+            "key": "Enter"
+          },
+          "expected": {
+            "focus": "header1",
+            "visible": "panel1",
+            "targetForAttributes": "header1",
+            "attributes": {
+              "aria-expanded": "true"
+            }
+          }
+        },
+        {
+          "step": 3,
+          "description": "Press Space to collapse first panel back",
+          "action": {
+            "type": "key_press",
+            "key": "Space"
+          },
+          "expected": {
+            "focus": "header1",
+            "hidden": "panel1",
+            "targetForAttributes": "header1",
+            "attributes": {
+              "aria-expanded": "false"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "testId": "accordion-keyboard-traversal",
+      "title": "Arrow keys, Home, and End navigate across accordion headers",
+      "wcagMapping": ["2.1.1", "2.4.3"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Focus first header",
+          "action": {
+            "type": "focus",
+            "target": "header1"
+          },
+          "expected": {
+            "focus": "header1"
+          }
+        },
+        {
+          "step": 2,
+          "description": "Press ArrowDown to move focus to second header",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowDown"
+          },
+          "expected": {
+            "focus": "header2"
+          }
+        },
+        {
+          "step": 3,
+          "description": "Press ArrowDown to move focus to third header",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowDown"
+          },
+          "expected": {
+            "focus": "header3"
+          }
+        },
+        {
+          "step": 4,
+          "description": "Press ArrowUp to move focus back to second header",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowUp"
+          },
+          "expected": {
+            "focus": "header2"
+          }
+        },
+        {
+          "step": 5,
+          "description": "Press Home to jump focus to first header",
+          "action": {
+            "type": "key_press",
+            "key": "Home"
+          },
+          "expected": {
+            "focus": "header1"
+          }
+        },
+        {
+          "step": 6,
+          "description": "Press End to jump focus to last header",
+          "action": {
+            "type": "key_press",
+            "key": "End"
+          },
+          "expected": {
+            "focus": "header3"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 # Rust UI Conformance Lab
 
-[![APG conformance](artifacts/badges/conformance-summary.svg)](https://akashpriyadarshii.github.io/rust-ui-conformance-lab/)
+[![APG conformance](artifacts/badges/conformance-summary.svg)](https://rust-ui-conformance.vercel.app/)
 [![W3C APG 1.2](https://img.shields.io/badge/W3C%20APG-1.2-lightgrey.svg)](https://www.w3.org/WAI/ARIA/apg/)
 [![WCAG 2.1 AA](https://img.shields.io/badge/WCAG-2.1%20AA-lightgrey.svg)](https://www.w3.org/TR/WCAG21/)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
 Keyboard and screen-reader behaviour tests for Rust WebAssembly UI components. Point it at a Leptos, Dioxus or Yew app that is already running and it replays a W3C APG interaction plan step by step: focus targets, focus traps, Escape handling, ARIA state, then an axe WCAG 2.1 A/AA scan at each step. Failures name the step, not the file.
 
-**[Read the latest run →](https://akashpriyadarshii.github.io/rust-ui-conformance-lab/)** · **[How the numbers are produced →](https://akashpriyadarshii.github.io/rust-ui-conformance-lab/method.html)**
+**[Read the latest run →](https://rust-ui-conformance.vercel.app/)** · **[How the numbers are produced →](https://rust-ui-conformance.vercel.app/method.html)**
 
 ## Quickstart
 
@@ -82,7 +82,7 @@ The report in `artifacts/` is generated: `scripts/extract-matrix.ts` reads the P
 
 ## Docs
 
-- [Method](https://akashpriyadarshii.github.io/rust-ui-conformance-lab/method.html)
+- [Method](https://rust-ui-conformance.vercel.app/method.html)
 - [Blueprint](docs/BLUEPRINT.md) · [Phase 0 spec](docs/PHASE-0-SPEC.md)
 - [ADR-001 declarative corpus](docs/adr/ADR-001-declarative-corpus.md) · [ADR-002 dual-mode auditing](docs/adr/ADR-002-dual-mode-accessibility-auditing.md) · [ADR-003 DOM markers](docs/adr/ADR-003-framework-agnostic-dom-markers.md)
 

@@ -1,0 +1,160 @@
+{
+  "$schema": "../schemas/conformance-test-plan.schema.json",
+  "patternId": "treeview-navigation",
+  "version": "1.0.0",
+  "title": "W3C APG Tree View Navigation & Expansion Conformance",
+  "w3cSpec": "https://www.w3.org/WAI/ARIA/apg/patterns/treeview/",
+  "wcagCriteria": ["2.1.1", "2.4.3", "4.1.2"],
+  "fixtures": {
+    "route": "/conformance?pattern=treeview-navigation",
+    "rootRole": "tree",
+    "selectors": {
+      "tree": "[data-conformance-role='tree']",
+      "node1": "[data-conformance-role='treeitem'][data-conformance-id='node-projects']",
+      "node1_child1": "[data-conformance-role='treeitem'][data-conformance-id='node-rust']",
+      "node1_child2": "[data-conformance-role='treeitem'][data-conformance-id='node-wasm']",
+      "node2": "[data-conformance-role='treeitem'][data-conformance-id='node-docs']",
+      "node3": "[data-conformance-role='treeitem'][data-conformance-id='node-settings']"
+    }
+  },
+  "tests": [
+    {
+      "testId": "treeview-expansion-and-traversal",
+      "title": "ArrowRight expands node and descends to child, ArrowLeft collapses or ascends",
+      "wcagMapping": ["2.1.1", "4.1.2"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Focus root parent node and verify initial collapsed state with roving tabindex 0",
+          "action": {
+            "type": "focus",
+            "target": "node1"
+          },
+          "expected": {
+            "focus": "node1",
+            "targetForAttributes": "node1",
+            "attributes": {
+              "role": "treeitem",
+              "aria-expanded": "false",
+              "tabindex": "0"
+            },
+            "axeAudit": true
+          }
+        },
+        {
+          "step": 2,
+          "description": "Press ArrowRight to expand collapsed node without moving focus",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowRight"
+          },
+          "expected": {
+            "focus": "node1",
+            "targetForAttributes": "node1",
+            "attributes": {
+              "aria-expanded": "true"
+            }
+          }
+        },
+        {
+          "step": 3,
+          "description": "Press ArrowRight on expanded parent to descend focus to first child",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowRight"
+          },
+          "expected": {
+            "focus": "node1_child1",
+            "targetForAttributes": "node1_child1",
+            "attributes": {
+              "role": "treeitem",
+              "tabindex": "0"
+            }
+          }
+        },
+        {
+          "step": 4,
+          "description": "Press ArrowLeft on child node to ascend focus back to parent",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowLeft"
+          },
+          "expected": {
+            "focus": "node1",
+            "targetForAttributes": "node1",
+            "attributes": {
+              "tabindex": "0"
+            }
+          }
+        },
+        {
+          "step": 5,
+          "description": "Press ArrowLeft on expanded parent node to collapse it",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowLeft"
+          },
+          "expected": {
+            "focus": "node1",
+            "targetForAttributes": "node1",
+            "attributes": {
+              "aria-expanded": "false"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "testId": "treeview-roving-tabindex-and-jump-keys",
+      "title": "Home and End keys jump across tree items with roving tabindex",
+      "wcagMapping": ["2.1.1", "2.4.3"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Focus first node in tree",
+          "action": {
+            "type": "focus",
+            "target": "node1"
+          },
+          "expected": {
+            "focus": "node1",
+            "targetForAttributes": "node1",
+            "attributes": {
+              "tabindex": "0"
+            }
+          }
+        },
+        {
+          "step": 2,
+          "description": "Press End key to jump focus to last visible treeitem",
+          "action": {
+            "type": "key_press",
+            "key": "End"
+          },
+          "expected": {
+            "focus": "node3",
+            "targetForAttributes": "node3",
+            "attributes": {
+              "tabindex": "0"
+            }
+          }
+        },
+        {
+          "step": 3,
+          "description": "Press Home key to jump focus back to first treeitem",
+          "action": {
+            "type": "key_press",
+            "key": "Home"
+          },
+          "expected": {
+            "focus": "node1",
+            "targetForAttributes": "node1",
+            "attributes": {
+              "tabindex": "0"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

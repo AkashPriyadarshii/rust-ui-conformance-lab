@@ -41,10 +41,11 @@ interface Matrix {
   patterns: Record<string, Pattern>;
 }
 
-const SITE = 'https://akashpriyadarshii.github.io/rust-ui-conformance-lab';
+const SITE = 'https://rust-ui-conformance.vercel.app';
 const REPO = 'https://github.com/AkashPriyadarshii/rust-ui-conformance-lab';
 const AUTHOR = 'https://akashpriyadarshi.is-a.dev';
 const SUMMARY = 'Declarative W3C APG and WCAG 2.1 AA conformance runs for Leptos, Dioxus and Yew WebAssembly components.';
+const DESC = 'Keyboard and screen-reader conformance runs for Rust WebAssembly UI: focus traps, ARIA state and axe WCAG 2.1 AA checked after every APG plan step.';
 
 const escapeHtml = (value: string): string =>
   value
@@ -138,6 +139,11 @@ code{font-family:var(--mono);font-size:.92em}
 .notes{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}
 .notes li{padding-left:1.15rem;position:relative;color:var(--ink-2);font-size:14.5px;max-width:66ch}
 .notes li::before{content:"";position:absolute;left:0;top:.66em;width:7px;height:1px;background:var(--rule-strong)}
+.body-copy{margin:0;max-width:68ch;font-size:16.5px;line-height:1.62;color:var(--ink-2)}
+.body-copy:first-of-type{color:var(--ink)}
+.faq{margin:0;display:grid;gap:1.1rem;max-width:68ch}
+.faq dt{font-weight:600;font-size:15.5px;color:var(--ink)}
+.faq dd{margin:.35rem 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.6}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2.5rem;align-items:start}
 .rail{border-left:1px solid var(--rule-strong);padding-left:1rem;font:400 12px/1.7 var(--mono);color:var(--ink-3)}
 .rail b{display:block;color:var(--ink-2);font:500 12.5px/1.7 var(--sans);margin-bottom:.3rem}
@@ -232,8 +238,13 @@ function page(opts: PageOptions): string {
 <meta property="og:title" content="${escapeHtml(opts.title)}" />
 <meta property="og:description" content="${escapeHtml(opts.description)}" />
 <meta property="og:url" content="${opts.canonical}" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="${SITE}/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Rust UI Conformance Lab: keyboard conformance tests for Rust WebAssembly UI" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:creator" content="@Akash__ydv001" />
+<meta name="twitter:image" content="${SITE}/assets/og.png" />
 <meta name="twitter:title" content="${escapeHtml(opts.title)}" />
 <meta name="twitter:description" content="${escapeHtml(opts.description)}" />
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml" />
@@ -325,6 +336,7 @@ npx rust-ui-conformance --plan corpus/dialog-modal.json --url http://localhost:8
 function indexPage(matrix: Matrix): string {
   const s = matrix.summary;
   const runDate = new Date(s.runAt).toISOString().slice(0, 16).replace('T', ' ');
+  const planCases = Object.values(matrix.patterns).reduce((sum, p) => sum + p.corpusCases.length, 0);
 
   const body = `    <p class="dateline">Conformance run ${escapeHtml(runDate)} UTC, extracted from ${escapeHtml(matrix.source)}</p>
     <h1>Accessibility conformance testing for Rust WebAssembly UI</h1>
@@ -334,6 +346,11 @@ function indexPage(matrix: Matrix): string {
       <a class="btn ghost" href="method.html">How it is measured</a>
     </div>
     ${runStrip(matrix)}
+
+    <section aria-labelledby="what">
+      <h2 id="what">What this is</h2>
+      <p class="body-copy">Rust UI Conformance Lab is an open-source test runner for Rust WebAssembly interfaces built with Leptos, Dioxus or Yew. It replays declarative W3C APG interaction plans in Playwright and asserts focus, ARIA state and axe WCAG 2.1 AA results after every step. The last run executed ${s.totalChecks} checks over ${planCases} plan cases: ${s.passed} passed, ${s.failed} failed. It does not score a crate for a pattern that has no fixture, and it states which limits remain.</p>
+    </section>
 
     <div class="split">
       <section aria-labelledby="coverage">
@@ -379,8 +396,8 @@ function indexPage(matrix: Matrix): string {
 
   return page({
     depth: 0,
-    title: 'Rust UI Conformance Lab · W3C APG accessibility testing for Leptos, Dioxus, Yew',
-    description: SUMMARY,
+    title: 'Rust UI Conformance Lab · W3C APG tests for WASM',
+    description: DESC,
     canonical: `${SITE}/`,
     current: 'report',
     body,
@@ -519,11 +536,25 @@ matrix.json    →  report, badges, PR summary</code></pre>
           </ul>
         </section>
 
+        <section aria-labelledby="faq">
+          <h2 id="faq">Questions the report answers</h2>
+          <dl class="faq">
+            <dt>Does a passing run mean my component is accessible?</dt>
+            <dd>No. It means the executed plan steps passed: focus targets, ARIA state and axe WCAG 2.1 A/AA rules at those steps. Automated checks miss screen reader semantics and reading order, so a passing run is evidence, not a certificate.</dd>
+            <dt>Does the suite test compiled WebAssembly builds?</dt>
+            <dd>Not yet. The browser suite drives HTML stubs that mirror each pattern. The Rust fixtures compile for wasm32-unknown-unknown in CI, and linking a served build into the browser run is the next step.</dd>
+            <dt>Which browsers are covered?</dt>
+            <dd>The runner supports chromium, firefox and webkit. A report is only green for the engines it actually ran, and the run line names them.</dd>
+            <dt>Where do the numbers come from?</dt>
+            <dd>From artifacts/conformance-results.json, written by Playwright, and extracted into a matrix by scripts/extract-matrix.ts. The page, the badges and the PR summary all read that one matrix.</dd>
+          </dl>
+        </section>
+
         <section aria-labelledby="repro">
           <h2 id="repro">Reproduce</h2>
           <pre><code>npm run typecheck
 npm run test:chromium        <span style="color:var(--ink-3)"># writes artifacts/conformance-results.json</span>
-npx tsx scripts/extract-matrix.ts
+node scripts/extract-matrix.ts
 npm run build:html
 npm run build:badges</code></pre>
         </section>
@@ -549,11 +580,73 @@ npm run build:badges</code></pre>
     canonical: `${SITE}/method.html`,
     current: 'method',
     body,
+    jsonLd: {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does a passing run mean my component is accessible?","acceptedAnswer":{"@type":"Answer","text":"No. It means the executed plan steps passed: focus targets, ARIA state and axe WCAG 2.1 A/AA rules at those steps. Automated checks miss screen reader semantics and reading order, so a passing run is evidence, not a certificate."}},{"@type":"Question","name":"Does the suite test compiled WebAssembly builds?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The browser suite drives HTML stubs that mirror each pattern. The Rust fixtures compile for wasm32-unknown-unknown in CI, and linking a served build into the browser run is the next step."}},{"@type":"Question","name":"Which browsers are covered?","acceptedAnswer":{"@type":"Answer","text":"The runner supports chromium, firefox and webkit. A report is only green for the engines it actually ran, and the run line names them."}},{"@type":"Question","name":"Where do the numbers come from?","acceptedAnswer":{"@type":"Answer","text":"From artifacts/conformance-results.json, written by Playwright, and extracted into a matrix by scripts/extract-matrix.ts. The page, the badges and the PR summary all read that one matrix."}}]},
   });
 }
 
 function favicon(): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#17181a"/><rect x="6" y="8" width="20" height="2.4" fill="#e8e6e1"/><rect x="6" y="14.8" width="13" height="2.4" fill="#a8401b"/><rect x="6" y="21.6" width="17" height="2.4" fill="#e8e6e1"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1a1918"/><rect x="6" y="8" width="20" height="2.4" fill="#f5f3ee"/><rect x="6" y="14.8" width="13" height="2.4" fill="#c2542a"/><rect x="6" y="21.6" width="17" height="2.4" fill="#f5f3ee"/></svg>`;
+}
+
+function robots(): string {
+  const aiBots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Web', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot'];
+  return [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    ...aiBots.map((bot) => `User-agent: ${bot}\nAllow: /`),
+    '',
+    `Sitemap: ${SITE}/sitemap.xml`,
+    '',
+  ].join('\n');
+}
+
+function llms(matrix: Matrix): string {
+  const s = matrix.summary;
+  const planCount = Object.values(matrix.patterns).filter((p) => p.corpusCases.length > 0).length;
+  const caseCount = Object.values(matrix.patterns).reduce((sum, p) => sum + p.corpusCases.length, 0);
+  const patternLines = Object.entries(matrix.patterns).map(
+    ([id, p]) =>
+      '- [' + p.name + '](' + SITE + '/patterns/' + id + '.html): ' + p.corpusCases.length + ' plan cases, ' + p.passed + '/' + p.total + ' checks passed, spec ' + p.w3cSpec
+  );
+  const lines = [
+    '# Rust UI Conformance Lab',
+    '',
+    '> Open-source keyboard and screen-reader conformance runner for Rust WebAssembly UI built with Leptos, Dioxus or Yew. It replays declarative W3C APG interaction plans in Playwright and asserts focus, ARIA state and axe WCAG 2.1 AA results after each step.',
+    '',
+    'Last run: ' + s.passed + '/' + s.totalChecks + ' checks passed, ' + s.failed + ' failed. Engines configured: ' + s.enginesConfigured.join(', ') + '. Run at ' + s.runAt + '.',
+    '',
+    '## Start',
+    '',
+    '- Run against your app: npx ruic --url http://localhost:8080 --pattern dialog-modal',
+    '- List plans: npx ruic --list-patterns',
+    '- Source: ' + REPO,
+    '- Report: ' + SITE + '/',
+    '- Method and limits: ' + SITE + '/method.html',
+    '',
+    '## What is verified',
+    '',
+    '- ' + s.totalChecks + ' Playwright checks over ' + caseCount + ' corpus cases in ' + planCount + ' APG plans.',
+    '- Focus targets, focus traps, Escape handling and ARIA state come from the plan, so a failure names the step.',
+    '- axe-core runs with tags wcag2a, wcag2aa, wcag21a, wcag21aa at each step.',
+    '- Plans are validated against schemas/conformance-test-plan.schema.json before execution.',
+    '',
+    '## What is not verified',
+    '',
+    '- The browser suite drives HTML stubs, not compiled WASM bundles. Fixtures compile for wasm32-unknown-unknown in CI; linking a served build into the browser run is next.',
+    '- Patterns without a fixture in a crate are not scored for that crate.',
+    '- Automated checks do not replace a manual screen reader pass. A green run is evidence, not a certificate.',
+    '',
+    '## Patterns',
+    '',
+    ...patternLines,
+    '',
+    '## License',
+    '',
+    'MIT OR Apache-2.0.',
+    '',
+  ];
+  return lines.join('\n');
 }
 
 function sitemap(matrix: Matrix): string {
@@ -573,7 +666,7 @@ export function generateMatrixHtml(): string {
 
   if (!fs.existsSync(matrixPath)) {
     throw new Error(
-      `Conformance matrix not found at ${matrixPath}. Run "npx tsx scripts/extract-matrix.ts" after a test run.`
+      `Conformance matrix not found at ${matrixPath}. Run "node scripts/extract-matrix.ts" after a test run.`
     );
   }
 
@@ -587,9 +680,10 @@ export function generateMatrixHtml(): string {
   }
   fs.writeFileSync(path.join(outDir, 'favicon.svg'), favicon(), 'utf-8');
   fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap(matrix), 'utf-8');
-  fs.writeFileSync(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`, 'utf-8');
+  fs.writeFileSync(path.join(outDir, 'robots.txt'), robots(), 'utf-8');
+  fs.writeFileSync(path.join(outDir, 'llms.txt'), llms(matrix), 'utf-8');
 
-  const outputs = ['index.html', 'method.html', 'favicon.svg', 'sitemap.xml', 'robots.txt', ...Object.keys(matrix.patterns).map((id) => `patterns/${id}.html`)];
+  const outputs = ['index.html', 'method.html', 'favicon.svg', 'sitemap.xml', 'robots.txt', 'llms.txt', ...Object.keys(matrix.patterns).map((id) => `patterns/${id}.html`)];
   console.log(`Generated ${outputs.length} files in ${outDir}`);
   console.log(`  ${matrix.summary.passed}/${matrix.summary.totalChecks} checks · ${matrix.summary.failed} failures`);
   return matrixPath;

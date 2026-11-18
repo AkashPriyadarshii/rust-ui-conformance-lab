@@ -1,12 +1,24 @@
 mod dialog;
+mod tabs;
 
 use dialog::ModalDialog;
+use tabs::TabsComponent;
 use yew::prelude::*;
 
 #[function_component(App)]
 fn app() -> Html {
+    let search = web_sys::window()
+        .and_then(|w| w.location().search().ok())
+        .unwrap_or_default();
+
+    let is_tabs = search.contains("pattern=tabs-automatic");
+
     html! {
-        <ModalDialog />
+        if is_tabs {
+            <TabsComponent />
+        } else {
+            <ModalDialog />
+        }
     }
 }
 

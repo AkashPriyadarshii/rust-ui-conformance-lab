@@ -31,3 +31,9 @@ pkg/
 
 # Codegraph index
 .codegraph/
+
+# Generated social card source (og.png is committed)
+artifacts/assets/og.html
+
+# Local scratch
+.tmp-*

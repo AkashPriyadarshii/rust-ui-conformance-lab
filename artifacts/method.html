@@ -5,19 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Method · how Rust UI Conformance Lab measures accessibility conformance</title>
 <meta name="description" content="Schema validation, Playwright replay, focus state machine and axe-core: how each figure on the conformance report is produced, and what remains unverified." />
-<link rel="canonical" href="https://akashpriyadarshii.github.io/rust-ui-conformance-lab/method.html" />
+<link rel="canonical" href="https://rust-ui-conformance.vercel.app/method.html" />
 <meta name="color-scheme" content="light dark" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Rust UI Conformance Lab" />
 <meta property="og:title" content="Method · how Rust UI Conformance Lab measures accessibility conformance" />
 <meta property="og:description" content="Schema validation, Playwright replay, focus state machine and axe-core: how each figure on the conformance report is produced, and what remains unverified." />
-<meta property="og:url" content="https://akashpriyadarshii.github.io/rust-ui-conformance-lab/method.html" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:url" content="https://rust-ui-conformance.vercel.app/method.html" />
+<meta property="og:image" content="https://rust-ui-conformance.vercel.app/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Rust UI Conformance Lab: keyboard conformance tests for Rust WebAssembly UI" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:creator" content="@Akash__ydv001" />
+<meta name="twitter:image" content="https://rust-ui-conformance.vercel.app/assets/og.png" />
 <meta name="twitter:title" content="Method · how Rust UI Conformance Lab measures accessibility conformance" />
 <meta name="twitter:description" content="Schema validation, Playwright replay, focus state machine and axe-core: how each figure on the conformance report is produced, and what remains unverified." />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does a passing run mean my component is accessible?","acceptedAnswer":{"@type":"Answer","text":"No. It means the executed plan steps passed: focus targets, ARIA state and axe WCAG 2.1 A/AA rules at those steps. Automated checks miss screen reader semantics and reading order, so a passing run is evidence, not a certificate."}},{"@type":"Question","name":"Does the suite test compiled WebAssembly builds?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The browser suite drives HTML stubs that mirror each pattern. The Rust fixtures compile for wasm32-unknown-unknown in CI, and linking a served build into the browser run is the next step."}},{"@type":"Question","name":"Which browsers are covered?","acceptedAnswer":{"@type":"Answer","text":"The runner supports chromium, firefox and webkit. A report is only green for the engines it actually ran, and the run line names them."}},{"@type":"Question","name":"Where do the numbers come from?","acceptedAnswer":{"@type":"Answer","text":"From artifacts/conformance-results.json, written by Playwright, and extracted into a matrix by scripts/extract-matrix.ts. The page, the badges and the PR summary all read that one matrix."}}]}</script>
 <style>
 /* Hallmark v2.0.0 · direction: paper lab report (custom) · hierarchy by scale and rules, no tracked caps · critique: numbers must stay believable as the table grows */
 @font-face{font-family:"Plex Sans";src:url("assets/fonts/plex-sans-var.woff2") format("woff2");font-weight:400 600;font-display:swap}
@@ -100,6 +105,11 @@ code{font-family:var(--mono);font-size:.92em}
 .notes{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}
 .notes li{padding-left:1.15rem;position:relative;color:var(--ink-2);font-size:14.5px;max-width:66ch}
 .notes li::before{content:"";position:absolute;left:0;top:.66em;width:7px;height:1px;background:var(--rule-strong)}
+.body-copy{margin:0;max-width:68ch;font-size:16.5px;line-height:1.62;color:var(--ink-2)}
+.body-copy:first-of-type{color:var(--ink)}
+.faq{margin:0;display:grid;gap:1.1rem;max-width:68ch}
+.faq dt{font-weight:600;font-size:15.5px;color:var(--ink)}
+.faq dd{margin:.35rem 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.6}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2.5rem;align-items:start}
 .rail{border-left:1px solid var(--rule-strong);padding-left:1rem;font:400 12px/1.7 var(--mono);color:var(--ink-3)}
 .rail b{display:block;color:var(--ink-2);font:500 12.5px/1.7 var(--sans);margin-bottom:.3rem}
@@ -194,11 +204,25 @@ matrix.json    →  report, badges, PR summary</code></pre>
           </ul>
         </section>
 
+        <section aria-labelledby="faq">
+          <h2 id="faq">Questions the report answers</h2>
+          <dl class="faq">
+            <dt>Does a passing run mean my component is accessible?</dt>
+            <dd>No. It means the executed plan steps passed: focus targets, ARIA state and axe WCAG 2.1 A/AA rules at those steps. Automated checks miss screen reader semantics and reading order, so a passing run is evidence, not a certificate.</dd>
+            <dt>Does the suite test compiled WebAssembly builds?</dt>
+            <dd>Not yet. The browser suite drives HTML stubs that mirror each pattern. The Rust fixtures compile for wasm32-unknown-unknown in CI, and linking a served build into the browser run is the next step.</dd>
+            <dt>Which browsers are covered?</dt>
+            <dd>The runner supports chromium, firefox and webkit. A report is only green for the engines it actually ran, and the run line names them.</dd>
+            <dt>Where do the numbers come from?</dt>
+            <dd>From artifacts/conformance-results.json, written by Playwright, and extracted into a matrix by scripts/extract-matrix.ts. The page, the badges and the PR summary all read that one matrix.</dd>
+          </dl>
+        </section>
+
         <section aria-labelledby="repro">
           <h2 id="repro">Reproduce</h2>
           <pre><code>npm run typecheck
 npm run test:chromium        <span style="color:var(--ink-3)"># writes artifacts/conformance-results.json</span>
-npx tsx scripts/extract-matrix.ts
+node scripts/extract-matrix.ts
 npm run build:html
 npm run build:badges</code></pre>
         </section>
@@ -206,7 +230,7 @@ npm run build:badges</code></pre>
       <aside class="rail" aria-label="Run detail">
         <b>Last run</b>
         <ul>
-          <li>2026-11-18 10:12 UTC</li>
+          <li>2026-11-18 11:03 UTC</li>
           <li>41 checks</li>
           <li>0 failures</li>
         </ul>

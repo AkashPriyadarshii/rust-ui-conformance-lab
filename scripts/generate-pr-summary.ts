@@ -16,7 +16,7 @@ interface Matrix {
   frameworks: Record<string, { name: string; version: string; implementedPatterns: string[] }>;
   patterns: Record<
     string,
-    { name: string; w3cSpec: string; wcagCriteria: string[]; corpusCases: number; total: number; passed: number; failed: number; score: number | null }
+    { name: string; w3cSpec: string; wcagCriteria: string[]; corpusCases: string[]; total: number; passed: number; failed: number; score: number | null }
   >;
 }
 
@@ -50,13 +50,13 @@ export function generatePrSummary(): void {
   for (const [id, p] of Object.entries(matrix.patterns)) {
     const fixtureCells = Object.values(matrix.frameworks).map((f) => (f.implementedPatterns.includes(id) ? 'fixture' : 'none'));
     const score = p.score === null ? 'n/a' : `${p.score}%`;
-    lines.push(`| ${cell(p.name)} | ${p.corpusCases} | ${p.total} | ${p.passed} | ${score} | ${fixtureCells.join(' | ')} |`);
+    lines.push(`| ${cell(p.name)} | ${p.corpusCases.length} | ${p.total} | ${p.passed} | ${score} | ${fixtureCells.join(' | ')} |`);
   }
 
   lines.push('');
   lines.push('`fixture` means the crate contains an implementation of that pattern, not that the browser run drove that build.');
   lines.push('');
-  lines.push('Full report: https://akashpriyadarshii.github.io/rust-ui-conformance-lab/');
+  lines.push('Full report: https://rust-ui-conformance.vercel.app/');
   lines.push('');
 
   fs.writeFileSync(outPath, lines.join('\n'), 'utf-8');

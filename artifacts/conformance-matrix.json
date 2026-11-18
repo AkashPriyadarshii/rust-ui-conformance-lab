@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T10:13:46.342Z",
+  "generatedAt": "2026-11-18T11:04:42.955Z",
   "version": "2.0.0",
   "source": "artifacts/conformance-results.json",
   "summary": {
@@ -8,8 +8,8 @@
     "failed": 0,
     "passPercentage": 100,
     "status": "passing",
-    "runAt": "2026-11-18T10:12:40.667Z",
-    "durationMs": 36351.142,
+    "runAt": "2026-11-18T11:03:30.039Z",
+    "durationMs": 38475.492999999995,
     "enginesConfigured": [
       "chromium",
       "firefox",

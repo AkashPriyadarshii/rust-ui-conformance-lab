@@ -1,7 +1,9 @@
 mod dialog;
+mod tabs;
 
 use dialog::ModalDialog;
 use leptos::prelude::*;
+use tabs::TabsComponent;
 use wasm_bindgen::JsCast;
 
 fn main() {
@@ -14,5 +16,20 @@ fn main() {
 
     let _ = root.set_attribute("data-conformance-ready", "true");
 
-    leptos::mount::mount_to(root, || view! { <ModalDialog /> }).forget();
+    let search = web_sys::window()
+        .and_then(|w| w.location().search().ok())
+        .unwrap_or_default();
+
+    let is_tabs = search.contains("pattern=tabs-automatic");
+
+    leptos::mount::mount_to(root, move || {
+        view! {
+            {if is_tabs {
+                view! { <TabsComponent /> }.into_any()
+            } else {
+                view! { <ModalDialog /> }.into_any()
+            }}
+        }
+    })
+    .forget();
 }

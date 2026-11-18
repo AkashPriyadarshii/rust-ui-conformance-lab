@@ -25,7 +25,8 @@
     "build:badges": "node scripts/generate-badges.ts",
     "build:html": "node scripts/generate-matrix-html.ts",
     "build:summary": "node scripts/generate-pr-summary.ts",
-    "cli": "node bin/rust-ui-conformance.js"
+    "cli": "node bin/rust-ui-conformance.js",
+    "build:og": "node scripts/generate-og-image.ts"
   },
   "keywords": [
     "accessibility",
@@ -48,7 +49,7 @@
   "bugs": {
     "url": "https://github.com/AkashPriyadarshii/rust-ui-conformance-lab/issues"
   },
-  "homepage": "https://akashpriyadarshii.github.io/rust-ui-conformance-lab/",
+  "homepage": "https://rust-ui-conformance.vercel.app/",
   "author": {
     "name": "Akash Priyadarshi",
     "url": "https://akashpriyadarshi.is-a.dev"

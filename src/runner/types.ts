@@ -5,6 +5,7 @@ export type PatternId =
   | 'tabs-manual'
   | 'menu-actions'
   | 'treeview-navigation'
+  | 'accordion'
   | (string & {});
 
 export type ActionType = 'click' | 'key_press' | 'focus' | 'type_text' | 'wait';

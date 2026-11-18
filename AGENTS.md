@@ -22,3 +22,9 @@ The **Rust UI Conformance Lab** is an automated, cross-framework test suite that
   - Check: `cargo check`
   - Clippy: `cargo clippy --all-targets -- -D warnings`
   - Local serve: `trunk serve` or `dx serve`
+
+## Handoff & Session Continuity
+- **Source of Truth**: Read `HANDOFF.md` at repo root at session start for active phase, verified ground truths, and the immediate next command.
+- **Update on Shift/Pause**: Keep `HANDOFF.md` fresh whenever pausing, handing off to another agent, or when context approaches ~50%.
+- **Evidence Over Mock**: Never record or commit synthetic test counts. Matrix metrics, badges, and dashboard stats must always derive from real Playwright run outputs (`artifacts/conformance-results.json`) via `npx tsx scripts/extract-matrix.ts`.
+- **Hygiene & Hook Safety**: `HANDOFF.md` must use repository-relative paths only. Never embed absolute host home paths or secrets.

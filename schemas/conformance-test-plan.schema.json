@@ -21,7 +21,8 @@
         "tabs-automatic",
         "tabs-manual",
         "menu-actions",
-        "treeview-navigation"
+        "treeview-navigation",
+        "accordion"
       ]
     },
     "version": {

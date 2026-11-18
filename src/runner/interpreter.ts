@@ -3,6 +3,7 @@ import * as path from 'node:path';
 import { expect, type Page } from '@playwright/test';
 import { assertAccessibilityClean, type AxeAuditOptions } from './axe-audit.js';
 import { verifyFocus, verifyInertBackground } from './focus-engine.js';
+import { assertValidTestPlan } from './schema-validator.js';
 import type {
   Action,
   ConformanceTestPlan,
@@ -33,8 +34,10 @@ export class TestPlanInterpreter {
       const resolvedPath = path.resolve(planOrPath);
       const raw = fs.readFileSync(resolvedPath, 'utf-8');
       this.plan = JSON.parse(raw) as ConformanceTestPlan;
+      assertValidTestPlan(this.plan, resolvedPath);
     } else {
       this.plan = planOrPath;
+      assertValidTestPlan(this.plan);
     }
   }
 

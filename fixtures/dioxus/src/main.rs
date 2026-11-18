@@ -1,7 +1,9 @@
 mod dialog;
+mod tabs;
 
 use dialog::ModalDialog;
 use dioxus::prelude::*;
+use tabs::TabsComponent;
 
 fn main() {
     dioxus::launch(App);
@@ -19,7 +21,17 @@ fn App() -> Element {
         }
     });
 
+    let search = web_sys::window()
+        .and_then(|w| w.location().search().ok())
+        .unwrap_or_default();
+
+    let is_tabs = search.contains("pattern=tabs-automatic");
+
     rsx! {
-        ModalDialog {}
+        if is_tabs {
+            TabsComponent {}
+        } else {
+            ModalDialog {}
+        }
     }
 }

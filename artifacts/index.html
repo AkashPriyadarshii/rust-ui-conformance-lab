@@ -3,19 +3,24 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Rust UI Conformance Lab · W3C APG accessibility testing for Leptos, Dioxus, Yew</title>
-<meta name="description" content="Declarative W3C APG and WCAG 2.1 AA conformance runs for Leptos, Dioxus and Yew WebAssembly components." />
-<link rel="canonical" href="https://akashpriyadarshii.github.io/rust-ui-conformance-lab/" />
+<title>Rust UI Conformance Lab · W3C APG tests for WASM</title>
+<meta name="description" content="Keyboard and screen-reader conformance runs for Rust WebAssembly UI: focus traps, ARIA state and axe WCAG 2.1 AA checked after every APG plan step." />
+<link rel="canonical" href="https://rust-ui-conformance.vercel.app/" />
 <meta name="color-scheme" content="light dark" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Rust UI Conformance Lab" />
-<meta property="og:title" content="Rust UI Conformance Lab · W3C APG accessibility testing for Leptos, Dioxus, Yew" />
-<meta property="og:description" content="Declarative W3C APG and WCAG 2.1 AA conformance runs for Leptos, Dioxus and Yew WebAssembly components." />
-<meta property="og:url" content="https://akashpriyadarshii.github.io/rust-ui-conformance-lab/" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:title" content="Rust UI Conformance Lab · W3C APG tests for WASM" />
+<meta property="og:description" content="Keyboard and screen-reader conformance runs for Rust WebAssembly UI: focus traps, ARIA state and axe WCAG 2.1 AA checked after every APG plan step." />
+<meta property="og:url" content="https://rust-ui-conformance.vercel.app/" />
+<meta property="og:image" content="https://rust-ui-conformance.vercel.app/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Rust UI Conformance Lab: keyboard conformance tests for Rust WebAssembly UI" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:creator" content="@Akash__ydv001" />
-<meta name="twitter:title" content="Rust UI Conformance Lab · W3C APG accessibility testing for Leptos, Dioxus, Yew" />
-<meta name="twitter:description" content="Declarative W3C APG and WCAG 2.1 AA conformance runs for Leptos, Dioxus and Yew WebAssembly components." />
+<meta name="twitter:image" content="https://rust-ui-conformance.vercel.app/assets/og.png" />
+<meta name="twitter:title" content="Rust UI Conformance Lab · W3C APG tests for WASM" />
+<meta name="twitter:description" content="Keyboard and screen-reader conformance runs for Rust WebAssembly UI: focus traps, ARIA state and axe WCAG 2.1 AA checked after every APG plan step." />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Rust UI Conformance Lab","description":"Declarative W3C APG and WCAG 2.1 AA conformance runs for Leptos, Dioxus and Yew WebAssembly components.","codeRepository":"https://github.com/AkashPriyadarshii/rust-ui-conformance-lab","license":"https://spdx.org/licenses/MIT.html OR https://spdx.org/licenses/Apache-2.0.html","programmingLanguage":["TypeScript","Rust"],"author":{"@type":"Person","@id":"https://akashpriyadarshi.is-a.dev/#person","name":"Akash Priyadarshi","url":"https://akashpriyadarshi.is-a.dev"}}</script>
 <style>
@@ -100,6 +105,11 @@ code{font-family:var(--mono);font-size:.92em}
 .notes{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}
 .notes li{padding-left:1.15rem;position:relative;color:var(--ink-2);font-size:14.5px;max-width:66ch}
 .notes li::before{content:"";position:absolute;left:0;top:.66em;width:7px;height:1px;background:var(--rule-strong)}
+.body-copy{margin:0;max-width:68ch;font-size:16.5px;line-height:1.62;color:var(--ink-2)}
+.body-copy:first-of-type{color:var(--ink)}
+.faq{margin:0;display:grid;gap:1.1rem;max-width:68ch}
+.faq dt{font-weight:600;font-size:15.5px;color:var(--ink)}
+.faq dd{margin:.35rem 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.6}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2.5rem;align-items:start}
 .rail{border-left:1px solid var(--rule-strong);padding-left:1rem;font:400 12px/1.7 var(--mono);color:var(--ink-3)}
 .rail b{display:block;color:var(--ink-2);font:500 12.5px/1.7 var(--sans);margin-bottom:.3rem}
@@ -159,7 +169,7 @@ footer a{color:var(--ink-2)}
     <nav class="topnav" aria-label="Primary"><a href="index.html" aria-current="page">Report</a><a href="method.html">Method</a><a href="https://github.com/AkashPriyadarshii/rust-ui-conformance-lab" rel="noopener">GitHub</a></nav>
   </div>
   <main id="main">
-    <p class="dateline">Conformance run 2026-11-18 10:12 UTC, extracted from artifacts/conformance-results.json</p>
+    <p class="dateline">Conformance run 2026-11-18 11:03 UTC, extracted from artifacts/conformance-results.json</p>
     <h1>Accessibility conformance testing for Rust WebAssembly UI</h1>
     <p class="lede">Declarative W3C APG plans, replayed in Playwright against Leptos, Dioxus and Yew components.</p>
     <div class="cta">
@@ -172,6 +182,11 @@ footer a{color:var(--ink-2)}
       <div><dt>Failed</dt><dd class="">0<small>no failures in this run</small></dd></div>
       <div><dt>Engines</dt><dd>3<small>chromium, firefox, webkit</small></dd></div>
     </dl>
+
+    <section aria-labelledby="what">
+      <h2 id="what">What this is</h2>
+      <p class="body-copy">Rust UI Conformance Lab is an open-source test runner for Rust WebAssembly interfaces built with Leptos, Dioxus or Yew. It replays declarative W3C APG interaction plans in Playwright and asserts focus, ARIA state and axe WCAG 2.1 AA results after every step. The last run executed 41 checks over 12 plan cases: 41 passed, 0 failed. It does not score a crate for a pattern that has no fixture, and it states which limits remain.</p>
+    </section>
 
     <div class="split">
       <section aria-labelledby="coverage">
@@ -244,7 +259,7 @@ footer a{color:var(--ink-2)}
         <ul>
           <li>artifacts/conformance-results.json</li>
           <li>41 checks from 3 configured engines</li>
-          <li>2026-11-18 10:12 UTC</li>
+          <li>2026-11-18 11:03 UTC</li>
         </ul>
         <b>Frameworks</b>
         <ul>

@@ -1,0 +1,40 @@
+# Rust UI Conformance Lab
+
+> Open-source keyboard and screen-reader conformance runner for Rust WebAssembly UI built with Leptos, Dioxus or Yew. It replays declarative W3C APG interaction plans in Playwright and asserts focus, ARIA state and axe WCAG 2.1 AA results after each step.
+
+Last run: 41/41 checks passed, 0 failed. Engines configured: chromium, firefox, webkit. Run at 2026-11-18T11:03:30.039Z.
+
+## Start
+
+- Run against your app: npx ruic --url http://localhost:8080 --pattern dialog-modal
+- List plans: npx ruic --list-patterns
+- Source: https://github.com/AkashPriyadarshii/rust-ui-conformance-lab
+- Report: https://rust-ui-conformance.vercel.app/
+- Method and limits: https://rust-ui-conformance.vercel.app/method.html
+
+## What is verified
+
+- 41 Playwright checks over 12 corpus cases in 6 APG plans.
+- Focus targets, focus traps, Escape handling and ARIA state come from the plan, so a failure names the step.
+- axe-core runs with tags wcag2a, wcag2aa, wcag21a, wcag21aa at each step.
+- Plans are validated against schemas/conformance-test-plan.schema.json before execution.
+
+## What is not verified
+
+- The browser suite drives HTML stubs, not compiled WASM bundles. Fixtures compile for wasm32-unknown-unknown in CI; linking a served build into the browser run is next.
+- Patterns without a fixture in a crate are not scored for that crate.
+- Automated checks do not replace a manual screen reader pass. A green run is evidence, not a certificate.
+
+## Patterns
+
+- [Modal dialog](https://rust-ui-conformance.vercel.app/patterns/dialog-modal.html): 3 plan cases, 12/12 checks passed, spec https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+- [Tabs (automatic activation)](https://rust-ui-conformance.vercel.app/patterns/tabs-automatic.html): 1 plan cases, 10/10 checks passed, spec https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
+- [Combobox (autocomplete)](https://rust-ui-conformance.vercel.app/patterns/combobox-autocomplete.html): 2 plan cases, 10/10 checks passed, spec https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
+- [Menu button](https://rust-ui-conformance.vercel.app/patterns/menu-actions.html): 2 plan cases, 9/9 checks passed, spec https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
+- [Tree view](https://rust-ui-conformance.vercel.app/patterns/treeview-navigation.html): 2 plan cases, 0/0 checks passed, spec https://www.w3.org/WAI/ARIA/apg/patterns/treeview/
+- [Accordion](https://rust-ui-conformance.vercel.app/patterns/accordion.html): 2 plan cases, 0/0 checks passed, spec https://www.w3.org/WAI/ARIA/apg/patterns/accordion/
+- [Visual snapshot regression](https://rust-ui-conformance.vercel.app/patterns/visual-regression.html): 0 plan cases, 0/0 checks passed, spec https://playwright.dev/docs/test-snapshots
+
+## License
+
+MIT OR Apache-2.0.

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Broken Combobox - TDD Negative Stub</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px;
+      margin: 0;
+      color: #111827;
+      background: #f9fafb;
+    }
+    .combobox-container {
+      max-width: 400px;
+    }
+    input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+    li {
+      padding: 8px 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="conformance-root" data-conformance-ready="true">
+    <div class="combobox-container">
+      <h1>Negative Stub: Broken Combobox</h1>
+      <p>This combobox fails to set aria-expanded on ArrowDown, does not track active descendants, and does not update input value or collapse on selection.</p>
+
+      <label for="broken-combo-input" id="combo-label">Choose fruit</label>
+      <input
+        type="text"
+        id="broken-combo-input"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="broken-listbox"
+        aria-labelledby="combo-label"
+        data-conformance-role="combobox"
+        data-conformance-id="fruit-combobox"
+      />
+
+      <ul
+        id="broken-listbox"
+        role="listbox"
+        aria-labelledby="combo-label"
+        data-conformance-role="listbox"
+        hidden
+      >
+        <li
+          role="option"
+          id="opt-apple"
+          data-conformance-role="option"
+          data-conformance-id="opt-apple"
+          aria-selected="false"
+        >
+          Apple
+        </li>
+        <li
+          role="option"
+          id="opt-banana"
+          data-conformance-role="option"
+          data-conformance-id="opt-banana"
+          aria-selected="false"
+        >
+          Banana
+        </li>
+        <li
+          role="option"
+          id="opt-cherry"
+          data-conformance-role="option"
+          data-conformance-id="opt-cherry"
+          aria-selected="false"
+        >
+          Cherry
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const input = document.querySelector('[data-conformance-role="combobox"]');
+      const listbox = document.querySelector('[data-conformance-role="listbox"]');
+
+      input.addEventListener('keydown', (ev) => {
+        if (ev.key === 'ArrowDown') {
+          // INTENTIONALLY BROKEN:
+          // 1. Shows listbox visually but fails to set aria-expanded="true" (remains "false").
+          // 2. Fails to set aria-activedescendant.
+          listbox.removeAttribute('hidden');
+          ev.preventDefault();
+        } else if (ev.key === 'Enter') {
+          // INTENTIONALLY BROKEN:
+          // Does NOT update input.value and does NOT collapse listbox.
+          ev.preventDefault();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

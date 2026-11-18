@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Compliant W3C APG Menu - Conformance Stub</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px;
+      margin: 0;
+      color: #111827;
+      background: #f9fafb;
+    }
+    .menu-wrapper {
+      max-width: 320px;
+      position: relative;
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    button[data-conformance-role="menu-trigger"] {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #1d4ed8;
+      color: #ffffff;
+      border: 1px solid #1e40af;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button[data-conformance-role="menu-trigger"]:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+    ul[role="menu"] {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      margin: 6px 0 0;
+      padding: 6px 0;
+      list-style: none;
+      min-width: 180px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      z-index: 20;
+    }
+    ul[role="menu"][hidden] {
+      display: none;
+    }
+    li[role="none"] {
+      margin: 0;
+      padding: 0;
+    }
+    button[role="menuitem"] {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: left;
+      padding: 8px 14px;
+      font-size: 14px;
+      color: #1f2937;
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      margin: 0 2px;
+    }
+    button[role="menuitem"]:focus,
+    button[role="menuitem"]:hover {
+      background: #dbeafe;
+      color: #1e40af;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="conformance-root" data-conformance-ready="true">
+    <div class="menu-wrapper">
+      <h1>File Actions</h1>
+
+      <button
+        type="button"
+        id="actions-menu-btn"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls="actions-menu"
+        data-conformance-role="menu-trigger"
+      >
+        Actions &#x25BE;
+      </button>
+
+      <ul
+        id="actions-menu"
+        role="menu"
+        aria-labelledby="actions-menu-btn"
+        data-conformance-role="menu"
+        hidden
+      >
+        <li role="none">
+          <button
+            type="button"
+            role="menuitem"
+            id="item-new"
+            tabindex="0"
+            data-conformance-role="menuitem"
+            data-conformance-id="item-new"
+          >
+            New File
+          </button>
+        </li>
+        <li role="none">
+          <button
+            type="button"
+            role="menuitem"
+            id="item-open"
+            tabindex="-1"
+            data-conformance-role="menuitem"
+            data-conformance-id="item-open"
+          >
+            Open...
+          </button>
+        </li>
+        <li role="none">
+          <button
+            type="button"
+            role="menuitem"
+            id="item-save"
+            tabindex="-1"
+            data-conformance-role="menuitem"
+            data-conformance-id="item-save"
+          >
+            Save
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const trigger = document.getElementById('actions-menu-btn');
+      const menu = document.getElementById('actions-menu');
+      const items = Array.from(menu.querySelectorAll('[role="menuitem"]'));
+
+      function openMenu(targetIndex = 0) {
+        menu.removeAttribute('hidden');
+        trigger.setAttribute('aria-expanded', 'true');
+        setRovingFocus(targetIndex);
+      }
+
+      function closeMenu(restoreFocus = true) {
+        menu.setAttribute('hidden', '');
+        trigger.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) {
+          trigger.focus();
+        }
+      }
+
+      function setRovingFocus(targetIndex) {
+        items.forEach((item, idx) => {
+          if (idx === targetIndex) {
+            item.setAttribute('tabindex', '0');
+            item.focus();
+          } else {
+            item.setAttribute('tabindex', '-1');
+          }
+        });
+      }
+
+      trigger.addEventListener('click', () => {
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        if (isOpen) {
+          closeMenu(true);
+        } else {
+          openMenu(0);
+        }
+      });
+
+      trigger.addEventListener('keydown', (ev) => {
+        if (ev.key === 'ArrowDown' || ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          openMenu(0);
+        } else if (ev.key === 'ArrowUp') {
+          ev.preventDefault();
+          openMenu(items.length - 1);
+        }
+      });
+
+      menu.addEventListener('keydown', (ev) => {
+        const currentItem = document.activeElement;
+        const currentIndex = items.indexOf(currentItem);
+        if (currentIndex === -1) return;
+
+        switch (ev.key) {
+          case 'ArrowDown': {
+            ev.preventDefault();
+            const nextIndex = (currentIndex + 1) % items.length;
+            setRovingFocus(nextIndex);
+            break;
+          }
+          case 'ArrowUp': {
+            ev.preventDefault();
+            const prevIndex = (currentIndex - 1 + items.length) % items.length;
+            setRovingFocus(prevIndex);
+            break;
+          }
+          case 'Home': {
+            ev.preventDefault();
+            setRovingFocus(0);
+            break;
+          }
+          case 'End': {
+            ev.preventDefault();
+            setRovingFocus(items.length - 1);
+            break;
+          }
+          case 'Escape': {
+            ev.preventDefault();
+            closeMenu(true);
+            break;
+          }
+          case 'Tab': {
+            closeMenu(false);
+            break;
+          }
+        }
+      });
+
+      items.forEach((item) => {
+        item.addEventListener('click', () => {
+          closeMenu(true);
+        });
+      });
+
+      document.addEventListener('click', (ev) => {
+        if (!trigger.contains(ev.target) && !menu.contains(ev.target)) {
+          if (trigger.getAttribute('aria-expanded') === 'true') {
+            closeMenu(false);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

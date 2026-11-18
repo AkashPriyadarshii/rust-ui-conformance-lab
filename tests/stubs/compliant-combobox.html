@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Compliant W3C APG Combobox - Conformance Stub</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px;
+      margin: 0;
+      color: #111827;
+      background: #f9fafb;
+    }
+    .combobox-wrapper {
+      max-width: 400px;
+      position: relative;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1f2937;
+    }
+    input[role="combobox"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 14px;
+      font-size: 15px;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      color: #111827;
+      background: #ffffff;
+    }
+    input[role="combobox"]:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+      border-color: #2563eb;
+    }
+    ul[role="listbox"] {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin: 4px 0 0;
+      padding: 4px 0;
+      list-style: none;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+    }
+    ul[role="listbox"][hidden] {
+      display: none;
+    }
+    li[role="option"] {
+      padding: 10px 14px;
+      font-size: 14px;
+      color: #1f2937;
+      cursor: pointer;
+    }
+    li[role="option"][aria-selected="true"],
+    li[role="option"].active-descendant {
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div id="conformance-root" data-conformance-ready="true">
+    <div class="combobox-wrapper">
+      <label for="combobox-input" id="combo-label">Choose a fruit</label>
+      <input
+        type="text"
+        id="combobox-input"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-haspopup="listbox"
+        aria-controls="fruit-listbox"
+        aria-labelledby="combo-label"
+        data-conformance-role="combobox"
+        data-conformance-id="fruit-combobox"
+        autocomplete="off"
+      />
+
+      <ul
+        id="fruit-listbox"
+        role="listbox"
+        aria-labelledby="combo-label"
+        data-conformance-role="listbox"
+        hidden
+      >
+        <li
+          role="option"
+          id="opt-apple"
+          data-conformance-role="option"
+          data-conformance-id="opt-apple"
+          aria-selected="false"
+        >
+          Apple
+        </li>
+        <li
+          role="option"
+          id="opt-banana"
+          data-conformance-role="option"
+          data-conformance-id="opt-banana"
+          aria-selected="false"
+        >
+          Banana
+        </li>
+        <li
+          role="option"
+          id="opt-cherry"
+          data-conformance-role="option"
+          data-conformance-id="opt-cherry"
+          aria-selected="false"
+        >
+          Cherry
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const input = document.getElementById('combobox-input');
+      const listbox = document.getElementById('fruit-listbox');
+      const allOptions = Array.from(listbox.querySelectorAll('[role="option"]'));
+
+      let activeIndex = -1;
+
+      function getVisibleOptions() {
+        return allOptions.filter((opt) => !opt.hasAttribute('hidden'));
+      }
+
+      function openListbox() {
+        listbox.removeAttribute('hidden');
+        input.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeListbox() {
+        listbox.setAttribute('hidden', '');
+        input.setAttribute('aria-expanded', 'false');
+        input.removeAttribute('aria-activedescendant');
+        allOptions.forEach((opt) => {
+          opt.setAttribute('aria-selected', 'false');
+          opt.classList.remove('active-descendant');
+        });
+        activeIndex = -1;
+      }
+
+      function setActiveDescendant(index) {
+        const visible = getVisibleOptions();
+        if (index < 0 || index >= visible.length) {
+          activeIndex = -1;
+          input.removeAttribute('aria-activedescendant');
+          allOptions.forEach((opt) => {
+            opt.setAttribute('aria-selected', 'false');
+            opt.classList.remove('active-descendant');
+          });
+          return;
+        }
+
+        activeIndex = index;
+        const targetOpt = visible[activeIndex];
+        input.setAttribute('aria-activedescendant', targetOpt.id);
+
+        allOptions.forEach((opt) => {
+          const isSelected = opt === targetOpt;
+          opt.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          opt.classList.toggle('active-descendant', isSelected);
+        });
+      }
+
+      function filterOptions(query) {
+        const cleanQuery = query.trim().toLowerCase();
+        let matches = 0;
+        allOptions.forEach((opt) => {
+          const text = opt.textContent.trim().toLowerCase();
+          if (cleanQuery === '' || text.includes(cleanQuery)) {
+            opt.removeAttribute('hidden');
+            matches++;
+          } else {
+            opt.setAttribute('hidden', '');
+          }
+        });
+
+        if (matches > 0) {
+          openListbox();
+        } else {
+          closeListbox();
+        }
+      }
+
+      input.addEventListener('input', () => {
+        filterOptions(input.value);
+        setActiveDescendant(-1);
+      });
+
+      input.addEventListener('keydown', (ev) => {
+        const isOpen = input.getAttribute('aria-expanded') === 'true';
+        const visible = getVisibleOptions();
+
+        switch (ev.key) {
+          case 'ArrowDown': {
+            ev.preventDefault();
+            if (!isOpen) {
+              openListbox();
+              if (visible.length > 0) {
+                setActiveDescendant(0);
+              }
+            } else if (visible.length > 0) {
+              const nextIndex = activeIndex < visible.length - 1 ? activeIndex + 1 : 0;
+              setActiveDescendant(nextIndex);
+            }
+            break;
+          }
+          case 'ArrowUp': {
+            ev.preventDefault();
+            if (!isOpen) {
+              openListbox();
+              if (visible.length > 0) {
+                setActiveDescendant(visible.length - 1);
+              }
+            } else if (visible.length > 0) {
+              const prevIndex = activeIndex > 0 ? activeIndex - 1 : visible.length - 1;
+              setActiveDescendant(prevIndex);
+            }
+            break;
+          }
+          case 'Enter': {
+            if (isOpen && activeIndex >= 0 && activeIndex < visible.length) {
+              ev.preventDefault();
+              const selectedOpt = visible[activeIndex];
+              const text = selectedOpt.textContent.trim();
+              input.value = text;
+              input.setAttribute('value', text);
+              closeListbox();
+            }
+            break;
+          }
+          case 'Escape': {
+            if (isOpen) {
+              ev.preventDefault();
+              closeListbox();
+            }
+            break;
+          }
+        }
+      });
+
+      allOptions.forEach((opt) => {
+        opt.addEventListener('click', () => {
+          const text = opt.textContent.trim();
+          input.value = text;
+          input.setAttribute('value', text);
+          closeListbox();
+          input.focus();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

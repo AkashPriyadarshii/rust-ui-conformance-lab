@@ -1,0 +1,156 @@
+{
+  "$schema": "../schemas/conformance-test-plan.schema.json",
+  "patternId": "menu-actions",
+  "version": "1.0.0",
+  "title": "W3C APG Menu Button & Actions Conformance",
+  "w3cSpec": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/",
+  "wcagCriteria": ["2.1.1", "2.1.2", "2.4.3", "4.1.2"],
+  "fixtures": {
+    "route": "/conformance?pattern=menu-actions",
+    "rootRole": "menu",
+    "selectors": {
+      "trigger": "[data-conformance-role='menu-trigger']",
+      "menu": "[data-conformance-role='menu']",
+      "menuitem1": "[data-conformance-role='menuitem'][data-conformance-id='item-new']",
+      "menuitem2": "[data-conformance-role='menuitem'][data-conformance-id='item-open']",
+      "menuitem3": "[data-conformance-role='menuitem'][data-conformance-id='item-save']"
+    }
+  },
+  "tests": [
+    {
+      "testId": "menu-open-roving-keyboard",
+      "title": "Trigger opens menu and arrow keys rove focus with wrap-around",
+      "wcagMapping": ["2.1.1", "2.4.3", "4.1.2"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Focus trigger button and verify initial collapsed state",
+          "action": {
+            "type": "focus",
+            "target": "trigger"
+          },
+          "expected": {
+            "focus": "trigger",
+            "targetForAttributes": "trigger",
+            "attributes": {
+              "aria-haspopup": "true",
+              "aria-expanded": "false"
+            },
+            "axeAudit": true
+          }
+        },
+        {
+          "step": 2,
+          "description": "Press ArrowDown to open menu and focus first menuitem",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowDown"
+          },
+          "expected": {
+            "visible": "menu",
+            "focus": "menuitem1",
+            "targetForAttributes": "trigger",
+            "attributes": {
+              "aria-expanded": "true"
+            }
+          }
+        },
+        {
+          "step": 3,
+          "description": "Press ArrowDown to rove focus to second menuitem",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowDown"
+          },
+          "expected": {
+            "focus": "menuitem2",
+            "targetForAttributes": "menuitem2",
+            "attributes": {
+              "tabindex": "0"
+            }
+          }
+        },
+        {
+          "step": 4,
+          "description": "Press ArrowDown to rove focus to third menuitem",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowDown"
+          },
+          "expected": {
+            "focus": "menuitem3",
+            "targetForAttributes": "menuitem3",
+            "attributes": {
+              "tabindex": "0"
+            }
+          }
+        },
+        {
+          "step": 5,
+          "description": "Press ArrowDown on last menuitem to wrap focus back to first menuitem",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowDown"
+          },
+          "expected": {
+            "focus": "menuitem1",
+            "targetForAttributes": "menuitem1",
+            "attributes": {
+              "tabindex": "0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "testId": "menu-escape-restoration",
+      "title": "Escape dismisses menu and restores focus to trigger button",
+      "wcagMapping": ["2.1.1", "2.4.3"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Focus trigger button",
+          "action": {
+            "type": "focus",
+            "target": "trigger"
+          },
+          "expected": {
+            "focus": "trigger"
+          }
+        },
+        {
+          "step": 2,
+          "description": "Press ArrowDown to open menu with focus on first menuitem",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowDown"
+          },
+          "expected": {
+            "visible": "menu",
+            "focus": "menuitem1",
+            "targetForAttributes": "trigger",
+            "attributes": {
+              "aria-expanded": "true"
+            }
+          }
+        },
+        {
+          "step": 3,
+          "description": "Press Escape to close menu and restore focus to trigger button",
+          "action": {
+            "type": "key_press",
+            "key": "Escape"
+          },
+          "expected": {
+            "hidden": "menu",
+            "focus": "trigger",
+            "targetForAttributes": "trigger",
+            "attributes": {
+              "aria-expanded": "false"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

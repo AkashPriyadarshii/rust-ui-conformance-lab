@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Broken Menu - TDD Negative Stub</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px;
+      margin: 0;
+      color: #111827;
+      background: #f9fafb;
+    }
+    .menu-container {
+      max-width: 300px;
+    }
+    button[data-conformance-role="menu-trigger"] {
+      padding: 8px 16px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    ul[role="menu"] {
+      list-style: none;
+      padding: 4px 0;
+      margin: 8px 0 0;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+    [role="menuitem"] {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 8px 14px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="conformance-root" data-conformance-ready="true">
+    <div class="menu-container">
+      <h1>Negative Stub: Broken Menu</h1>
+      <p>This menu fails to wrap roving focus on ArrowDown and fails to restore focus to the trigger on Escape.</p>
+
+      <button
+        type="button"
+        id="broken-menu-btn"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls="broken-actions-menu"
+        data-conformance-role="menu-trigger"
+      >
+        Actions
+      </button>
+
+      <ul
+        id="broken-actions-menu"
+        role="menu"
+        aria-labelledby="broken-menu-btn"
+        data-conformance-role="menu"
+        hidden
+      >
+        <li role="none">
+          <button
+            type="button"
+            role="menuitem"
+            id="item-new"
+            tabindex="0"
+            data-conformance-role="menuitem"
+            data-conformance-id="item-new"
+          >
+            New File
+          </button>
+        </li>
+        <li role="none">
+          <button
+            type="button"
+            role="menuitem"
+            id="item-open"
+            tabindex="0"
+            data-conformance-role="menuitem"
+            data-conformance-id="item-open"
+          >
+            Open...
+          </button>
+        </li>
+        <li role="none">
+          <button
+            type="button"
+            role="menuitem"
+            id="item-save"
+            tabindex="0"
+            data-conformance-role="menuitem"
+            data-conformance-id="item-save"
+          >
+            Save
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const trigger = document.getElementById('broken-menu-btn');
+      const menu = document.getElementById('broken-actions-menu');
+      const items = Array.from(menu.querySelectorAll('[role="menuitem"]'));
+
+      trigger.addEventListener('keydown', (ev) => {
+        if (ev.key === 'ArrowDown') {
+          ev.preventDefault();
+          menu.removeAttribute('hidden');
+          trigger.setAttribute('aria-expanded', 'true');
+          items[0].focus();
+        }
+      });
+
+      menu.addEventListener('keydown', (ev) => {
+        const currentItem = document.activeElement;
+        const currentIndex = items.indexOf(currentItem);
+
+        if (ev.key === 'ArrowDown') {
+          ev.preventDefault();
+          // INTENTIONALLY BROKEN:
+          // Clamps at last index without wrapping to first item!
+          if (currentIndex < items.length - 1) {
+            items[currentIndex + 1].focus();
+          }
+        } else if (ev.key === 'Escape') {
+          ev.preventDefault();
+          menu.setAttribute('hidden', '');
+          trigger.setAttribute('aria-expanded', 'false');
+          // INTENTIONALLY BROKEN:
+          // Does NOT restore focus to trigger button!
+          document.body.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

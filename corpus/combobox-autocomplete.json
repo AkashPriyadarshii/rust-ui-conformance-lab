@@ -1,0 +1,150 @@
+{
+  "$schema": "../schemas/conformance-test-plan.schema.json",
+  "patternId": "combobox-autocomplete",
+  "version": "1.0.0",
+  "title": "W3C APG Combobox with List Autocomplete Conformance",
+  "w3cSpec": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+  "wcagCriteria": ["2.1.1", "2.4.3", "4.1.2"],
+  "fixtures": {
+    "route": "/conformance?pattern=combobox-autocomplete",
+    "rootRole": "combobox",
+    "selectors": {
+      "combobox": "[data-conformance-role='combobox']",
+      "listbox": "[data-conformance-role='listbox']",
+      "option1": "[data-conformance-role='option'][data-conformance-id='opt-apple']",
+      "option2": "[data-conformance-role='option'][data-conformance-id='opt-banana']",
+      "option3": "[data-conformance-role='option'][data-conformance-id='opt-cherry']"
+    }
+  },
+  "tests": [
+    {
+      "testId": "combobox-open-arrowdown",
+      "title": "ArrowDown opens listbox and navigates options via active descendant",
+      "wcagMapping": ["2.1.1", "4.1.2"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Focus combobox input and verify initial collapsed state",
+          "action": {
+            "type": "focus",
+            "target": "combobox"
+          },
+          "expected": {
+            "focus": "combobox",
+            "targetForAttributes": "combobox",
+            "attributes": {
+              "role": "combobox",
+              "aria-autocomplete": "list",
+              "aria-expanded": "false"
+            },
+            "axeAudit": true
+          }
+        },
+        {
+          "step": 2,
+          "description": "Press ArrowDown to expand listbox and set first option as active descendant",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowDown"
+          },
+          "expected": {
+            "visible": "listbox",
+            "focus": "combobox",
+            "targetForAttributes": "combobox",
+            "attributes": {
+              "aria-expanded": "true",
+              "aria-activedescendant": "opt-apple"
+            }
+          }
+        },
+        {
+          "step": 3,
+          "description": "Press ArrowDown to advance active descendant to second option",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowDown"
+          },
+          "expected": {
+            "focus": "combobox",
+            "targetForAttributes": "combobox",
+            "attributes": {
+              "aria-expanded": "true",
+              "aria-activedescendant": "opt-banana"
+            }
+          }
+        },
+        {
+          "step": 4,
+          "description": "Press Escape to dismiss listbox and clear active descendant while keeping focus",
+          "action": {
+            "type": "key_press",
+            "key": "Escape"
+          },
+          "expected": {
+            "hidden": "listbox",
+            "focus": "combobox",
+            "targetForAttributes": "combobox",
+            "attributes": {
+              "aria-expanded": "false"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "testId": "combobox-filter-and-select",
+      "title": "Typing filters options and Enter selects active descendant and collapses listbox",
+      "wcagMapping": ["2.1.1", "2.4.3", "4.1.2"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Focus combobox and filter for 'Ban'",
+          "action": {
+            "type": "type_text",
+            "target": "combobox",
+            "text": "Ban"
+          },
+          "expected": {
+            "visible": "listbox",
+            "focus": "combobox",
+            "targetForAttributes": "combobox",
+            "attributes": {
+              "aria-expanded": "true"
+            }
+          }
+        },
+        {
+          "step": 2,
+          "description": "Press ArrowDown to select matching option Banana as active descendant",
+          "action": {
+            "type": "key_press",
+            "key": "ArrowDown"
+          },
+          "expected": {
+            "focus": "combobox",
+            "targetForAttributes": "combobox",
+            "attributes": {
+              "aria-activedescendant": "opt-banana"
+            }
+          }
+        },
+        {
+          "step": 3,
+          "description": "Press Enter to commit selection and collapse listbox",
+          "action": {
+            "type": "key_press",
+            "key": "Enter"
+          },
+          "expected": {
+            "hidden": "listbox",
+            "focus": "combobox",
+            "targetForAttributes": "combobox",
+            "attributes": {
+              "aria-expanded": "false"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

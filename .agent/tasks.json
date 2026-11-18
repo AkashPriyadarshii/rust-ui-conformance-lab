@@ -106,6 +106,43 @@
         "tests/conformance/tabs-stubs.spec.ts"
       ],
       "acceptanceCriteria": "Playwright runs tabs-automatic.json: broken tabs stub fails roving tabindex/aria-selected; compliant tabs stub passes"
+    },
+    {
+      "id": "task-8",
+      "phase": 3,
+      "title": "Combobox Autocomplete Pattern Spec & Conformance Suite",
+      "status": "completed",
+      "deliverables": [
+        "corpus/combobox-autocomplete.json",
+        "tests/stubs/compliant-combobox.html",
+        "tests/stubs/broken-combobox.html",
+        "tests/conformance/combobox-stubs.spec.ts"
+      ],
+      "acceptanceCriteria": "Playwright runs combobox-autocomplete.json: broken combobox fails aria-expanded/selection; compliant combobox passes all checks"
+    },
+    {
+      "id": "task-9",
+      "phase": 3,
+      "title": "Menu Actions Pattern Spec & Conformance Suite",
+      "status": "completed",
+      "deliverables": [
+        "corpus/menu-actions.json",
+        "tests/stubs/compliant-menu.html",
+        "tests/stubs/broken-menu.html",
+        "tests/conformance/menu-stubs.spec.ts"
+      ],
+      "acceptanceCriteria": "Playwright runs menu-actions.json: broken menu fails roving tabindex/escape restoration; compliant menu passes"
+    },
+    {
+      "id": "task-10",
+      "phase": 3,
+      "title": "Visual Regression Snapshot Pipeline & Engine",
+      "status": "completed",
+      "deliverables": [
+        "src/runner/visual-diff.ts",
+        "tests/conformance/visual-regression.spec.ts"
+      ],
+      "acceptanceCriteria": "Deterministic visual snapshot testing helper verifies modal and tabs layout per browser engine"
     }
   ]
 }

@@ -12,6 +12,16 @@ const COMPLIANT_TABS_URL = pathToFileURL(
 ).href;
 
 test.describe('Visual Regression Snapshot Pipeline', () => {
+  // Baselines are committed for chromium on win32 only; other targets have no
+  // reference images, so pixel comparison there would always fail.
+  test.skip(
+    process.platform !== 'win32',
+    'Snapshots exist for win32 only; commit baselines for this platform first.'
+  );
+  test.beforeEach(({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'chromium', 'Snapshots exist for chromium only.');
+  });
+
   test('captures and verifies modal dialog initial and opened snapshots', async ({
     page,
   }) => {

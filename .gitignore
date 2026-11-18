@@ -42,3 +42,5 @@ artifacts/assets/og.html
 
 # Local scratch
 .tmp-*
+
+.vercel

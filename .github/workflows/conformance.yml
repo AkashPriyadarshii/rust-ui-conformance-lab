@@ -83,6 +83,17 @@ jobs:
         env:
           CI: true
 
+      - name: Upload Playwright results
+        if: matrix.os == 'ubuntu-24.04' && matrix.browser == 'chromium'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: playwright-results
+          path: |
+            artifacts/conformance-results.json
+            artifacts/junit-report.xml
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Upload Test Artifacts on Failure
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -110,6 +121,12 @@ jobs:
 
       - name: Install Dependencies
         run: npm ci
+
+      - name: Download Playwright results
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: playwright-results
+          path: artifacts
 
       - name: Extract Conformance Matrix from Playwright Results
         run: node scripts/extract-matrix.ts
@@ -145,6 +162,12 @@ jobs:
 
       - name: Install Dependencies
         run: npm ci
+
+      - name: Download Fresh Matrix
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: conformance-badges
+          path: artifacts
 
       - name: Generate PR Summary Markdown
         run: npm run build:summary

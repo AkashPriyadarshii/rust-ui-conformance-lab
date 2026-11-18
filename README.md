@@ -1,93 +1,95 @@
 # Rust UI Conformance Lab
 
-[![Conformance Suite](https://img.shields.io/badge/WAI--ARIA_APG-1.2%2F1.3-blue.svg)](https://www.w3.org/WAI/ARIA/apg/)
-[![Engines](https://img.shields.io/badge/browsers-Chromium%20%7C%20Firefox%20%7C%20WebKit-success.svg)](https://playwright.dev)
-[![WCAG](https://img.shields.io/badge/WCAG-2.1%20%2F%202.2%20AA-brightgreen.svg)](https://www.w3.org/TR/WCAG22/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![APG conformance](artifacts/badges/conformance-summary.svg)](https://akashpriyadarshii.github.io/rust-ui-conformance-lab/)
+[![W3C APG 1.2](https://img.shields.io/badge/W3C%20APG-1.2-lightgrey.svg)](https://www.w3.org/WAI/ARIA/apg/)
+[![WCAG 2.1 AA](https://img.shields.io/badge/WCAG-2.1%20AA-lightgrey.svg)](https://www.w3.org/TR/WCAG21/)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
-A cross-framework test and conformance verification lab for Rust WebAssembly UI component libraries (**Leptos**, **Dioxus**, **Yew**).
+Keyboard and screen-reader behaviour tests for Rust WebAssembly UI components. Point it at a Leptos, Dioxus or Yew app that is already running and it replays a W3C APG interaction plan step by step: focus targets, focus traps, Escape handling, ARIA state, then an axe WCAG 2.1 A/AA scan at each step. Failures name the step, not the file.
 
----
+**[Read the latest run →](https://akashpriyadarshii.github.io/rust-ui-conformance-lab/)** · **[How the numbers are produced →](https://akashpriyadarshii.github.io/rust-ui-conformance-lab/method.html)**
 
-## The Problem
-Rust frontend components often look visually correct while failing critical accessibility contracts:
-- **Broken Focus Trapping**: Modals and drawers allow `Tab` navigation to leak into the inert background.
-- **Lost Focus Restoration**: When closing overlays, focus drops to `document.body` instead of returning to the trigger button.
-- **WASM Microtask Lag**: Event listener registration and focus management across `wasm_bindgen` FFI hops can desynchronize with user keystrokes.
-- **Engine-Specific Quirks**: WebKit/macOS Safari skips non-input interactive controls on `Tab` by default, failing components that pass on Chromium.
-- **SSR Hydration Desync**: Non-deterministic UUID generation breaks `aria-labelledby` and `aria-controls` bindings.
+## Quickstart
 
----
+Requires Node 23.6 or newer (the scripts run TypeScript directly).
 
-## The Solution
-The **Rust UI Conformance Lab** acts as the independent "Web Platform Tests (WPT)" for Rust frontend components. Instead of siloed, framework-specific unit tests, the Lab provides:
+```bash
+# against your own dev server
+npx ruic --url http://localhost:8080 --pattern dialog-modal
 
-1. **Declarative Conformance Corpus**: W3C APG interaction specifications written in schema-validated JSON/YAML state machines.
-2. **Multi-Browser Verification**: Automated headless test runs in Chromium (Blink), Firefox (Gecko), and WebKit (Safari).
-3. **Dual-Mode Audits**: Active focus state machine verification combined with automated `@axe-core/playwright` WCAG scans.
-4. **Lifecycle Handshake Protocol**: Eliminates flaky sleeps by waiting for the WASM `#conformance-root[data-conformance-ready="true"]` signal.
-5. **Machine-Readable Reports & Badges**: Emits JSON scorecards, JUnit XML, and dynamic README conformance badges.
+# list the bundled plans
+npx ruic --list-patterns
 
-```
-+-------------------------------------------------------------------------+
-|                  Declarative Conformance Corpus (YAML/JSON)             |
-|  - W3C APG Interaction Specifications                                  |
-|  - Keyboard Sequence State Machines (Dialog, Combobox, Tabs, Menu, Tree)|
-|  - ARIA Role/Attribute Contract & WCAG Assertions                       |
-+------------------------------------+------------------------------------+
-                                     |
-                                     v
-+-------------------------------------------------------------------------+
-|                 Playwright Conformance Runner Pipeline                  |
-|  +------------------------+  +-------------------+  +----------------+  |
-|  | WASM Lifecycle &       |  | Keyboard & Focus  |  | @axe-core      |  |
-|  | Hydration Handshake    |  | FSM Engine        |  | Playwright     |  |
-|  +------------------------+  +-------------------+  +----------------+  |
-|  Multi-Browser Execution: Chromium (Blink) | Firefox (Gecko) | WebKit   |
-+------------------------------------+------------------------------------+
-                                     |
-               +---------------------+---------------------+
-               |                     |                     |
-               v                     v                     v
-      +-----------------+   +-----------------+   +-----------------+
-      | Leptos Fixture  |   | Dioxus Fixture  |   |  Yew Fixture    |
-      | (/conformance)  |   | (/conformance)  |   | (/conformance)  |
-      +-----------------+   +-----------------+   +-----------------+
+# machine-readable output
+npx ruic --url http://localhost:8080 --pattern tabs-automatic --format json --browser webkit
 ```
 
----
+From a clone:
 
-## Directory Layout
-```
-├── AGENTS.md                 # Agent instructions & identity standards
-├── schemas/                  # Declarative test corpus JSON schemas
-│   └── conformance-test-plan.schema.json
-├── corpus/                   # W3C APG test specifications
-│   ├── dialog-modal.json
-│   └── tabs-automatic.json
-├── src/                      # Playwright test runner & engine
-│   ├── interpreter.ts
-│   ├── focus-engine.ts
-│   └── axe-audit.ts
-├── fixtures/                 # Reference Rust framework fixtures
-│   ├── leptos/
-│   ├── dioxus/
-│   └── yew/
-├── docs/                     # Specifications, ADRs, and blueprints
-└── tests/                    # End-to-end conformance test suites
+```bash
+git clone https://github.com/AkashPriyadarshii/rust-ui-conformance-lab
+cd rust-ui-conformance-lab
+npm install
+npx playwright install chromium firefox webkit
+npm run test:chromium        # 41 checks against the stub corpus
+npm run build:html           # rebuild the report in artifacts/
 ```
 
----
+The target must expose `#conformance-root[data-conformance-ready="true"]` once the WASM app has mounted. Every fixture in `fixtures/` does this, and the runner waits on it instead of sleeping.
 
-## Documentation
-- [Master Blueprint](docs/BLUEPRINT.md)
-- [Phase 0 Specification](docs/PHASE-0-SPEC.md)
-- [ADR-001: Declarative Corpus](docs/adr/ADR-001-declarative-corpus.md)
-- [ADR-002: Dual-Mode Accessibility Auditing](docs/adr/ADR-002-dual-mode-accessibility-auditing.md)
-- [ADR-003: Semantic DOM Markers](docs/adr/ADR-003-framework-agnostic-dom-markers.md)
-- [ADR-004: Decoupled Multi-Port Serving](docs/adr/ADR-004-decoupled-multi-port-serving.md)
+## What a plan looks like
 
----
+A plan is JSON, one file per APG pattern, validated against `schemas/conformance-test-plan.schema.json`:
+
+```json
+{
+  "patternId": "dialog-modal",
+  "wcagCriteria": ["2.1.1", "2.1.2", "2.4.3", "4.1.2"],
+  "fixtures": { "route": "/conformance?pattern=dialog-modal" },
+  "tests": [
+    {
+      "testId": "dialog-focus-trap",
+      "sequence": [
+        { "step": 2, "action": { "type": "key", "target": "Tab" }, "expected": { "focus": "[data-testid=close]" } }
+      ]
+    }
+  ]
+}
+```
+
+Steps assert a focus target, a visible/hidden state, or an ARIA attribute after each action. `src/runner/focus-engine.ts` walks the tab order; `src/runner/axe-audit.ts` audits the same step with axe-core tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`.
+
+## Scope, stated honestly
+
+Verified today: 41 browser checks over 6 APG plans (dialog, tabs, combobox, menu button, tree view, accordion), each check asserting focus, state and axe results, driven by hand-written HTML stubs that mirror every pattern in `tests/stubs/`.
+
+Not verified yet: the browser suite does not load a built WASM bundle. `fixtures/{leptos,dioxus,yew}` implement the dialog and tabs patterns and CI only runs `cargo check --target wasm32-unknown-unknown`. Tree view, accordion and combobox have plans but no fixture in any crate, so the report prints `none` for them. The published page states the same thing; it is generated from `artifacts/conformance-results.json`, never edited by hand.
+
+## Repository layout
+
+```
+corpus/       APG plans as JSON (6 patterns, 12 cases)
+schemas/      JSON schema the plans are validated against
+src/cli.ts    the ruic binary
+src/runner/   interpreter, focus state machine, axe audit
+fixtures/     Leptos 0.7, Dioxus 0.6, Yew 0.21 reference apps
+tests/        Playwright suite over the stub corpus
+scripts/      matrix extraction, SVG badges, static report generator
+artifacts/    report site, badges, extracted results (committed)
+```
+
+The report in `artifacts/` is generated: `scripts/extract-matrix.ts` reads the Playwright JSON output, `scripts/generate-matrix-html.ts` renders the pages and `scripts/generate-badges.ts` renders the shields. `npm run build:html` regenerates all twelve files.
+
+## Docs
+
+- [Method](https://akashpriyadarshii.github.io/rust-ui-conformance-lab/method.html)
+- [Blueprint](docs/BLUEPRINT.md) · [Phase 0 spec](docs/PHASE-0-SPEC.md)
+- [ADR-001 declarative corpus](docs/adr/ADR-001-declarative-corpus.md) · [ADR-002 dual-mode auditing](docs/adr/ADR-002-dual-mode-accessibility-auditing.md) · [ADR-003 DOM markers](docs/adr/ADR-003-framework-agnostic-dom-markers.md)
+
+## Contributing
+
+Issues and PRs are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: a new pattern starts as a plan under `corpus/`, then a failing stub, then the fixture. `npm run typecheck && npm run test:chromium` must pass before a PR.
 
 ## License
-MIT © Akash Priyadarshi
+
+Dual licensed under either [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. Copyright 2026 Akash Priyadarshi.

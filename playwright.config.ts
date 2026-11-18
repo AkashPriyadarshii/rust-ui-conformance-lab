@@ -13,7 +13,6 @@ export default defineConfig({
     ['junit', { outputFile: 'artifacts/junit-report.xml' }]
   ],
   use: {
-    baseURL: process.env.FIXTURE_URL || 'http://localhost:8080',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },

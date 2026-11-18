@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="243" height="20" role="img" aria-label="Tabs (automatic activation): 10/10">
+  <title>Tabs (automatic activation): 10/10</title>
+  <rect width="190" height="20" fill="#555"/>
+  <rect x="190" width="53" height="20" fill="#44cc11"/>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="110" text-rendering="geometricPrecision">
+    <text x="950" y="140" transform="scale(.1)">Tabs (automatic activation)</text>
+    <text x="2170" y="140" transform="scale(.1)">10/10</text>
+  </g>
+</svg>

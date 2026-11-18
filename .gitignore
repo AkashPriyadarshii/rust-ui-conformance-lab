@@ -28,3 +28,6 @@ artifacts/*.xml
 Cargo.lock
 pkg/
 *.wasm
+
+# Codegraph index
+.codegraph/

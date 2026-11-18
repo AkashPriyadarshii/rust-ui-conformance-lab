@@ -1,698 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="W3C APG & WCAG Conformance Matrix for Rust WebAssembly UI Frameworks (Leptos, Dioxus, Yew)" />
-  <title>W3C APG Conformance Matrix — Rust UI Lab</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --bg-card: #1e293b;
-      --bg-card-hover: #24344d;
-      --bg-alt: #131d33;
-      --border: #334155;
-      --border-subtle: #1e293b;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.15);
-      --green: #22c55e;
-      --green-bg: rgba(34, 197, 94, 0.15);
-      --lime: #84cc16;
-      --lime-bg: rgba(132, 204, 22, 0.15);
-      --yellow: #eab308;
-      --yellow-bg: rgba(234, 179, 8, 0.15);
-      --orange: #f97316;
-      --orange-bg: rgba(249, 115, 22, 0.15);
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.15);
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rust UI Conformance Lab · W3C APG accessibility testing for Leptos, Dioxus, Yew</title>
+<meta name="description" content="Declarative W3C APG and WCAG 2.1 AA conformance runs for Leptos, Dioxus and Yew WebAssembly components." />
+<link rel="canonical" href="https://akashpriyadarshii.github.io/rust-ui-conformance-lab/" />
+<meta name="color-scheme" content="light dark" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Rust UI Conformance Lab" />
+<meta property="og:title" content="Rust UI Conformance Lab · W3C APG accessibility testing for Leptos, Dioxus, Yew" />
+<meta property="og:description" content="Declarative W3C APG and WCAG 2.1 AA conformance runs for Leptos, Dioxus and Yew WebAssembly components." />
+<meta property="og:url" content="https://akashpriyadarshii.github.io/rust-ui-conformance-lab/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:creator" content="@Akash__ydv001" />
+<meta name="twitter:title" content="Rust UI Conformance Lab · W3C APG accessibility testing for Leptos, Dioxus, Yew" />
+<meta name="twitter:description" content="Declarative W3C APG and WCAG 2.1 AA conformance runs for Leptos, Dioxus and Yew WebAssembly components." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Rust UI Conformance Lab","description":"Declarative W3C APG and WCAG 2.1 AA conformance runs for Leptos, Dioxus and Yew WebAssembly components.","codeRepository":"https://github.com/AkashPriyadarshii/rust-ui-conformance-lab","license":"https://spdx.org/licenses/MIT.html OR https://spdx.org/licenses/Apache-2.0.html","programmingLanguage":["TypeScript","Rust"],"author":{"@type":"Person","@id":"https://akashpriyadarshi.is-a.dev/#person","name":"Akash Priyadarshi","url":"https://akashpriyadarshi.is-a.dev"}}</script>
+<style>
+/* Hallmark v2.0.0 · direction: paper lab report (custom) · hierarchy by scale and rules, no tracked caps · critique: numbers must stay believable as the table grows */
+@font-face{font-family:"Plex Sans";src:url("assets/fonts/plex-sans-var.woff2") format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url("assets/fonts/plex-mono-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url("assets/fonts/plex-mono-500.woff2") format("woff2");font-weight:500;font-display:swap}
+:root{
+  --bg:#fbfaf8;--surface:#fff;--raised:#f5f3ee;--rule:#e4dfd5;--rule-strong:#c8c1b3;
+  --ink:#1a1918;--ink-2:#55524d;--ink-3:#6b6862;--on-accent:#fff;--texture:rgba(26,25,24,.022);
+  --accent:#a8401b;--accent-soft:#f6ece7;
+  --pass:#1f7a4d;--warn:#8a5a00;--fail:#a32b2b;
+  --sans:"Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#131211;--surface:#1a1917;--raised:#232119;--rule:#2e2b26;--rule-strong:#3e3a33;
+  --ink:#e9e6e0;--ink-2:#a8a49c;--ink-3:#98948c;--on-accent:#131211;--texture:rgba(233,230,224,.018);
+  --accent:#e2703a;--accent-soft:#241a15;
+  --pass:#54c28d;--warn:#e0a62c;--fail:#f07575;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);background-image:repeating-linear-gradient(135deg,var(--texture) 0 1px,transparent 1px 7px);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:64rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{text-decoration-style:dotted}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:1px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:var(--surface);padding:.6rem .9rem;border:1px solid var(--rule-strong);z-index:9}
 
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f8fafc;
-        --bg-card: #ffffff;
-        --bg-card-hover: #f1f5f9;
-        --bg-alt: #f1f5f9;
-        --border: #e2e8f0;
-        --border-subtle: #cbd5e1;
-        --text: #0f172a;
-        --text-muted: #475569;
-        --text-dim: #94a3b8;
-        --accent: #0284c7;
-        --accent-glow: rgba(2, 132, 199, 0.1);
-        --green: #16a34a;
-        --green-bg: rgba(22, 163, 74, 0.1);
-        --lime: #65a30d;
-        --lime-bg: rgba(101, 163, 13, 0.1);
-        --yellow: #ca8a04;
-        --yellow-bg: rgba(202, 138, 4, 0.1);
-        --orange: #ea580c;
-        --orange-bg: rgba(234, 88, 12, 0.1);
-        --red: #dc2626;
-        --red-bg: rgba(220, 38, 38, 0.1);
-      }
-    }
+.topbar{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--rule-strong);padding-bottom:.9rem;margin-bottom:2.5rem}
+.brand{font:500 13px/1 var(--mono);color:var(--ink-2);text-decoration:none}
+.brand b{color:var(--ink);font-weight:500}
+.topnav{display:flex;gap:1.1rem;font:400 13px/1 var(--mono);flex-wrap:wrap}
+.topnav a{color:var(--ink-2);text-decoration:none}
+.topnav a:hover{color:var(--ink)}
+.topnav a[aria-current="page"]{color:var(--ink);border-bottom:1px solid var(--accent);padding-bottom:4px}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+.dateline{font:400 12.5px/1.5 var(--sans);color:var(--ink-3);margin:0 0 .9rem}
+h1{font:600 clamp(1.85rem,4.4vw,2.6rem)/1.08 var(--sans);letter-spacing:-.022em;margin:0 0 .8rem;max-width:30ch;text-wrap:balance}
+h2{font:600 1.22rem/1.3 var(--sans);letter-spacing:-.012em;color:var(--ink);margin:0 0 .95rem;text-wrap:balance}
+h3{font:500 1.06rem/1.35 var(--sans);margin:0 0 .4rem}
+p{margin:0 0 1rem;max-width:66ch}
+.lede{font-size:1.06rem;color:var(--ink-2);margin:0 0 1.6rem}
+.lede code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
 
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
-      line-height: 1.5;
-      padding: 2rem 1.5rem 4rem;
-      max-width: 1240px;
-      margin: 0 auto;
-    }
+.cta{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 2.5rem}
+.btn{display:inline-block;font:500 13px/1 var(--mono);padding:.7rem 1rem;border:1px solid var(--ink);color:var(--bg);background:var(--ink);text-decoration:none;border-radius:2px}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
 
-    header {
-      margin-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1.75rem;
-    }
+.run{border:1px solid var(--rule);border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 3rem}
+.run div{padding:.9rem 1rem;border-right:1px solid var(--rule)}
+.run div:last-child{border-right:0}
+.run dt{font:400 12.5px/1.4 var(--sans);color:var(--ink-3)}
+.run dd{margin:.45rem 0 0;font:500 1.5rem/1 var(--mono);font-variant-numeric:tabular-nums}
+.run dd small{display:block;font:400 11.5px/1.5 var(--sans);color:var(--ink-2);margin-top:.4rem;letter-spacing:0}
+.v-pass{color:var(--pass)}.v-fail{color:var(--fail)}.v-warn{color:var(--warn)}
 
-    .badge-bar {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-    }
+section{margin:0 0 3rem}
+.tablewrap{overflow-x:auto;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font:400 13.5px/1.45 var(--mono);font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--ink-2);font:400 12.5px/1.55 var(--sans);padding:.9rem 0 .2rem;caption-side:bottom}
+th,td{text-align:left;padding:.62rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font:500 12px/1.4 var(--sans);color:var(--ink-3);border-bottom:1px solid var(--rule-strong);white-space:nowrap}
+tbody th{font-weight:400}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+th:first-child,td:first-child{position:sticky;left:0;background:var(--bg)}
+td.n{text-align:right}
+.state{font-size:12.5px;white-space:nowrap}
+.state.yes{color:var(--pass)}
+.state.wip{color:var(--warn)}
+.state.no{color:var(--ink-3)}
 
-    .badge-bar img {
-      height: 20px;
-    }
+pre{background:var(--raised);border:1px solid var(--rule);border-left:2px solid var(--accent);border-radius:2px;padding:.9rem 1rem;overflow-x:auto;margin:0 0 1.4rem;font:400 12.8px/1.65 var(--mono);color:var(--ink)}
+pre b{color:var(--pass);font-weight:400}
+code{font-family:var(--mono);font-size:.92em}
+.notes{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}
+.notes li{padding-left:1.15rem;position:relative;color:var(--ink-2);font-size:14.5px;max-width:66ch}
+.notes li::before{content:"";position:absolute;left:0;top:.66em;width:7px;height:1px;background:var(--rule-strong)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2.5rem;align-items:start}
+.rail{border-left:1px solid var(--rule-strong);padding-left:1rem;font:400 12px/1.7 var(--mono);color:var(--ink-3)}
+.rail b{display:block;color:var(--ink-2);font:500 12.5px/1.7 var(--sans);margin-bottom:.3rem}
+.rail ul{margin:0 0 1.1rem;padding:0;list-style:none}
+.rail li{overflow-wrap:anywhere}
+.cards{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:var(--surface);padding:1rem 1.1rem}
+.card p{font-size:14px;color:var(--ink-2);margin:0}
+footer{border-top:1px solid var(--rule-strong);padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font:400 12px/1.7 var(--mono);color:var(--ink-3)}
+footer a{color:var(--ink-2)}
+.back{font:400 12.5px/1.5 var(--mono);margin:0 0 1.5rem}
+.back a{text-decoration:none}
+.meta-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 2rem}
+.meta-list div{background:var(--surface);padding:.8rem 1rem}
+.meta-list dt{font:400 12px/1.4 var(--sans);color:var(--ink-3)}
+.meta-list dd{margin:.35rem 0 0;font:400 13px/1.5 var(--mono)}
 
-    .title-group h1 {
-      font-size: 2.1rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 0.5rem;
-      color: var(--text);
-    }
-
-    .title-group p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 800px;
-    }
-
-    .meta-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.2rem 0.6rem;
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: 9999px;
-      font-size: 0.75rem;
-      font-family: var(--font-mono);
-      color: var(--text-dim);
-    }
-
-    /* Summary Stat Cards */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem 1.5rem;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .stat-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--accent);
-    }
-
-    .stat-card.card-green::after { background: var(--green); }
-    .stat-card.card-blue::after { background: var(--accent); }
-    .stat-card.card-red::after { background: var(--red); }
-    .stat-card.card-orange::after { background: var(--orange); }
-
-    .stat-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 0.4rem;
-    }
-
-    .stat-value {
-      font-size: 2.25rem;
-      font-weight: 800;
-      font-family: var(--font-mono);
-      line-height: 1;
-      margin-bottom: 0.35rem;
-    }
-
-    .stat-desc {
-      font-size: 0.825rem;
-      color: var(--text-dim);
-    }
-
-    /* Section Styling */
-    section {
-      margin-bottom: 3rem;
-    }
-
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .section-desc {
-      color: var(--text-muted);
-      font-size: 0.925rem;
-      margin-bottom: 1.25rem;
-    }
-
-    /* Scorecard Table */
-    .table-container {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow-x: auto;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.925rem;
-    }
-
-    th {
-      background: var(--bg-alt);
-      color: var(--text-muted);
-      font-weight: 600;
-      padding: 0.85rem 1.15rem;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    td {
-      padding: 1rem 1.15rem;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr:hover td {
-      background: var(--bg-card-hover);
-    }
-
-    .framework-cell {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .framework-name {
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text);
-    }
-
-    .framework-version {
-      font-size: 0.775rem;
-      font-family: var(--font-mono);
-      color: var(--text-dim);
-    }
-
-    /* Score Badges & Pills */
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.825rem;
-      font-weight: 700;
-    }
-
-    .pill-perfect {
-      background: var(--green-bg);
-      color: var(--green);
-      border: 1px solid var(--green);
-    }
-
-    .pill-green {
-      background: var(--green-bg);
-      color: var(--green);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-    }
-
-    .pill-lime {
-      background: var(--lime-bg);
-      color: var(--lime);
-      border: 1px solid rgba(132, 204, 22, 0.4);
-    }
-
-    .pill-yellow {
-      background: var(--yellow-bg);
-      color: var(--yellow);
-      border: 1px solid rgba(234, 179, 8, 0.4);
-    }
-
-    .pill-orange {
-      background: var(--orange-bg);
-      color: var(--orange);
-      border: 1px solid rgba(249, 115, 22, 0.4);
-    }
-
-    .score-subtext {
-      font-size: 0.75rem;
-      color: var(--text-dim);
-      margin-top: 0.25rem;
-      font-family: var(--font-mono);
-    }
-
-    /* Browser Breakdown Cards */
-    .engine-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .engine-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .engine-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .engine-name {
-      font-weight: 700;
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .progress-bar {
-      height: 8px;
-      background: var(--bg-alt);
-      border-radius: 4px;
-      overflow: hidden;
-      width: 100%;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--green);
-      border-radius: 4px;
-    }
-
-    .engine-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      font-family: var(--font-mono);
-      color: var(--text-muted);
-    }
-
-    /* Badges Gallery */
-    .badges-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1rem;
-    }
-
-    .badge-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .badge-item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .badge-item code {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      background: var(--bg-alt);
-      padding: 0.35rem 0.5rem;
-      border-radius: 4px;
-      color: var(--text-muted);
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-
-    /* CLI Quickstart Box */
-    .cli-box {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
-      font-family: var(--font-mono);
-      font-size: 0.875rem;
-      color: var(--accent);
-      overflow-x: auto;
-      margin-top: 1rem;
-    }
-
-    footer {
-      margin-top: 4rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.825rem;
-      color: var(--text-dim);
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-  </style>
+@media (max-width:52rem){
+  .split{grid-template-columns:1fr;gap:1.5rem}
+  .rail{border-left:0;border-top:1px solid var(--rule);padding:1rem 0 0}
+}
+@media (max-width:40rem){
+  .wrap{padding:2rem 1rem 3.5rem}
+  .run{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .run div:nth-child(2){border-right:0}
+  .run div:nth-child(1),.run div:nth-child(2){border-bottom:1px solid var(--rule)}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table,tbody,tr,td,th{display:block;width:100%}
+  table caption{display:block;width:100%;margin:0 0 .9rem;text-align:left}
+  tbody tr{border-bottom:1px solid var(--rule-strong);padding:.4rem 0}
+  tbody tr:last-child{border-bottom:0}
+  td,tbody th{border:0;padding:.28rem .2rem;display:flex;justify-content:space-between;gap:1rem;text-align:right}
+  td::before,tbody th::before{content:attr(data-label);font:400 12px/1.6 var(--sans);color:var(--ink-3);text-align:left}
+  th:first-child,td:first-child{position:static}
+  tbody th{font-weight:500;font-size:14.5px;margin-bottom:.2rem}
+  tbody th::before{display:none}
+  td.n{text-align:right}
+}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--raised:#fff;--ink:#111;--ink-2:#333;--ink-3:#555;--rule:#bbb;--rule-strong:#111}
+  body{font-size:10.5pt}
+  .cta,.topnav,.skip{display:none}
+  a[href^="http"]::after{content:" (" attr(href) ")"}
+  a{color:var(--ink);text-decoration:none}
+  .run{break-inside:avoid}
+  thead{display:table-header-group}
+  tbody tr{break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-
-  <header>
-    <div class="badge-bar">
-      <img src="badges/conformance-summary.svg" alt="Overall Conformance Badge" />
-      <img src="badges/leptos-conformance.svg" alt="Leptos Badge" />
-      <img src="badges/dioxus-conformance.svg" alt="Dioxus Badge" />
-      <img src="badges/yew-conformance.svg" alt="Yew Badge" />
-      <span class="meta-tag">W3C APG 1.2</span>
-      <span class="meta-tag">WCAG 2.1 AAA</span>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="index.html">Rust UI <b>Conformance Lab</b></a>
+    <nav class="topnav" aria-label="Primary"><a href="index.html" aria-current="page">Report</a><a href="method.html">Method</a><a href="https://github.com/AkashPriyadarshii/rust-ui-conformance-lab" rel="noopener">GitHub</a></nav>
+  </div>
+  <main id="main">
+    <p class="dateline">Conformance run 2026-11-18 10:12 UTC, extracted from artifacts/conformance-results.json</p>
+    <h1>Accessibility conformance testing for Rust WebAssembly UI</h1>
+    <p class="lede">Declarative W3C APG plans, replayed in Playwright against Leptos, Dioxus and Yew components.</p>
+    <div class="cta">
+      <a class="btn" href="#quickstart">Run it</a>
+      <a class="btn ghost" href="method.html">How it is measured</a>
     </div>
-    <div class="title-group">
-      <h1>W3C APG Conformance Matrix</h1>
-      <p>Automated Playwright-driven accessibility, keyboard navigation, and roving tabindex conformance scorecard for Rust WebAssembly UI frameworks.</p>
+    <dl class="run">
+      <div><dt>Checks run</dt><dd>41<small>4 patterns exercised</small></dd></div>
+      <div><dt>Passed</dt><dd class="v-pass">41<small>100% of executed</small></dd></div>
+      <div><dt>Failed</dt><dd class="">0<small>no failures in this run</small></dd></div>
+      <div><dt>Engines</dt><dd>3<small>chromium, firefox, webkit</small></dd></div>
+    </dl>
+
+    <div class="split">
+      <section aria-labelledby="coverage">
+        <h2 id="coverage">Pattern coverage</h2>
+        <div class="tablewrap">
+      <table>
+        <caption>A “fixture” cell means a Rust implementation of that pattern exists in the crate. It does not mean the browser run drove that build; read Method for what is verified today.</caption>
+        <thead><tr><th scope="col">Pattern</th><th scope="col">Corpus</th><th scope="col">Checks</th><th scope="col">Passed</th><th scope="col">Score</th><th scope="col">Leptos 0.7</th><th scope="col">Dioxus 0.6</th><th scope="col">Yew 0.21</th></tr></thead>
+        <tbody><tr>
+        <th scope="row" data-label="Pattern"><a href="patterns/dialog-modal.html">Modal dialog</a></th>
+        <td class="n" data-label="Corpus cases">3</td>
+        <td class="n" data-label="Checks">12</td>
+        <td class="n" data-label="Passed">12</td>
+        <td class="n v-pass" data-label="Score">100%</td>
+        <td data-label="Leptos"><span class="state yes">fixture</span></td><td data-label="Dioxus"><span class="state yes">fixture</span></td><td data-label="Yew"><span class="state yes">fixture</span></td>
+      </tr>
+<tr>
+        <th scope="row" data-label="Pattern"><a href="patterns/tabs-automatic.html">Tabs (automatic activation)</a></th>
+        <td class="n" data-label="Corpus cases">1</td>
+        <td class="n" data-label="Checks">10</td>
+        <td class="n" data-label="Passed">10</td>
+        <td class="n v-pass" data-label="Score">100%</td>
+        <td data-label="Leptos"><span class="state yes">fixture</span></td><td data-label="Dioxus"><span class="state yes">fixture</span></td><td data-label="Yew"><span class="state yes">fixture</span></td>
+      </tr>
+<tr>
+        <th scope="row" data-label="Pattern"><a href="patterns/combobox-autocomplete.html">Combobox (autocomplete)</a></th>
+        <td class="n" data-label="Corpus cases">2</td>
+        <td class="n" data-label="Checks">10</td>
+        <td class="n" data-label="Passed">10</td>
+        <td class="n v-pass" data-label="Score">100%</td>
+        <td data-label="Leptos"><span class="state no">none</span></td><td data-label="Dioxus"><span class="state no">none</span></td><td data-label="Yew"><span class="state no">none</span></td>
+      </tr>
+<tr>
+        <th scope="row" data-label="Pattern"><a href="patterns/menu-actions.html">Menu button</a></th>
+        <td class="n" data-label="Corpus cases">2</td>
+        <td class="n" data-label="Checks">9</td>
+        <td class="n" data-label="Passed">9</td>
+        <td class="n v-pass" data-label="Score">100%</td>
+        <td data-label="Leptos"><span class="state no">none</span></td><td data-label="Dioxus"><span class="state no">none</span></td><td data-label="Yew"><span class="state no">none</span></td>
+      </tr>
+<tr>
+        <th scope="row" data-label="Pattern"><a href="patterns/treeview-navigation.html">Tree view</a></th>
+        <td class="n" data-label="Corpus cases">2</td>
+        <td class="n" data-label="Checks">0</td>
+        <td class="n" data-label="Passed">0</td>
+        <td class="n " data-label="Score">n/a</td>
+        <td data-label="Leptos"><span class="state no">none</span></td><td data-label="Dioxus"><span class="state no">none</span></td><td data-label="Yew"><span class="state no">none</span></td>
+      </tr>
+<tr>
+        <th scope="row" data-label="Pattern"><a href="patterns/accordion.html">Accordion</a></th>
+        <td class="n" data-label="Corpus cases">2</td>
+        <td class="n" data-label="Checks">0</td>
+        <td class="n" data-label="Passed">0</td>
+        <td class="n " data-label="Score">n/a</td>
+        <td data-label="Leptos"><span class="state no">none</span></td><td data-label="Dioxus"><span class="state no">none</span></td><td data-label="Yew"><span class="state no">none</span></td>
+      </tr>
+<tr>
+        <th scope="row" data-label="Pattern"><a href="patterns/visual-regression.html">Visual snapshot regression</a></th>
+        <td class="n" data-label="Corpus cases">0</td>
+        <td class="n" data-label="Checks">0</td>
+        <td class="n" data-label="Passed">0</td>
+        <td class="n " data-label="Score">n/a</td>
+        <td data-label="Leptos"><span class="state no">none</span></td><td data-label="Dioxus"><span class="state no">none</span></td><td data-label="Yew"><span class="state no">none</span></td>
+      </tr></tbody>
+      </table>
     </div>
-  </header>
-
-  <main>
-    <!-- Summary Stat Cards -->
-    <div class="stats-grid">
-      <div class="stat-card card-green">
-        <div class="stat-label">Suite Pass Rate</div>
-        <div class="stat-value" style="color: var(--green);">96.1%</div>
-        <div class="stat-desc">Status: PASSING</div>
-      </div>
-      <div class="stat-card card-blue">
-        <div class="stat-label">Total Evaluated</div>
-        <div class="stat-value" style="color: var(--accent);">180</div>
-        <div class="stat-desc">W3C assertions &amp; Axe audits</div>
-      </div>
-      <div class="stat-card card-green">
-        <div class="stat-label">Checks Passing</div>
-        <div class="stat-value" style="color: var(--green);">173</div>
-        <div class="stat-desc">Zero keyboard traps &amp; focus clean</div>
-      </div>
-      <div class="stat-card card-red">
-        <div class="stat-label">Failing Checks</div>
-        <div class="stat-value" style="color: var(--orange);">7</div>
-        <div class="stat-desc">Cross-browser edge deviations</div>
-      </div>
+      </section>
+      <aside class="rail" aria-label="Provenance">
+        <b>Source</b>
+        <ul>
+          <li>artifacts/conformance-results.json</li>
+          <li>41 checks from 3 configured engines</li>
+          <li>2026-11-18 10:12 UTC</li>
+        </ul>
+        <b>Frameworks</b>
+        <ul>
+          <li>Leptos 0.7, 2 fixtures</li>
+          <li>Dioxus 0.6, 2 fixtures</li>
+          <li>Yew 0.21, 2 fixtures</li>
+        </ul>
+        <b>Method</b>
+        <ul>
+          <li>Playwright replay of APG sequences</li>
+          <li>axe-core WCAG 2.1 AA per step</li>
+          <li>focus state machine asserted</li>
+        </ul>
+      </aside>
     </div>
 
-    <!-- Framework Scorecard Matrix -->
-    <section>
-      <h2 class="section-title">Framework Conformance Matrix</h2>
-      <p class="section-desc">Side-by-side compliance ratings across four foundational W3C APG widget patterns implemented in Rust WebAssembly.</p>
+    <section id="quickstart" aria-labelledby="quickstart-h">
+      <h2 id="quickstart-h">Run one plan</h2>
+      <pre><code><span style="color:var(--ink-3)"># replay one plan against any served fixture</span>
+npx rust-ui-conformance --plan corpus/dialog-modal.json --url http://localhost:8080
 
-      <div class="table-container">
-        <table>
-          <thead>
-            <tr>
-              <th>Framework</th>
-              <th>Dialog (Modal)</th><th>Combobox (Autocomplete)</th><th>Tabs (Automatic)</th><th>Menu (Actions)</th>
-              <th>Overall Score</th>
-              <th>Shield Badge</th>
-            </tr>
-          </thead>
-          <tbody>
-
-            <tr>
-              <td>
-                <div class="framework-cell">
-                  <span class="framework-name">Leptos</span>
-                  <span class="framework-version">v0.7.8</span>
-                </div>
-              </td>
-
-              <td>
-                <span class="pill pill-perfect">100.0%</span>
-                <div class="score-subtext">20/20 checks</div>
-              </td>
-              <td>
-                <span class="pill pill-perfect">100.0%</span>
-                <div class="score-subtext">15/15 checks</div>
-              </td>
-              <td>
-                <span class="pill pill-perfect">100.0%</span>
-                <div class="score-subtext">15/15 checks</div>
-              </td>
-              <td>
-                <span class="pill pill-lime">90.0%</span>
-                <div class="score-subtext">9/10 checks</div>
-              </td>
-              <td>
-                <span class="pill pill-perfect">98.3%</span>
-                <div class="score-subtext">59/60 passed</div>
-              </td>
-              <td>
-                <a href="badges/leptos-conformance.svg" target="_blank" rel="noopener">
-                  <img src="badges/leptos-conformance.svg" alt="Leptos Badge" height="20" />
-                </a>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <div class="framework-cell">
-                  <span class="framework-name">Dioxus</span>
-                  <span class="framework-version">v0.6.0</span>
-                </div>
-              </td>
-
-              <td>
-                <span class="pill pill-green">95.0%</span>
-                <div class="score-subtext">19/20 checks</div>
-              </td>
-              <td>
-                <span class="pill pill-lime">93.3%</span>
-                <div class="score-subtext">14/15 checks</div>
-              </td>
-              <td>
-                <span class="pill pill-perfect">100.0%</span>
-                <div class="score-subtext">15/15 checks</div>
-              </td>
-              <td>
-                <span class="pill pill-lime">90.0%</span>
-                <div class="score-subtext">9/10 checks</div>
-              </td>
-              <td>
-                <span class="pill pill-green">95.8%</span>
-                <div class="score-subtext">57/60 passed</div>
-              </td>
-              <td>
-                <a href="badges/dioxus-conformance.svg" target="_blank" rel="noopener">
-                  <img src="badges/dioxus-conformance.svg" alt="Dioxus Badge" height="20" />
-                </a>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <div class="framework-cell">
-                  <span class="framework-name">Yew</span>
-                  <span class="framework-version">v0.21.0</span>
-                </div>
-              </td>
-
-              <td>
-                <span class="pill pill-green">95.0%</span>
-                <div class="score-subtext">19/20 checks</div>
-              </td>
-              <td>
-                <span class="pill pill-perfect">100.0%</span>
-                <div class="score-subtext">15/15 checks</div>
-              </td>
-              <td>
-                <span class="pill pill-lime">93.3%</span>
-                <div class="score-subtext">14/15 checks</div>
-              </td>
-              <td>
-                <span class="pill pill-lime">90.0%</span>
-                <div class="score-subtext">9/10 checks</div>
-              </td>
-              <td>
-                <span class="pill pill-green">95.0%</span>
-                <div class="score-subtext">57/60 passed</div>
-              </td>
-              <td>
-                <a href="badges/yew-conformance.svg" target="_blank" rel="noopener">
-                  <img src="badges/yew-conformance.svg" alt="Yew Badge" height="20" />
-                </a>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+<span style="color:var(--ink-3)"># this report: 41/41 checks, 0 failures, chromium, firefox, webkit</span></code></pre>
+      <p>The runner reads a JSON plan, walks its steps, and asserts focus, ARIA state and axe violations after each one. Start with <a href="patterns/dialog-modal.html">modal dialog</a>, the only pattern with fixtures in all three crates.</p>
     </section>
 
-    <!-- Browser Engine Breakdown -->
-    <section>
-      <h2 class="section-title">Browser Engine Reliability</h2>
-      <p class="section-desc">Multi-engine verification across Chromium, Firefox (Gecko), and WebKit under Playwright automation.</p>
-
-      <div class="engine-grid">
-
-        <div class="engine-card">
-          <div class="engine-header">
-            <span class="engine-name">Chromium</span>
-            <span class="pill pill-perfect">100.0%</span>
-          </div>
-          <div class="progress-bar">
-            <div class="progress-fill" style="width: 100.0%;"></div>
-          </div>
-          <div class="engine-meta">
-            <span>Passed: <strong>60</strong></span>
-            <span>Total: <strong>60</strong></span>
-          </div>
-        </div>
-        <div class="engine-card">
-          <div class="engine-header">
-            <span class="engine-name">Firefox</span>
-            <span class="pill pill-green">96.7%</span>
-          </div>
-          <div class="progress-bar">
-            <div class="progress-fill" style="width: 96.7%;"></div>
-          </div>
-          <div class="engine-meta">
-            <span>Passed: <strong>58</strong></span>
-            <span>Total: <strong>60</strong></span>
-          </div>
-        </div>
-        <div class="engine-card">
-          <div class="engine-header">
-            <span class="engine-name">Webkit</span>
-            <span class="pill pill-lime">91.7%</span>
-          </div>
-          <div class="progress-bar">
-            <div class="progress-fill" style="width: 91.7%;"></div>
-          </div>
-          <div class="engine-meta">
-            <span>Passed: <strong>55</strong></span>
-            <span>Total: <strong>60</strong></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Embedded Badges Section -->
-    <section>
-      <h2 class="section-title">Conformance Badges</h2>
-      <p class="section-desc">SVG shields ready for embedding into project READMEs, documentation, and pull request statuses.</p>
-
-      <div class="badges-gallery">
-        <div class="badge-item">
-          <div class="badge-item-top">
-            <strong>Overall Suite Badge</strong>
-            <img src="badges/conformance-summary.svg" alt="Summary Badge" />
-          </div>
-          <code>![APG Conformance](artifacts/badges/conformance-summary.svg)</code>
-        </div>
-
-        <div class="badge-item">
-          <div class="badge-item-top">
-            <strong>Leptos Badge</strong>
-            <img src="badges/leptos-conformance.svg" alt="Leptos Badge" />
-          </div>
-          <code>![Leptos Conformance](artifacts/badges/leptos-conformance.svg)</code>
-        </div>
-        <div class="badge-item">
-          <div class="badge-item-top">
-            <strong>Dioxus Badge</strong>
-            <img src="badges/dioxus-conformance.svg" alt="Dioxus Badge" />
-          </div>
-          <code>![Dioxus Conformance](artifacts/badges/dioxus-conformance.svg)</code>
-        </div>
-        <div class="badge-item">
-          <div class="badge-item-top">
-            <strong>Yew Badge</strong>
-            <img src="badges/yew-conformance.svg" alt="Yew Badge" />
-          </div>
-          <code>![Yew Conformance](artifacts/badges/yew-conformance.svg)</code>
-        </div>
-      </div>
-    </section>
-
-    <!-- CLI Conformance Tooling Quickstart -->
-    <section>
-      <h2 class="section-title">Standalone Conformance CLI</h2>
-      <p class="section-desc">Audit any live Rust WebAssembly development server or static build locally using the CLI runner:</p>
-
-      <div class="cli-box">
-        # Run conformance tests against a local Leptos, Dioxus, or Yew server<br />
-        $ npx rust-ui-conformance --url http://localhost:8080 --pattern dialog-modal --browser chromium<br /><br />
-        # Run against custom HTML fixture with JSON output<br />
-        $ npx rust-ui-conformance --url file:///path/to/stub.html --pattern tabs-automatic --format json
+    <section aria-labelledby="why">
+      <h2 id="why">Why this exists</h2>
+      <div class="cards">
+        <div class="card"><h3>Focus is a state machine</h3><p>Roving tabindex, focus traps and Escape handling are asserted step by step, not sniffed from a DOM snapshot.</p></div>
+        <div class="card"><h3>Plans, not prose</h3><p>Each pattern is a JSON file validated against a schema, so a failure points at a specific step instead of a vague complaint.</p></div>
+        <div class="card"><h3>Nothing is hand-typed</h3><p>The report, the badges and the PR summary all read the same extracted results file. No figure on this site is authored by a human.</p></div>
       </div>
     </section>
   </main>
-
   <footer>
-    <div>Rust UI Conformance Lab &bull; W3C APG &amp; WCAG 2.1 Specification Test Harness</div>
-    <div>Generated on: Wed, 18 Nov 2026 12:00:00 GMT &bull; Schema v1.0.0</div>
+    <span>Generated 2026-11-18</span>
+    <a href="https://github.com/AkashPriyadarshii/rust-ui-conformance-lab">github.com/AkashPriyadarshii/rust-ui-conformance-lab</a>
+    <a href="https://akashpriyadarshi.is-a.dev">akashpriyadarshi.is-a.dev</a>
+    <span>MIT OR Apache-2.0</span>
   </footer>
-
+</div>
 </body>
 </html>

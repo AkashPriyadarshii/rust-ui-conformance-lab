@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://akashpriyadarshii.github.io/rust-ui-conformance-lab/sitemap.xml

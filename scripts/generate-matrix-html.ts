@@ -248,6 +248,7 @@ function page(opts: PageOptions): string {
 <meta name="twitter:title" content="${escapeHtml(opts.title)}" />
 <meta name="twitter:description" content="${escapeHtml(opts.description)}" />
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="${up}assets/apple-touch-icon.png" />
 ${ld}
 <style>${style(opts.depth)}</style>
 </head>

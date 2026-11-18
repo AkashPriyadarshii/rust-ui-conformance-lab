@@ -9,8 +9,6 @@
 
 Keyboard and screen-reader behaviour tests for Rust WebAssembly UI components. Point it at a Leptos, Dioxus or Yew app that is already running and it replays a W3C APG interaction plan step by step: focus targets, focus traps, Escape handling, ARIA state, then an axe WCAG 2.1 A/AA scan at each step. Failures name the step, not the file.
 
-![The published report: 41 checks, 41 passed, engine list and per-pattern coverage](docs/assets/report.png)
-
 **[Read the latest run →](https://rust-ui-conformance.vercel.app/)** · **[How the numbers are produced →](https://rust-ui-conformance.vercel.app/method.html)**
 
 ## Quickstart

@@ -72,7 +72,7 @@ Verified today: 41 browser checks over 6 APG plans (dialog, tabs, combobox, menu
 
 Not verified yet: the browser suite does not load a built WASM bundle. `fixtures/{leptos,dioxus,yew}` implement the dialog and tabs patterns and CI only runs `cargo check --target wasm32-unknown-unknown`. Tree view, accordion and combobox have plans but no fixture in any crate, so the report prints `none` for them. The published page states the same thing; it is generated from `artifacts/conformance-results.json`, never edited by hand.
 
-Chromium and Firefox are the pass bar. WebKit runs are informational, because Safari does not tab to links by default and focus-trap plans therefore reach different elements.
+Chromium and Firefox gate CI. WebKit runs as a non-blocking job: it passes on `ubuntu-24.04` (39 passed, 2 skipped) but fails focus assertions on the macOS and Windows runners, and the cause is not established yet. A report is green only for the engines in its run line.
 
 ## CLI
 

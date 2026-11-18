@@ -1,0 +1,7 @@
+# Normalize line endings; mark binaries so diffs stay sane.
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+*.ico binary
+*.icns binary
+*.js linguist-vendored=false

@@ -18,6 +18,7 @@ test-results/
 playwright-report/
 blob-report/
 artifacts/*.png
+!artifacts/assets/og.png
 artifacts/*.json
 !artifacts/conformance-matrix.json
 artifacts/*.xml
@@ -31,6 +32,9 @@ pkg/
 
 # Codegraph index
 .codegraph/
+
+# Agent loop state (local only)
+.agent/
 
 # Generated social card source (og.png is committed)
 artifacts/assets/og.html

@@ -2,7 +2,7 @@
 
 > Open-source keyboard and screen-reader conformance runner for Rust WebAssembly UI built with Leptos, Dioxus or Yew. It replays declarative W3C APG interaction plans in Playwright and asserts focus, ARIA state and axe WCAG 2.1 AA results after each step.
 
-Last run: 41/41 checks passed, 0 failed. Engines configured: chromium, firefox, webkit. Run at 2026-11-18T11:03:30.039Z.
+Last run: 41/41 checks passed, 0 failed. Engines configured: chromium, firefox, webkit. Run at 2026-11-18T11:33:15.309Z.
 
 ## Start
 

@@ -2,7 +2,7 @@
 
 **All checks passed** (41/41 checks, 100%)
 
-Run `2026-11-18T11:03:30.039Z`, 38.5s, engines configured: chromium, firefox, webkit.
+Run `2026-11-18T11:33:15.309Z`, 41.8s, engines configured: chromium, firefox, webkit.
 
 | Pattern | Corpus cases | Checks | Passed | Score | Leptos 0.7 | Dioxus 0.6 | Yew 0.21 |
 | --- | --- | --- | --- | --- | --- | --- | --- |

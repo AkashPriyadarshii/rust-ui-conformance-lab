@@ -4,6 +4,9 @@
   "description": "Shared W3C APG & WCAG conformance test runner for Rust WebAssembly UI frameworks",
   "main": "dist/index.js",
   "type": "module",
+  "bin": {
+    "rust-ui-conformance": "./bin/rust-ui-conformance.js"
+  },
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
@@ -11,7 +14,9 @@
     "test:chromium": "playwright test --project=chromium",
     "test:firefox": "playwright test --project=firefox",
     "test:webkit": "playwright test --project=webkit",
-    "build:badges": "node scripts/generate-badges.ts"
+    "build:badges": "node scripts/generate-badges.ts",
+    "build:html": "node scripts/generate-matrix-html.ts",
+    "cli": "node bin/rust-ui-conformance.js"
   },
   "keywords": ["rust", "wasm", "a11y", "accessibility", "conformance", "playwright", "wai-aria"],
   "author": "Akash Priyadarshi",

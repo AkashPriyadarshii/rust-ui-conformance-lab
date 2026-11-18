@@ -143,6 +143,39 @@
         "tests/conformance/visual-regression.spec.ts"
       ],
       "acceptanceCriteria": "Deterministic visual snapshot testing helper verifies modal and tabs layout per browser engine"
+    },
+    {
+      "id": "task-11",
+      "phase": 4,
+      "title": "Interactive HTML Conformance Matrix Dashboard",
+      "status": "completed",
+      "deliverables": [
+        "scripts/generate-matrix-html.ts",
+        "artifacts/index.html"
+      ],
+      "acceptanceCriteria": "Script parses conformance-matrix.json and generates responsive HTML scorecard suitable for GitHub Pages"
+    },
+    {
+      "id": "task-12",
+      "phase": 4,
+      "title": "Standalone Conformance CLI Executable",
+      "status": "completed",
+      "deliverables": [
+        "bin/rust-ui-conformance.js",
+        "src/cli.ts",
+        "package.json"
+      ],
+      "acceptanceCriteria": "CLI parses arguments (--url, --pattern, --browser) and runs conformance test against any server URL"
+    },
+    {
+      "id": "task-13",
+      "phase": 4,
+      "title": "GitHub Pages CI Deployment & Matrix Sync",
+      "status": "completed",
+      "deliverables": [
+        ".github/workflows/pages.yml"
+      ],
+      "acceptanceCriteria": "Automated workflow deploys artifacts/ dashboard and badges to GitHub Pages on release/push"
     }
   ]
 }

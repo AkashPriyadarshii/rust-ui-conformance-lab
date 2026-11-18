@@ -5,6 +5,17 @@ on:
     branches:
       - main
       - master
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'corpus/**'
+      - 'fixtures/**'
+      - 'schemas/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'playwright.config.ts'
+      - '.github/workflows/conformance.yml'
   pull_request:
     branches:
       - main

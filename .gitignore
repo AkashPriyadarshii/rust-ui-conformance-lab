@@ -44,3 +44,6 @@ artifacts/assets/og.html
 .tmp-*
 
 .vercel
+
+# Demo render frames
+scripts/demo/.frames

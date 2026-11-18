@@ -15,6 +15,8 @@ Keyboard and screen-reader behaviour tests for Rust WebAssembly UI components. P
 
 ## Quickstart
 
+![ruic listing the bundled plans and running the dialog plan: 3 checks, 3 passed](docs/assets/demo.gif)
+
 Requires Node 23.6 or newer (the scripts run TypeScript directly).
 
 ```bash

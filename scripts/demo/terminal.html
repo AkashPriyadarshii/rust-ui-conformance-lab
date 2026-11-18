@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ruic demo</title>
+<style>
+  :root {
+    --bg: #131211;
+    --surface: #1a1917;
+    --rule: #2e2b26;
+    --ink: #e9e6e0;
+    --ink-2: #a8a49c;
+    --ink-3: #857f76;
+    --pass: #54c28d;
+    --accent: #e2703a;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  html, body { margin: 0; height: 100%; background: #0d0c0b; }
+  body { display: grid; place-items: center; font: 400 15.5px/1.65 var(--mono); }
+  .win {
+    width: 1000px; height: 620px; box-sizing: border-box;
+    background: var(--bg); border: 1px solid var(--rule); border-radius: 10px;
+    overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); }
+  .title { margin-left: 10px; color: var(--ink-3); font-size: 12.5px; }
+  .pad { padding: 26px 30px; flex: 1; }
+  .line { white-space: pre; color: var(--ink); }
+  .dim { color: var(--ink-2); }
+  .path { color: var(--ink-3); }
+  .ok { color: var(--pass); }
+  .prompt { color: var(--accent); }
+  .cursor { display: inline-block; width: 8px; height: 17px; background: var(--ink); vertical-align: -3px; }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">~/my-leptos-app</span></div>
+  <div class="pad" id="pad"></div>
+</div>
+<script>
+const SCRIPT = [
+  { t: 0.3,  kind: 'cmd',  text: 'npx ruic --list-patterns' },
+  { t: 1.6,  kind: 'out',  text: 'Available W3C APG Test Plans:' },
+  { t: 2.0,  kind: 'out',  text: '  - dialog-modal            : W3C APG Modal Dialog Conformance (3 tests)' },
+  { t: 2.4,  kind: 'out',  text: '  - tabs-automatic          : W3C APG Tabs Conformance (1 tests)' },
+  { t: 2.8,  kind: 'out',  text: '  - combobox-autocomplete   : W3C APG Combobox Conformance (2 tests)' },
+  { t: 3.6,  kind: 'cmd',  text: 'npx ruic --url http://localhost:8080 --pattern dialog-modal' },
+  { t: 5.0,  kind: 'pass', text: '[1/3] dialog-focus-trap: PASS (61ms)' },
+  { t: 5.6,  kind: 'pass', text: '[2/3] dialog-escape-restoration: PASS (58ms)' },
+  { t: 6.2,  kind: 'pass', text: '[3/3] dialog-modal-escape-restoration: PASS (68ms)' },
+  { t: 6.9,  kind: 'sum',  text: 'Total: 3 | Passed: 3 | Failed: 0 | Rate: 100.0%' },
+];
+const pad = document.getElementById('pad');
+const start = performance.now();
+function typed(text, chars, withCursor) {
+  const span = document.createElement('span');
+  span.textContent = text.slice(0, chars);
+  pad.appendChild(span);
+  if (withCursor) { const c = document.createElement('span'); c.className = 'cursor'; pad.appendChild(c); }
+  return span;
+}
+function render(now) {
+  const t = (now - start) / 1000;
+  pad.textContent = '';
+  let shown = 0;
+  for (const item of SCRIPT) {
+    if (t < item.t) break;
+    shown = SCRIPT.indexOf(item) + 1;
+    const isCmd = item.kind === 'cmd';
+    const dur = isCmd ? 0.55 : 0.12;
+    const chars = Math.min(item.text.length, Math.round(((t - item.t) / dur) * item.text.length));
+    const line = document.createElement('div');
+    line.className = 'line';
+    if (item.kind === 'pass' || item.kind === 'sum') line.classList.add('ok');
+    if (item.kind === 'out') line.classList.add('dim');
+    const typing = chars < item.text.length;
+    const pre = isCmd ? '<span class="prompt">$ </span><span class="path">my-leptos-app</span> ' : '';
+    line.innerHTML = pre;
+    line.appendChild(document.createTextNode(item.text.slice(0, chars)));
+    if (typing) { const c = document.createElement('span'); c.className = 'cursor'; line.appendChild(c); }
+    pad.appendChild(line);
+    if (typing) break;
+  }
+  if (shown === SCRIPT.length && t > 7.6) {
+    const c = document.createElement('div');
+    c.innerHTML = '<span class="prompt">$ </span><span class="cursor"></span>';
+    pad.appendChild(c);
+  }
+  if (t < 8.6) requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+</script>
+</body>
+</html>

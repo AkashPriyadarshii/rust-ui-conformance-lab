@@ -5,3 +5,8 @@
 *.ico binary
 *.icns binary
 *.js linguist-vendored=false
+
+# GitHub language stats: source only, generated report is documentation
+artifacts/** linguist-documentation
+tests/stubs/** linguist-documentation
+docs/** linguist-documentation

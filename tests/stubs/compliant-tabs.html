@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Compliant W3C APG Tabs - Conformance Stub</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px;
+      margin: 0;
+      color: #111827;
+      background: #f9fafb;
+    }
+    .tabs-container {
+      max-width: 600px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    [role="tablist"] {
+      display: flex;
+      gap: 4px;
+      border-bottom: 2px solid #e5e7eb;
+      margin-bottom: 16px;
+    }
+    [role="tab"] {
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      color: #4b5563;
+      border-radius: 4px 4px 0 0;
+    }
+    [role="tab"]:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+    [role="tab"][aria-selected="true"] {
+      color: #2563eb;
+      border-bottom-color: #2563eb;
+      font-weight: 600;
+    }
+    [role="tabpanel"] {
+      padding: 12px 4px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    [role="tabpanel"]:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div id="conformance-root" data-conformance-ready="true">
+    <div class="tabs-container">
+      <h1 style="font-size: 1.25rem; margin-top: 0;">System Settings</h1>
+      <div
+        role="tablist"
+        aria-label="Configuration Settings"
+        data-conformance-role="tablist"
+      >
+        <button
+          type="button"
+          role="tab"
+          id="tab-1"
+          aria-selected="true"
+          aria-controls="panel-1"
+          tabindex="0"
+          data-conformance-role="tab"
+          data-conformance-id="tab-1"
+        >
+          General
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-2"
+          aria-selected="false"
+          aria-controls="panel-2"
+          tabindex="-1"
+          data-conformance-role="tab"
+          data-conformance-id="tab-2"
+        >
+          Security
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-3"
+          aria-selected="false"
+          aria-controls="panel-3"
+          tabindex="-1"
+          data-conformance-role="tab"
+          data-conformance-id="tab-3"
+        >
+          Advanced
+        </button>
+      </div>
+
+      <div
+        role="tabpanel"
+        id="panel-1"
+        aria-labelledby="tab-1"
+        tabindex="0"
+        data-conformance-role="tabpanel"
+        data-conformance-id="panel-1"
+      >
+        <p>General configuration options including project name, environment, and regional defaults.</p>
+      </div>
+
+      <div
+        role="tabpanel"
+        id="panel-2"
+        aria-labelledby="tab-2"
+        tabindex="0"
+        hidden
+        data-conformance-role="tabpanel"
+        data-conformance-id="panel-2"
+      >
+        <p>Security policies, access keys, authentication mechanisms, and session lifespans.</p>
+      </div>
+
+      <div
+        role="tabpanel"
+        id="panel-3"
+        aria-labelledby="tab-3"
+        tabindex="0"
+        hidden
+        data-conformance-role="tabpanel"
+        data-conformance-id="panel-3"
+      >
+        <p>Advanced diagnostic settings, telemetry collection switches, and debugging hooks.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tablist = document.querySelector('[data-conformance-role="tablist"]');
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(tabToActivate, setFocus = true) {
+        tabs.forEach((tab) => {
+          const isTarget = tab === tabToActivate;
+          tab.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+          tab.setAttribute('tabindex', isTarget ? '0' : '-1');
+
+          const controlsId = tab.getAttribute('aria-controls');
+          const panel = document.getElementById(controlsId);
+          if (panel) {
+            if (isTarget) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          }
+        });
+
+        if (setFocus) {
+          tabToActivate.focus();
+        }
+      }
+
+      tablist.addEventListener('keydown', (ev) => {
+        const currentTab = document.activeElement;
+        const currentIndex = tabs.indexOf(currentTab);
+        if (currentIndex === -1) return;
+
+        let nextIndex = currentIndex;
+
+        switch (ev.key) {
+          case 'ArrowRight':
+            ev.preventDefault();
+            nextIndex = (currentIndex + 1) % tabs.length;
+            activateTab(tabs[nextIndex], true);
+            break;
+          case 'ArrowLeft':
+            ev.preventDefault();
+            nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+            activateTab(tabs[nextIndex], true);
+            break;
+          case 'Home':
+            ev.preventDefault();
+            activateTab(tabs[0], true);
+            break;
+          case 'End':
+            ev.preventDefault();
+            activateTab(tabs[tabs.length - 1], true);
+            break;
+        }
+      });
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activateTab(tab, true);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

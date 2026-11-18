@@ -66,6 +66,46 @@
         "scripts/generate-badges.ts"
       ],
       "acceptanceCriteria": "Badge generator generates valid SVG badges from sample matrix report"
+    },
+    {
+      "id": "task-5",
+      "phase": 2,
+      "title": "Dioxus 0.6 Reference Fixture & WASM Handshake",
+      "status": "completed",
+      "deliverables": [
+        "fixtures/dioxus/Cargo.toml",
+        "fixtures/dioxus/Dioxus.toml",
+        "fixtures/dioxus/index.html",
+        "fixtures/dioxus/src/main.rs",
+        "fixtures/dioxus/src/dialog.rs"
+      ],
+      "acceptanceCriteria": "Cargo check & clippy pass on fixtures/dioxus; Dioxus fixture exposes #conformance-root[data-conformance-ready='true']"
+    },
+    {
+      "id": "task-6",
+      "phase": 2,
+      "title": "Yew 0.21 Reference Fixture & WASM Handshake",
+      "status": "completed",
+      "deliverables": [
+        "fixtures/yew/Cargo.toml",
+        "fixtures/yew/Trunk.toml",
+        "fixtures/yew/index.html",
+        "fixtures/yew/src/main.rs",
+        "fixtures/yew/src/dialog.rs"
+      ],
+      "acceptanceCriteria": "Cargo check & clippy pass on fixtures/yew; Yew fixture exposes #conformance-root[data-conformance-ready='true']"
+    },
+    {
+      "id": "task-7",
+      "phase": 2,
+      "title": "Tabs Pattern Conformance Suite & Roving Tabindex Engine",
+      "status": "completed",
+      "deliverables": [
+        "tests/stubs/compliant-tabs.html",
+        "tests/stubs/broken-tabs.html",
+        "tests/conformance/tabs-stubs.spec.ts"
+      ],
+      "acceptanceCriteria": "Playwright runs tabs-automatic.json: broken tabs stub fails roving tabindex/aria-selected; compliant tabs stub passes"
     }
   ]
 }

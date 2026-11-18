@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Broken Tabs - TDD Negative Stub</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    [role="tablist"] { display: flex; gap: 8px; margin-bottom: 12px; }
+    [role="tab"] { padding: 8px 12px; border: 1px solid #ccc; background: #eee; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="conformance-root" data-conformance-ready="true">
+    <div>
+      <h1>Negative Stub: Broken Tabs</h1>
+      <p>This tablist does NOT implement roving tabindex and does NOT wrap ArrowRight navigation.</p>
+
+      <div
+        role="tablist"
+        aria-label="Broken Navigation"
+        data-conformance-role="tablist"
+      >
+        <!-- Notice: all tabs incorrectly have tabindex="0" and aria-selected is not properly roved -->
+        <button
+          type="button"
+          role="tab"
+          id="tab-1"
+          aria-selected="true"
+          tabindex="0"
+          data-conformance-role="tab"
+          data-conformance-id="tab-1"
+        >
+          Tab 1
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-2"
+          aria-selected="false"
+          tabindex="0"
+          data-conformance-role="tab"
+          data-conformance-id="tab-2"
+        >
+          Tab 2
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-3"
+          aria-selected="false"
+          tabindex="0"
+          data-conformance-role="tab"
+          data-conformance-id="tab-3"
+        >
+          Tab 3
+        </button>
+      </div>
+
+      <div
+        role="tabpanel"
+        id="panel-1"
+        data-conformance-role="tabpanel"
+        data-conformance-id="panel-1"
+      >
+        <p>Panel 1</p>
+      </div>
+      <div
+        role="tabpanel"
+        id="panel-2"
+        hidden
+        data-conformance-role="tabpanel"
+        data-conformance-id="panel-2"
+      >
+        <p>Panel 2</p>
+      </div>
+      <div
+        role="tabpanel"
+        id="panel-3"
+        hidden
+        data-conformance-role="tabpanel"
+        data-conformance-id="panel-3"
+      >
+        <p>Panel 3</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tablist = document.querySelector('[data-conformance-role="tablist"]');
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+
+    tablist.addEventListener('keydown', (ev) => {
+      const currentTab = document.activeElement;
+      const currentIndex = tabs.indexOf(currentTab);
+      if (currentIndex === -1) return;
+
+      if (ev.key === 'ArrowRight') {
+        // INTENTIONALLY BROKEN:
+        // 1. Clamps instead of wrapping (does NOT wrap from tab 3 to tab 1).
+        // 2. Leaves tabindex="0" on inactive tabs.
+        // 3. Does not set aria-selected="false" on previous tabs.
+        if (currentIndex < tabs.length - 1) {
+          const next = tabs[currentIndex + 1];
+          next.setAttribute('aria-selected', 'true');
+          next.focus();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

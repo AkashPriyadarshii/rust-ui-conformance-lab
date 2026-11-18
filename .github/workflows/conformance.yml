@@ -48,6 +48,12 @@ jobs:
       - name: Verify Leptos Fixture Compilation
         run: cargo check --manifest-path fixtures/leptos/Cargo.toml --target wasm32-unknown-unknown
 
+      - name: Verify Dioxus Fixture Compilation
+        run: cargo check --manifest-path fixtures/dioxus/Cargo.toml --target wasm32-unknown-unknown
+
+      - name: Verify Yew Fixture Compilation
+        run: cargo check --manifest-path fixtures/yew/Cargo.toml --target wasm32-unknown-unknown
+
       - name: Run Conformance Test Suite (${{ matrix.browser }})
         run: npm run test:${{ matrix.browser }}
         env:

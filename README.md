@@ -100,12 +100,16 @@ artifacts/    report site, badges, extracted results (committed)
 
 Pipeline, one file in and one file out:
 
-```
-corpus/*.json -> schema check -> Playwright interpreter -> conformance-results.json
-                                        |                        |
-                                        +-- axe-core per step    +-> badges/*.svg
-                                                                 +-> index + method + per-pattern pages
-                                                                 +-> PR summary, og.png, llms.txt
+```mermaid
+flowchart LR
+  A["corpus/*.json"] --> B["schema validation"]
+  B --> C["Playwright interpreter"]
+  C --> D["axe-core per step"]
+  C --> E["artifacts/conformance-results.json"]
+  E --> F["extract-matrix.ts"]
+  F --> G["badges/*.svg"]
+  F --> H["index, method, per-pattern pages"]
+  F --> I["PR summary, og.png, llms.txt"]
 ```
 
 Every published number comes from `artifacts/conformance-results.json`. `scripts/extract-matrix.ts` reads it, `scripts/generate-matrix-html.ts` renders the site, `scripts/generate-badges.ts` renders the shields. `npm run build:html` rewrites all thirteen files, and nothing on the site is typed by hand.

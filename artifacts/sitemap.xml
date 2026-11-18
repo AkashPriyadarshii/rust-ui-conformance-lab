@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://rust-ui-conformance.vercel.app/</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://rust-ui-conformance.vercel.app/method.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://rust-ui-conformance.vercel.app/patterns/dialog-modal.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://rust-ui-conformance.vercel.app/patterns/tabs-automatic.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://rust-ui-conformance.vercel.app/patterns/combobox-autocomplete.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://rust-ui-conformance.vercel.app/patterns/menu-actions.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://rust-ui-conformance.vercel.app/patterns/treeview-navigation.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://rust-ui-conformance.vercel.app/patterns/accordion.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://rust-ui-conformance.vercel.app/patterns/visual-regression.html</loc><lastmod>2026-11-18</lastmod></url>
+</urlset>

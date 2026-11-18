@@ -1,0 +1,37 @@
+name: New pattern or fixture
+description: Propose an APG pattern, or a fixture for an existing one
+labels: [enhancement]
+body:
+  - type: input
+    id: pattern
+    attributes:
+      label: APG pattern
+      description: Name plus the APG URL.
+      placeholder: Toolbar, https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
+    validations:
+      required: true
+  - type: textarea
+    id: cases
+    attributes:
+      label: Interaction cases worth asserting
+      description: One line per case, naming the key sequence and the expected focus or state.
+    validations:
+      required: true
+  - type: dropdown
+    id: fixture
+    attributes:
+      label: Fixture
+      options:
+        - Plan only, stubs in tests/stubs/
+        - Leptos fixture
+        - Dioxus fixture
+        - Yew fixture
+    validations:
+      required: true
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Contribution terms
+      options:
+        - label: I read CONTRIBUTING.md and will submit the plan before the code
+          required: true

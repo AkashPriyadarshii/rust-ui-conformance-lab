@@ -1,5 +1,6 @@
 # Rust UI Conformance Lab
 
+[![Conformance suite](https://github.com/AkashPriyadarshii/rust-ui-conformance-lab/actions/workflows/conformance.yml/badge.svg)](https://github.com/AkashPriyadarshii/rust-ui-conformance-lab/actions/workflows/conformance.yml)
 [![APG conformance](artifacts/badges/conformance-summary.svg)](https://rust-ui-conformance.vercel.app/)
 [![W3C APG 1.2](https://img.shields.io/badge/W3C%20APG-1.2-lightgrey.svg)](https://www.w3.org/WAI/ARIA/apg/)
 [![WCAG 2.1 AA](https://img.shields.io/badge/WCAG-2.1%20AA-lightgrey.svg)](https://www.w3.org/TR/WCAG21/)
@@ -14,15 +15,17 @@ Keyboard and screen-reader behaviour tests for Rust WebAssembly UI components. P
 Requires Node 23.6 or newer (the scripts run TypeScript directly).
 
 ```bash
-# against your own dev server
-npx ruic --url http://localhost:8080 --pattern dialog-modal
+# against your own dev server, from a clone
+npm run cli -- --url http://localhost:8080 --pattern dialog-modal
 
 # list the bundled plans
-npx ruic --list-patterns
+npm run cli -- --list-patterns
 
 # machine-readable output
-npx ruic --url http://localhost:8080 --pattern tabs-automatic --format json --browser webkit
+npm run cli -- --url http://localhost:8080 --pattern tabs-automatic --format json --browser webkit
 ```
+
+The package exposes the same flags through the `ruic` binary once installed (`npm i -D rust-ui-conformance-lab`, then `npx ruic ...`). It is not on the npm registry yet.
 
 From a clone:
 
@@ -50,7 +53,7 @@ A plan is JSON, one file per APG pattern, validated against `schemas/conformance
     {
       "testId": "dialog-focus-trap",
       "sequence": [
-        { "step": 2, "action": { "type": "key", "target": "Tab" }, "expected": { "focus": "[data-testid=close]" } }
+        { "step": 2, "action": { "type": "key_press", "key": "Tab" }, "expected": { "focus": "[data-testid=close]" } }
       ]
     }
   ]
@@ -65,6 +68,23 @@ Verified today: 41 browser checks over 6 APG plans (dialog, tabs, combobox, menu
 
 Not verified yet: the browser suite does not load a built WASM bundle. `fixtures/{leptos,dioxus,yew}` implement the dialog and tabs patterns and CI only runs `cargo check --target wasm32-unknown-unknown`. Tree view, accordion and combobox have plans but no fixture in any crate, so the report prints `none` for them. The published page states the same thing; it is generated from `artifacts/conformance-results.json`, never edited by hand.
 
+## CLI
+
+The binary is `ruic` (`npm run cli --` from a clone). It runs one plan against any page that mounts the WASM handshake (`#conformance-root[data-conformance-ready="true"]`).
+
+| Flag | Meaning |
+| --- | --- |
+| `-u, --url` | Page to drive, `http(s)://` or `file://` |
+| `-p, --pattern` | ID from `--list-patterns`, or a path to your own plan JSON |
+| `-b, --browser` | `chromium` (default), `firefox`, `webkit` |
+| `-t, --timeout` | Handshake timeout in ms (default `15000`) |
+| `-f, --format` | `pretty` (default) or `json` |
+| `--headless` / `--no-headless` | Headless by default; `--no-headless` watches the run |
+| `--list-patterns` | Print every bundled plan |
+| `-h, --help`, `-v, --version` | Usage and version |
+
+The binary resolves the bundled corpus from the package, so it runs from any directory, and a plan whose `patternId` matches is found even when the file name differs. Exit codes: `0` every check passed, `1` a check or the browser failed, `2` usage error or a plan that cannot load, `130` interrupted.
+
 ## Repository layout
 
 ```
@@ -73,12 +93,22 @@ schemas/      JSON schema the plans are validated against
 src/cli.ts    the ruic binary
 src/runner/   interpreter, focus state machine, axe audit
 fixtures/     Leptos 0.7, Dioxus 0.6, Yew 0.21 reference apps
-tests/        Playwright suite over the stub corpus
+tests/        Playwright suite over the stub corpus, plus node:test CLI checks
 scripts/      matrix extraction, SVG badges, static report generator
 artifacts/    report site, badges, extracted results (committed)
 ```
 
-The report in `artifacts/` is generated: `scripts/extract-matrix.ts` reads the Playwright JSON output, `scripts/generate-matrix-html.ts` renders the pages and `scripts/generate-badges.ts` renders the shields. `npm run build:html` regenerates all twelve files.
+Pipeline, one file in and one file out:
+
+```
+corpus/*.json -> schema check -> Playwright interpreter -> conformance-results.json
+                                        |                        |
+                                        +-- axe-core per step    +-> badges/*.svg
+                                                                 +-> index + method + per-pattern pages
+                                                                 +-> PR summary, og.png, llms.txt
+```
+
+Every published number comes from `artifacts/conformance-results.json`. `scripts/extract-matrix.ts` reads it, `scripts/generate-matrix-html.ts` renders the site, `scripts/generate-badges.ts` renders the shields. `npm run build:html` rewrites all thirteen files, and nothing on the site is typed by hand.
 
 ## Docs
 
@@ -88,7 +118,7 @@ The report in `artifacts/` is generated: `scripts/extract-matrix.ts` reads the P
 
 ## Contributing
 
-Issues and PRs are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: a new pattern starts as a plan under `corpus/`, then a failing stub, then the fixture. `npm run typecheck && npm run test:chromium` must pass before a PR.
+Issues and PRs are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: a new pattern starts as a plan under `corpus/`, then a failing stub, then the fixture. `npm run typecheck && npm run test:unit && npm run test:chromium` must pass before a PR.
 
 ## License
 

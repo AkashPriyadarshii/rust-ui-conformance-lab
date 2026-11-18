@@ -1,0 +1,41 @@
+name: Bug report
+description: Something in the runner, a plan, or the report is wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. The fastest path to a fix is a plan or a stub that reproduces it.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Include the command, the pattern id, and the browser name.
+      placeholder: |
+        npm run cli -- --url http://localhost:8080 --pattern dialog-modal --browser firefox
+        Expected focus on [data-testid=close], got focus on body.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or report excerpt
+      description: Paste the failing step lines. Remove anything private from the page under test.
+      render: shell
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: Node 24.1, Playwright 1.50, ruic 0.1.0
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Runner (interpreter, focus, axe)
+        - Corpus plan
+        - Report site or badges
+        - Fixture crate (Leptos, Dioxus, Yew)
+        - CLI
+    validations:
+      required: true

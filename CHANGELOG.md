@@ -21,6 +21,7 @@ First public release.
 - SVG badges, Open Graph card and PR summary generators, all driven by the extracted matrix.
 - Dual license `MIT OR Apache-2.0`, contributing guide, issue forms, PR template and CI workflow.
 - `engines: node >=23.6`, because the build scripts execute TypeScript directly.
+- Published to npm as `rust-ui-conformance-lab`, with `ruic` and `rust-ui-conformance` binaries.
 
 ### Changed
 - CLI resolves the bundled `corpus/` and `schemas/` from the package root instead of `process.cwd()`, so an installed run works from any directory.

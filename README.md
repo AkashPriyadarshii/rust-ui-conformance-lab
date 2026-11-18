@@ -4,6 +4,7 @@
 [![APG conformance](artifacts/badges/conformance-summary.svg)](https://rust-ui-conformance.vercel.app/)
 [![W3C APG 1.2](https://img.shields.io/badge/W3C%20APG-1.2-lightgrey.svg)](https://www.w3.org/WAI/ARIA/apg/)
 [![WCAG 2.1 AA](https://img.shields.io/badge/WCAG-2.1%20AA-lightgrey.svg)](https://www.w3.org/TR/WCAG21/)
+[![npm](https://img.shields.io/npm/v/rust-ui-conformance-lab.svg)](https://www.npmjs.com/package/rust-ui-conformance-lab)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
 Keyboard and screen-reader behaviour tests for Rust WebAssembly UI components. Point it at a Leptos, Dioxus or Yew app that is already running and it replays a W3C APG interaction plan step by step: focus targets, focus traps, Escape handling, ARIA state, then an axe WCAG 2.1 A/AA scan at each step. Failures name the step, not the file.
@@ -15,17 +16,20 @@ Keyboard and screen-reader behaviour tests for Rust WebAssembly UI components. P
 Requires Node 23.6 or newer (the scripts run TypeScript directly).
 
 ```bash
-# against your own dev server, from a clone
-npm run cli -- --url http://localhost:8080 --pattern dialog-modal
+# install the runner
+npm i -D rust-ui-conformance-lab
+
+# against your own dev server
+npx ruic --url http://localhost:8080 --pattern dialog-modal
 
 # list the bundled plans
-npm run cli -- --list-patterns
+npx ruic --list-patterns
 
 # machine-readable output
-npm run cli -- --url http://localhost:8080 --pattern tabs-automatic --format json --browser webkit
+npx ruic --url http://localhost:8080 --pattern tabs-automatic --format json --browser firefox
 ```
 
-The package exposes the same flags through the `ruic` binary once installed (`npm i -D rust-ui-conformance-lab`, then `npx ruic ...`). It is not on the npm registry yet.
+`rust-ui-conformance` is also a binary name if `ruic` clashes with something in your project. From a clone, `npm run cli -- ...` takes the same flags.
 
 From a clone:
 

@@ -9,6 +9,8 @@
 
 Keyboard and screen-reader behaviour tests for Rust WebAssembly UI components. Point it at a Leptos, Dioxus or Yew app that is already running and it replays a W3C APG interaction plan step by step: focus targets, focus traps, Escape handling, ARIA state, then an axe WCAG 2.1 A/AA scan at each step. Failures name the step, not the file.
 
+![The published report: 41 checks, 41 passed, engine list and per-pattern coverage](docs/assets/report.png)
+
 **[Read the latest run →](https://rust-ui-conformance.vercel.app/)** · **[How the numbers are produced →](https://rust-ui-conformance.vercel.app/method.html)**
 
 ## Quickstart
@@ -29,6 +31,15 @@ npx ruic --list-patterns
 npx ruic --url http://localhost:8080 --pattern tabs-automatic --format json --browser firefox
 ```
 
+The `--list-patterns` output looks like this (all six bundled plans are listed):
+
+```text
+Available W3C APG Test Plans:
+  - dialog-modal            : W3C APG Modal Dialog Pattern Conformance (3 tests)
+  - tabs-automatic          : W3C APG Tabs with Automatic Activation Conformance (1 tests)
+  ...
+```
+
 `rust-ui-conformance` is also a binary name if `ruic` clashes with something in your project. From a clone, `npm run cli -- ...` takes the same flags.
 
 From a clone:
@@ -43,6 +54,21 @@ npm run build:html           # rebuild the report in artifacts/
 ```
 
 The target must expose `#conformance-root[data-conformance-ready="true"]` once the WASM app has mounted. Every fixture in `fixtures/` does this, and the runner waits on it instead of sleeping.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[corpus/*.json<br/>APG plan] --> B[src/runner/interpreter.ts<br/>drives the page]
+  B --> C[focus-engine.ts<br/>focus + ARIA assertions]
+  B --> D[axe-audit.ts<br/>WCAG 2.1 A/AA]
+  C --> E[artifacts/conformance-results.json]
+  D --> E
+  E --> F[scripts/extract-matrix.ts]
+  F --> G[scripts/generate-matrix-html.ts<br/>site, badges, PR summary]
+```
+
+A plan is data: steps with an action and an expected visible, focus or ARIA state. The runner executes the steps in order and fails the step, not the file. Nothing on the published site is typed by hand; `npm run build:html` renders it from the last Playwright run.
 
 ## What a plan looks like
 
@@ -127,6 +153,12 @@ Every published number comes from `artifacts/conformance-results.json`. `scripts
 - [ADR-001 declarative corpus](docs/adr/ADR-001-declarative-corpus.md) · [ADR-002 dual-mode auditing](docs/adr/ADR-002-dual-mode-accessibility-auditing.md) · [ADR-003 DOM markers](docs/adr/ADR-003-framework-agnostic-dom-markers.md)
 
 ## Contributing
+
+Maintained by [Akash Priyadarshi](https://akashpriyadarshi.is-a.dev). Issues and PRs are welcome; the open `good first issue` tickets are the intended starting points. See [CONTRIBUTING.md](CONTRIBUTING.md) for the local gate (`npm run typecheck`, `npm run test:unit`, `npm run test:chromium`, `npm run build:html`) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for how we treat each other.
+
+## Security
+
+This runner loads plans and drives a browser. Do not point it at sites you do not own. To report a vulnerability, follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
 
 Issues and PRs are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: a new pattern starts as a plan under `corpus/`, then a failing stub, then the fixture. `npm run typecheck && npm run test:unit && npm run test:chromium` must pass before a PR.
 

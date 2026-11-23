@@ -126,7 +126,7 @@ jobs:
   report-and-badges:
     name: Generate Conformance Matrix & Badges
     needs: conformance-matrix
-    if: success() || (always() && contains(needs.conformance-matrix.result, 'success'))
+    if: always() && !cancelled()
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -167,7 +167,7 @@ jobs:
   pr-conformance-report:
     name: Generate PR Conformance Summary
     needs: [conformance-matrix, report-and-badges]
-    if: needs.report-and-badges.result == 'success'
+    if: always() && !cancelled()
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository

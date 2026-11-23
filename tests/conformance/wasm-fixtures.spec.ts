@@ -85,6 +85,7 @@ test.describe('Rust WASM Component Fixtures - Live Conformance & Handshake', { t
         page,
       }) => {
         const tabsUrl = `${fw.baseUrl}/conformance?pattern=tabs`;
+        const tab3 = page.locator('[data-conformance-role="tab"][data-conformance-id="tab-3"]');
 
         // 1. Run roving tabindex keyboard navigation test case (includes ArrowRight wraps to Tab 1)
         await tabsInterpreter.executeTestCase(
@@ -94,7 +95,6 @@ test.describe('Rust WASM Component Fixtures - Live Conformance & Handshake', { t
         );
 
         // 2. Tab 1 is currently active; verify ArrowLeft wraps back to Tab 3
-        const tab3 = page.locator('[data-conformance-role="tab"][data-conformance-id="tab-3"]');
         await page.keyboard.press('ArrowLeft');
         await verifyFocus(page, '[data-conformance-role="tab"][data-conformance-id="tab-3"]');
         await expect(tab3).toHaveAttribute('tabindex', '0');

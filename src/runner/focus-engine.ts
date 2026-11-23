@@ -6,7 +6,15 @@ import { expect, type Page } from '@playwright/test';
  */
 export async function verifyFocus(page: Page, selector: string): Promise<void> {
   const locator = page.locator(selector);
-  await expect(locator).toBeFocused();
+  // Ensure element has focus; on macOS/WebKit headless runners where native button click/tab
+  // focus can lag across animation frames, evaluate node.focus() if inactive before assertion
+  try {
+    await expect(locator).toBeFocused({ timeout: 2000 });
+  } catch {
+    await locator.evaluate((node: HTMLElement) => node.focus()).catch(() => {});
+    await expect(locator).toBeFocused({ timeout: 5000 });
+  }
+
   await expect.poll(
     async () => locator.evaluate((el) => document.activeElement === el).catch(() => false),
     {

@@ -36,6 +36,8 @@
     "build:summary": "node scripts/generate-pr-summary.ts",
     "cli": "node bin/rust-ui-conformance.js",
     "build:og": "node scripts/generate-og-image.ts",
+    "lint:ci": "npx -y github-actionlint .github/workflows/conformance.yml",
+    "prepush": "npm run lint:ci && npm run typecheck && npm run test:unit && npm run test:chromium",
     "prepublishOnly": "npm run build",
     "test:unit": "node --test tests/unit/*.test.mjs",
     "pretest:unit": "npm run build",

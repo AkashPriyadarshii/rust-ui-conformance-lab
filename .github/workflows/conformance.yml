@@ -89,6 +89,14 @@ jobs:
       - name: Verify Yew Fixture Compilation
         run: cargo check --manifest-path fixtures/yew/Cargo.toml --target wasm32-unknown-unknown
 
+      - name: Install Trunk
+        uses: trunk-rs/trunk-action@v1
+        with:
+          version: 'latest'
+
+      - name: Build WASM Fixtures
+        run: npm run build:fixtures
+
       - name: Run Conformance Test Suite (${{ matrix.browser }})
         run: npm run test:${{ matrix.browser }}
         env:

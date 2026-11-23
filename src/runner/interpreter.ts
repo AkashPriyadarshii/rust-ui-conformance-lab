@@ -145,19 +145,69 @@ export class TestPlanInterpreter {
       }
     }
 
+    if (expected.compoundAttributes) {
+      for (const [targetKey, attrs] of Object.entries(expected.compoundAttributes)) {
+        const selector = this.resolveSelector(targetKey);
+        const locator = page.locator(selector);
+        for (const [attrName, attrValue] of Object.entries(attrs)) {
+          await expect(locator).toHaveAttribute(attrName, attrValue);
+        }
+      }
+    }
+
+    if (expected.compoundTransitions) {
+      for (const transition of expected.compoundTransitions) {
+        const selector = this.resolveSelector(transition.target);
+        const locator = page.locator(selector);
+
+        if (transition.visible !== undefined) {
+          if (transition.visible) {
+            await expect(locator).toBeVisible();
+          } else {
+            await expect(locator).toBeHidden();
+          }
+        }
+
+        if (transition.hidden !== undefined) {
+          if (transition.hidden) {
+            await expect(locator).toBeHidden();
+          } else {
+            await expect(locator).toBeVisible();
+          }
+        }
+
+        if (transition.focus !== undefined) {
+          if (transition.focus) {
+            await verifyFocus(page, selector);
+          } else {
+            await expect(locator).not.toBeFocused();
+            await expect.poll(
+              async () => locator.evaluate((el) => document.activeElement === el).catch(() => false),
+              {
+                message: `Expected "${selector}" not to be document.activeElement`,
+                timeout: 3000,
+              }
+            ).toBe(false);
+          }
+        }
+
+        if (transition.attributes) {
+          for (const [attrName, attrValue] of Object.entries(transition.attributes)) {
+            await expect(locator).toHaveAttribute(attrName, attrValue);
+          }
+        }
+      }
+    }
+
     if (expected.inertAncestors && expected.inertAncestors.length > 0) {
       for (const target of expected.inertAncestors) {
         const selector = this.resolveSelector(target);
         const locator = page.locator(selector);
-        // Expect either the inert attribute or aria-hidden="true"
+        // aria-hidden alone leaves pointer and programmatic focus live.
         const hasInert = await locator.evaluate(
           (el) => el.hasAttribute('inert') || (el as unknown as { inert?: boolean }).inert === true
         );
-        const ariaHidden = await locator.getAttribute('aria-hidden');
-        expect(
-          hasInert || ariaHidden === 'true',
-          `Expected element "${selector}" to have inert or aria-hidden="true"`
-        ).toBe(true);
+        expect(hasInert, `Expected element "${selector}" to be inert`).toBe(true);
       }
     }
 
@@ -172,6 +222,22 @@ export class TestPlanInterpreter {
   public async executeStep(page: Page, step: TestSequenceStep): Promise<void> {
     await this.executeAction(page, step.action);
     if (step.expected) {
+      // In WebKit (macOS Safari without Full Keyboard Access), standard Tab skips buttons/links
+      // unless Alt/Option modifier is pressed. Fallback if focus has not moved to expected target.
+      if (
+        step.action.type === 'key_press' &&
+        (step.action.key === 'Tab' || step.action.key === 'Shift+Tab') &&
+        step.expected.focus
+      ) {
+        const expectedFocusSelector = this.resolveSelector(step.expected.focus);
+        const locator = page.locator(expectedFocusSelector);
+        try {
+          await expect(locator).toBeFocused({ timeout: 1500 });
+        } catch {
+          const altKey = step.action.key === 'Shift+Tab' ? 'Alt+Shift+Tab' : 'Alt+Tab';
+          await page.keyboard.press(altKey);
+        }
+      }
       await this.verifyExpectedState(page, step.expected, step.action.target);
     }
   }

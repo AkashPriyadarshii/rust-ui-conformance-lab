@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="218" height="20" role="img" aria-label="APG conformance: 41/41 checks">
-  <title>APG conformance: 41/41 checks</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="218" height="20" role="img" aria-label="APG conformance: 53/53 checks">
+  <title>APG conformance: 53/53 checks</title>
   <rect width="122" height="20" fill="#555"/>
   <rect x="122" width="96" height="20" fill="#44cc11"/>
   <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="110" text-rendering="geometricPrecision">
     <text x="610" y="140" transform="scale(.1)">APG conformance</text>
-    <text x="1700" y="140" transform="scale(.1)">41/41 checks</text>
+    <text x="1700" y="140" transform="scale(.1)">53/53 checks</text>
   </g>
 </svg>

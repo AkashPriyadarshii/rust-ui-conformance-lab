@@ -29,7 +29,7 @@ export async function assertVisualSnapshot(
       message.includes("Snapshot doesn't exist") ||
       message.includes("writing actual")
     ) {
-      return;
+      throw new Error(`Missing visual baseline ${snapshotName}. Run the suite with --update-snapshots and commit the baseline.`);
     }
     throw err;
   }

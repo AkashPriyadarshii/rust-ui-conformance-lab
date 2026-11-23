@@ -1,0 +1,9 @@
+[build]
+target = "index.html"
+
+[watch]
+watch = ["src"]
+
+[serve]
+port = 8082
+open = false

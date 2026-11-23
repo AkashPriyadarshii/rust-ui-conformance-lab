@@ -36,6 +36,9 @@ pkg/
 
 # Agent loop state (local only)
 .agent/
+HANDOFF.md
+*.local
+*.local.*
 
 # Generated social card source (og.png is committed)
 artifacts/assets/og.html

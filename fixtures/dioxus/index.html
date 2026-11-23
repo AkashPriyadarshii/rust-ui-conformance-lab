@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dioxus 0.6 APG Conformance Fixture</title>
+  <link data-trunk rel="rust" data-wasm-opt="z" />
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
@@ -63,6 +64,8 @@
   </style>
 </head>
 <body>
-  <div id="conformance-root"></div>
+  <div id="conformance-root">
+    <div id="main"></div>
+  </div>
 </body>
 </html>

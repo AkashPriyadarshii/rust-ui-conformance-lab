@@ -20,7 +20,7 @@ const BROKEN_STUB_URL = pathToFileURL(
 
 const PLAN_PATH = path.resolve(process.cwd(), 'corpus/dialog-modal.json');
 
-test.describe('W3C APG Dialog (Modal) - Conformance Stubs', () => {
+test.describe('W3C APG Dialog (Modal) - Conformance Stubs', { tag: ['@apg', '@dialog-modal'] }, () => {
   let interpreter: TestPlanInterpreter;
 
   test.beforeAll(() => {
@@ -64,6 +64,14 @@ test.describe('W3C APG Dialog (Modal) - Conformance Stubs', () => {
       ]);
     });
 
+    test('passes focus-engine verifyFocusTrap with dynamic element discovery', async ({ page }) => {
+      await interpreter.navigateToFixture(page, COMPLIANT_STUB_URL);
+      await page.locator('[data-conformance-role="trigger"]').click();
+
+      // Automatically discovers focusable elements (first-field, close button)
+      await verifyFocusTrap(page, '[data-conformance-role="dialog"]');
+    });
+
     test('passes focus-engine verifyInertBackground directly', async ({ page }) => {
       await interpreter.navigateToFixture(page, COMPLIANT_STUB_URL);
       await page.locator('[data-conformance-role="trigger"]').click();
@@ -71,7 +79,25 @@ test.describe('W3C APG Dialog (Modal) - Conformance Stubs', () => {
       await verifyInertBackground(page, '[data-conformance-role="dialog"]');
     });
 
-    test('passes focus-engine verifyFocusRestoration directly', async ({ page }) => {
+    test('rejects aria-hidden without inert on background controls', async ({ page }) => {
+    await page.setContent(`<div id="conformance-root" data-conformance-ready="true">
+      <main id="outer"><button id="trigger">Open</button></main>
+      <main id="background" aria-hidden="true"><button id="outside">Outside</button></main>
+      <div role="dialog"><button id="close">Close</button></div>
+    </div>`);
+
+    await expect(
+      verifyInertBackground(page, '[role=dialog]'),
+      'aria-hidden must not count as inert'
+    ).rejects.toThrow('are not inert');
+
+    await page.locator('#outer, #background').evaluateAll((els) => {
+      for (const el of els) el.setAttribute('inert', '');
+    });
+    await verifyInertBackground(page, '[role=dialog]');
+  });
+
+  test('passes focus-engine verifyFocusRestoration directly', async ({ page }) => {
       await interpreter.navigateToFixture(page, COMPLIANT_STUB_URL);
 
       await verifyFocusRestoration(
@@ -89,7 +115,7 @@ test.describe('W3C APG Dialog (Modal) - Conformance Stubs', () => {
     });
   });
 
-  test.describe('Broken Dialog Stub (Negative TDD Tests)', () => {
+  test.describe('Broken Dialog Stub (Negative TDD Tests)', { tag: '@negative' }, () => {
     test('catches non-inert background in broken dialog', async ({ page }) => {
       await interpreter.navigateToFixture(page, BROKEN_STUB_URL);
       await page.locator('[data-conformance-role="trigger"]').click();
@@ -99,7 +125,7 @@ test.describe('W3C APG Dialog (Modal) - Conformance Stubs', () => {
         await verifyInertBackground(page, '[data-conformance-role="dialog"]');
       } catch (err) {
         failed = true;
-        expect((err as Error).message).toContain('Interactive elements outside modal remain accessible');
+        expect((err as Error).message).toContain('Interactive elements outside modal are not inert');
       }
       expect(failed, 'verifyInertBackground should have failed for broken dialog').toBe(true);
     });
@@ -118,6 +144,19 @@ test.describe('W3C APG Dialog (Modal) - Conformance Stubs', () => {
         failed = true;
       }
       expect(failed, 'verifyFocusTrap should have failed when focus escapes dialog').toBe(true);
+    });
+
+    test('catches focus trap escape in broken dialog with dynamic element discovery', async ({ page }) => {
+      await interpreter.navigateToFixture(page, BROKEN_STUB_URL);
+      await page.locator('[data-conformance-role="trigger"]').click();
+
+      let failed = false;
+      try {
+        await verifyFocusTrap(page, '[data-conformance-role="dialog"]');
+      } catch (err) {
+        failed = true;
+      }
+      expect(failed, 'verifyFocusTrap dynamic discovery should have failed when focus escapes dialog').toBe(true);
     });
 
     test('interpreter fails dialog-modal-focus-trap on broken stub', async ({ page }) => {

@@ -1,19 +1,21 @@
 {
-  "generatedAt": "2026-11-18T11:34:06.449Z",
+  "generatedAt": "2026-11-23T07:37:32.316Z",
   "version": "2.0.0",
   "source": "artifacts/conformance-results.json",
   "summary": {
-    "totalChecks": 41,
-    "passed": 41,
+    "totalChecks": 53,
+    "playwrightTests": 53,
+    "passed": 53,
     "failed": 0,
     "passPercentage": 100,
     "status": "passing",
-    "runAt": "2026-11-18T11:33:15.309Z",
-    "durationMs": 41843.055,
+    "runAt": "2026-11-23T07:36:39.685Z",
+    "durationMs": 39712.887,
     "enginesConfigured": [
-      "chromium",
-      "firefox",
-      "webkit"
+      "chromium"
+    ],
+    "enginesExecuted": [
+      "chromium"
     ]
   },
   "frameworks": {
@@ -63,8 +65,8 @@
         "Tabbing wraps inside dialog boundary without leaking to the background",
         "Pressing Escape closes dialog and restores focus to original trigger"
       ],
-      "total": 12,
-      "passed": 12,
+      "total": 18,
+      "passed": 18,
       "failed": 0,
       "score": 100
     },
@@ -79,8 +81,8 @@
       "corpusCases": [
         "Arrow keys navigate and automatically select tabs with roving tabindex"
       ],
-      "total": 10,
-      "passed": 10,
+      "total": 16,
+      "passed": 16,
       "failed": 0,
       "score": 100
     },

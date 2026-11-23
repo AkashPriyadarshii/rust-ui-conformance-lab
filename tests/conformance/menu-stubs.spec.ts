@@ -17,7 +17,7 @@ const BROKEN_STUB_URL = pathToFileURL(
 
 const PLAN_PATH = path.resolve(process.cwd(), 'corpus/menu-actions.json');
 
-test.describe('W3C APG Menu Button & Actions - Conformance Stubs', () => {
+test.describe('W3C APG Menu Button & Actions - Conformance Stubs', { tag: ['@apg', '@menu-actions'] }, () => {
   let interpreter: TestPlanInterpreter;
 
   test.beforeAll(() => {
@@ -119,7 +119,7 @@ test.describe('W3C APG Menu Button & Actions - Conformance Stubs', () => {
     });
   });
 
-  test.describe('Broken Menu Stub (Negative TDD Tests)', () => {
+  test.describe('Broken Menu Stub (Negative TDD Tests)', { tag: '@negative' }, () => {
     test('catches failure to wrap around ArrowDown in broken stub', async ({
       page,
     }) => {
@@ -132,11 +132,14 @@ test.describe('W3C APG Menu Button & Actions - Conformance Stubs', () => {
       await page.keyboard.press('ArrowDown'); // item-save
       await page.keyboard.press('ArrowDown'); // clamped, does not wrap to item-new!
 
-      const isItem1Focused = await page
-        .locator('[data-conformance-role="menuitem"][data-conformance-id="item-new"]')
-        .evaluate((el) => el === document.activeElement);
-
-      expect(isItem1Focused).toBe(false);
+      await expect.poll(
+        async () =>
+          page
+            .locator('[data-conformance-role="menuitem"][data-conformance-id="item-new"]')
+            .evaluate((el) => el === document.activeElement)
+            .catch(() => false),
+        { message: 'Expected item-new not to be document.activeElement', timeout: 3000 }
+      ).toBe(false);
     });
 
     test('catches failure to restore focus on Escape in broken stub', async ({
@@ -149,10 +152,10 @@ test.describe('W3C APG Menu Button & Actions - Conformance Stubs', () => {
       await page.keyboard.press('ArrowDown');
       await page.keyboard.press('Escape');
 
-      const isTriggerFocused = await trigger.evaluate(
-        (el) => el === document.activeElement
-      );
-      expect(isTriggerFocused).toBe(false);
+      await expect.poll(
+        async () => trigger.evaluate((el) => el === document.activeElement).catch(() => false),
+        { message: 'Expected trigger not to be document.activeElement', timeout: 3000 }
+      ).toBe(false);
     });
 
     test('catches missing roving tabindex in broken stub', async ({

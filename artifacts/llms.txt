@@ -2,7 +2,7 @@
 
 > Open-source keyboard and screen-reader conformance runner for Rust WebAssembly UI built with Leptos, Dioxus or Yew. It replays declarative W3C APG interaction plans in Playwright and asserts focus, ARIA state and axe WCAG 2.1 AA results after each step.
 
-Last run: 41/41 checks passed, 0 failed. Engines configured: chromium, firefox, webkit. Run at 2026-11-18T11:33:15.309Z.
+Last run: 53/53 checks passed, 0 failed. Engines configured: chromium. Run at 2026-11-23T07:36:39.685Z.
 
 ## Start
 
@@ -14,7 +14,7 @@ Last run: 41/41 checks passed, 0 failed. Engines configured: chromium, firefox, 
 
 ## What is verified
 
-- 41 Playwright checks over 12 corpus cases in 6 APG plans.
+- 53 Playwright checks over 12 corpus cases in 6 APG plans.
 - Focus targets, focus traps, Escape handling and ARIA state come from the plan, so a failure names the step.
 - axe-core runs with tags wcag2a, wcag2aa, wcag21a, wcag21aa at each step.
 - Plans are validated against schemas/conformance-test-plan.schema.json before execution.
@@ -28,8 +28,8 @@ Last run: 41/41 checks passed, 0 failed. Engines configured: chromium, firefox, 
 
 ## Patterns
 
-- [Modal dialog](https://rust-ui-conformance.vercel.app/patterns/dialog-modal.html): 3 plan cases, 12/12 checks passed, spec https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
-- [Tabs (automatic activation)](https://rust-ui-conformance.vercel.app/patterns/tabs-automatic.html): 1 plan cases, 10/10 checks passed, spec https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
+- [Modal dialog](https://rust-ui-conformance.vercel.app/patterns/dialog-modal.html): 3 plan cases, 18/18 checks passed, spec https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+- [Tabs (automatic activation)](https://rust-ui-conformance.vercel.app/patterns/tabs-automatic.html): 1 plan cases, 16/16 checks passed, spec https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
 - [Combobox (autocomplete)](https://rust-ui-conformance.vercel.app/patterns/combobox-autocomplete.html): 2 plan cases, 10/10 checks passed, spec https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 - [Menu button](https://rust-ui-conformance.vercel.app/patterns/menu-actions.html): 2 plan cases, 9/9 checks passed, spec https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
 - [Tree view](https://rust-ui-conformance.vercel.app/patterns/treeview-navigation.html): 2 plan cases, 0/0 checks passed, spec https://www.w3.org/WAI/ARIA/apg/patterns/treeview/

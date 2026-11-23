@@ -170,7 +170,7 @@ footer a{color:var(--ink-2)}
     <nav class="topnav" aria-label="Primary"><a href="index.html" aria-current="page">Report</a><a href="method.html">Method</a><a href="https://github.com/AkashPriyadarshii/rust-ui-conformance-lab" rel="noopener">GitHub</a></nav>
   </div>
   <main id="main">
-    <p class="dateline">Conformance run 2026-11-18 11:33 UTC, extracted from artifacts/conformance-results.json</p>
+    <p class="dateline">Conformance run 2026-11-23 07:36 UTC, extracted from artifacts/conformance-results.json</p>
     <h1>Accessibility conformance testing for Rust WebAssembly UI</h1>
     <p class="lede">Declarative W3C APG plans, replayed in Playwright against Leptos, Dioxus and Yew components.</p>
     <div class="cta">
@@ -178,15 +178,15 @@ footer a{color:var(--ink-2)}
       <a class="btn ghost" href="method.html">How it is measured</a>
     </div>
     <dl class="run">
-      <div><dt>Checks run</dt><dd>41<small>4 patterns exercised</small></dd></div>
-      <div><dt>Passed</dt><dd class="v-pass">41<small>100% of executed</small></dd></div>
+      <div><dt>Checks run</dt><dd>53<small>4 patterns exercised</small></dd></div>
+      <div><dt>Passed</dt><dd class="v-pass">53<small>100% of executed</small></dd></div>
       <div><dt>Failed</dt><dd class="">0<small>no failures in this run</small></dd></div>
-      <div><dt>Engines</dt><dd>3<small>chromium, firefox, webkit</small></dd></div>
+      <div><dt>Engines</dt><dd>1<small>chromium</small></dd></div>
     </dl>
 
     <section aria-labelledby="what">
       <h2 id="what">What this is</h2>
-      <p class="body-copy">Rust UI Conformance Lab is an open-source test runner for Rust WebAssembly interfaces built with Leptos, Dioxus or Yew. It replays declarative W3C APG interaction plans in Playwright and asserts focus, ARIA state and axe WCAG 2.1 AA results after every step. The last run executed 41 checks over 12 plan cases: 41 passed, 0 failed. It does not score a crate for a pattern that has no fixture, and it states which limits remain.</p>
+      <p class="body-copy">Rust UI Conformance Lab is an open-source test runner for Rust WebAssembly interfaces built with Leptos, Dioxus or Yew. It replays declarative W3C APG interaction plans in Playwright and asserts focus, ARIA state and axe WCAG 2.1 AA results after every step. The last run executed 53 checks over 12 plan cases: 53 passed, 0 failed. It does not score a crate for a pattern that has no fixture, and it states which limits remain.</p>
     </section>
 
     <div class="split">
@@ -199,16 +199,16 @@ footer a{color:var(--ink-2)}
         <tbody><tr>
         <th scope="row" data-label="Pattern"><a href="patterns/dialog-modal.html">Modal dialog</a></th>
         <td class="n" data-label="Corpus cases">3</td>
-        <td class="n" data-label="Checks">12</td>
-        <td class="n" data-label="Passed">12</td>
+        <td class="n" data-label="Checks">18</td>
+        <td class="n" data-label="Passed">18</td>
         <td class="n v-pass" data-label="Score">100%</td>
         <td data-label="Leptos"><span class="state yes">fixture</span></td><td data-label="Dioxus"><span class="state yes">fixture</span></td><td data-label="Yew"><span class="state yes">fixture</span></td>
       </tr>
 <tr>
         <th scope="row" data-label="Pattern"><a href="patterns/tabs-automatic.html">Tabs (automatic activation)</a></th>
         <td class="n" data-label="Corpus cases">1</td>
-        <td class="n" data-label="Checks">10</td>
-        <td class="n" data-label="Passed">10</td>
+        <td class="n" data-label="Checks">16</td>
+        <td class="n" data-label="Passed">16</td>
         <td class="n v-pass" data-label="Score">100%</td>
         <td data-label="Leptos"><span class="state yes">fixture</span></td><td data-label="Dioxus"><span class="state yes">fixture</span></td><td data-label="Yew"><span class="state yes">fixture</span></td>
       </tr>
@@ -259,8 +259,8 @@ footer a{color:var(--ink-2)}
         <b>Source</b>
         <ul>
           <li>artifacts/conformance-results.json</li>
-          <li>41 checks from 3 configured engines</li>
-          <li>2026-11-18 11:33 UTC</li>
+          <li>53 checks from 1 configured engine</li>
+          <li>2026-11-23 07:36 UTC</li>
         </ul>
         <b>Frameworks</b>
         <ul>
@@ -282,7 +282,7 @@ footer a{color:var(--ink-2)}
       <pre><code><span style="color:var(--ink-3)"># replay one plan against any served fixture</span>
 npx rust-ui-conformance --plan corpus/dialog-modal.json --url http://localhost:8080
 
-<span style="color:var(--ink-3)"># this report: 41/41 checks, 0 failures, chromium, firefox, webkit</span></code></pre>
+<span style="color:var(--ink-3)"># this report: 53/53 checks, 0 failures, chromium</span></code></pre>
       <p>The runner reads a JSON plan, walks its steps, and asserts focus, ARIA state and axe violations after each one. Start with <a href="patterns/dialog-modal.html">modal dialog</a>, the only pattern with fixtures in all three crates.</p>
     </section>
 
@@ -296,7 +296,7 @@ npx rust-ui-conformance --plan corpus/dialog-modal.json --url http://localhost:8
     </section>
   </main>
   <footer>
-    <span>Generated 2026-11-18</span>
+    <span>Generated 2026-11-23</span>
     <a href="https://github.com/AkashPriyadarshii/rust-ui-conformance-lab">github.com/AkashPriyadarshii/rust-ui-conformance-lab</a>
     <a href="https://akashpriyadarshi.is-a.dev">akashpriyadarshi.is-a.dev</a>
     <span>MIT OR Apache-2.0</span>

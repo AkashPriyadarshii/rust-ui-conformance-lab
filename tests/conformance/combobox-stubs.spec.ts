@@ -17,7 +17,7 @@ const BROKEN_STUB_URL = pathToFileURL(
 
 const PLAN_PATH = path.resolve(process.cwd(), 'corpus/combobox-autocomplete.json');
 
-test.describe('W3C APG Combobox (Autocomplete) - Conformance Stubs', () => {
+test.describe('W3C APG Combobox (Autocomplete) - Conformance Stubs', { tag: ['@apg', '@combobox-autocomplete'] }, () => {
   let interpreter: TestPlanInterpreter;
 
   test.beforeAll(() => {
@@ -100,7 +100,7 @@ test.describe('W3C APG Combobox (Autocomplete) - Conformance Stubs', () => {
     });
   });
 
-  test.describe('Broken Combobox Stub (Negative TDD Tests)', () => {
+  test.describe('Broken Combobox Stub (Negative TDD Tests)', { tag: '@negative' }, () => {
     test('catches ArrowDown failing to set aria-expanded in broken stub', async ({
       page,
     }) => {

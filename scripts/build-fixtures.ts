@@ -1,0 +1,70 @@
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import { execSync, spawnSync } from 'node:child_process';
+
+const FIXTURES = [
+  { name: 'leptos', dir: path.resolve(process.cwd(), 'fixtures/leptos') },
+  { name: 'dioxus', dir: path.resolve(process.cwd(), 'fixtures/dioxus') },
+  { name: 'yew', dir: path.resolve(process.cwd(), 'fixtures/yew') },
+];
+
+function findTrunkCommand(): string | null {
+  for (const cmd of ['trunk', 'trunk-ng']) {
+    try {
+      const res = spawnSync(cmd, ['--version'], { encoding: 'utf-8', shell: false });
+      if (res.status === 0) {
+        return cmd;
+      }
+    } catch {
+      // Continue search
+    }
+  }
+  return null;
+}
+
+export function buildFixtures(): void {
+  const trunkCmd = findTrunkCommand();
+
+  if (!trunkCmd) {
+    console.warn('[build-fixtures] trunk / trunk-ng not found in PATH.');
+    const allDistExist = FIXTURES.every((f) =>
+      fs.existsSync(path.join(f.dir, 'dist', 'index.html'))
+    );
+
+    if (allDistExist) {
+      console.log('[build-fixtures] Found existing pre-built dist bundles for all fixtures. Using pre-built assets.');
+      return;
+    }
+
+    console.error(
+      '[build-fixtures] Error: Cannot build fixtures without trunk or pre-built dist directories.\n' +
+        'Please install trunk: cargo install trunk\n' +
+        'Or ensure fixtures/*/dist directories exist.'
+    );
+    process.exit(1);
+  }
+
+  console.log(`[build-fixtures] Using build tool: ${trunkCmd}`);
+
+  for (const fixture of FIXTURES) {
+    console.log(`[build-fixtures] Building ${fixture.name} fixture in ${fixture.dir}...`);
+    try {
+      const res = spawnSync(trunkCmd, ['build'], {
+        cwd: fixture.dir,
+        stdio: 'inherit',
+        shell: false,
+      });
+      if (res.status !== 0) {
+        throw new Error(`Command exited with status ${res.status}`);
+      }
+      console.log(`[build-fixtures] Successfully built ${fixture.name}.`);
+    } catch (err) {
+      console.error(`[build-fixtures] Failed to build ${fixture.name}:`, err);
+      process.exit(1);
+    }
+  }
+
+  console.log('[build-fixtures] All fixtures compiled successfully.');
+}
+
+buildFixtures();

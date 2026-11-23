@@ -13,7 +13,7 @@ export default defineConfig({
     ['junit', { outputFile: 'artifacts/junit-report.xml' }]
   ],
   use: {
-    trace: 'retain-on-failure',
+    trace: process.env.CI ? 'retain-on-failure' : 'off',
     screenshot: 'only-on-failure',
   },
   projects: [
@@ -30,4 +30,12 @@ export default defineConfig({
       use: { ...devices['Desktop Safari'] },
     },
   ],
+  webServer: {
+    command: 'node scripts/serve-fixtures.ts',
+    url: 'http://127.0.0.1:8081/health',
+    reuseExistingServer: !process.env.CI,
+    timeout: 15_000,
+    stdout: 'pipe',
+    stderr: 'pipe',
+  },
 });

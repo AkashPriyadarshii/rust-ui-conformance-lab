@@ -29,8 +29,8 @@ const FRAMEWORKS = [
 ];
 
 interface PwResult { status: string }
-interface PwTest { status: string; results: PwResult[] }
-interface PwSpec { title: string; ok: boolean; file?: string; tests: PwTest[] }
+interface PwTest { status: string; projectName?: string; results: PwResult[] }
+interface PwSpec { title: string; ok: boolean; file?: string; tags?: string[]; tests: PwTest[] }
 interface PwSuite { title: string; file?: string; suites?: PwSuite[]; specs?: PwSpec[] }
 interface PwReport {
   suites: PwSuite[];
@@ -95,15 +95,20 @@ export function extractMatrixFromPlaywrightReport() {
   for (const p of PATTERNS) tally[p.id] = { total: 0, passed: 0, failed: 0 };
 
   for (const spec of specs) {
+    const tags = spec.tags ?? [];
+    if (tags.includes('@negative')) continue;
+
+    const tagged = PATTERNS.find((p) => tags.includes(`@${p.id}`));
     const hay = `${spec.title} ${spec.file ?? ''}`.toLowerCase();
-    const match = PATTERNS.find((p) => p.match.some((token) => hay.includes(token))) ?? PATTERNS[PATTERNS.length - 1];
+    const match = tagged ?? PATTERNS.find((p) => p.match.some((token) => hay.includes(token))) ?? PATTERNS[PATTERNS.length - 1];
     const bucket = tally[match.id];
     bucket.total++;
     spec.ok ? bucket.passed++ : bucket.failed++;
   }
 
-  const total = specs.length;
-  const passed = specs.filter((s) => s.ok).length;
+  const counted = specs.filter((s) => !(s.tags ?? []).includes('@negative'));
+  const total = counted.length;
+  const passed = counted.filter((s) => s.ok).length;
   const failed = total - passed;
 
   const patterns = Object.fromEntries(
@@ -139,7 +144,7 @@ export function extractMatrixFromPlaywrightReport() {
     ])
   );
 
-  const engines = (report.config?.projects ?? []).map((p) => p.name);
+  const engines = [...new Set(specs.flatMap((s) => s.tests.map((t) => t.projectName).filter((name): name is string => !!name)))];
   const runAt = report.stats?.startTime ?? new Date().toISOString();
 
   const matrix = {
@@ -148,6 +153,7 @@ export function extractMatrixFromPlaywrightReport() {
     source: 'artifacts/conformance-results.json',
     summary: {
       totalChecks: total,
+      playwrightTests: total,
       passed,
       failed,
       passPercentage: total > 0 ? Number(((passed / total) * 100).toFixed(1)) : null,
@@ -155,6 +161,7 @@ export function extractMatrixFromPlaywrightReport() {
       runAt,
       durationMs: report.stats?.duration ?? null,
       enginesConfigured: engines,
+      enginesExecuted: engines,
     },
     frameworks,
     patterns,
@@ -162,7 +169,7 @@ export function extractMatrixFromPlaywrightReport() {
 
   fs.writeFileSync(matrixPath, JSON.stringify(matrix, null, 2), 'utf-8');
   console.log(`Extracted ${matrixPath}`);
-  console.log(`  ${passed}/${total} checks in ${new Date(runAt).toISOString()} | engines: ${engines.join(', ') || 'none'}`);
+  console.log(`  ${passed}/${total} Playwright tests in ${new Date(runAt).toISOString()} | engines executed: ${engines.join(', ') || 'none'}`);
   return matrix;
 }
 

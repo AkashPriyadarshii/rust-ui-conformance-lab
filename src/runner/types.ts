@@ -18,6 +18,14 @@ export interface Action {
   delayMs?: number;
 }
 
+export interface CompoundStateAssertion {
+  target: string;
+  focus?: boolean;
+  visible?: boolean;
+  hidden?: boolean;
+  attributes?: Record<string, string>;
+}
+
 export interface ExpectedState {
   focus?: string;
   visible?: string;
@@ -26,6 +34,8 @@ export interface ExpectedState {
   targetForAttributes?: string;
   inertAncestors?: string[];
   axeAudit?: boolean;
+  compoundAttributes?: Record<string, Record<string, string>>;
+  compoundTransitions?: CompoundStateAssertion[];
 }
 
 export interface TestSequenceStep {

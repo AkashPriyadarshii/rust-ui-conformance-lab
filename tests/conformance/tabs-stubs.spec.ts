@@ -17,7 +17,7 @@ const BROKEN_STUB_URL = pathToFileURL(
 
 const PLAN_PATH = path.resolve(process.cwd(), 'corpus/tabs-automatic.json');
 
-test.describe('W3C APG Tabs (Automatic Activation) - Conformance Stubs', () => {
+test.describe('W3C APG Tabs (Automatic Activation) - Conformance Stubs', { tag: ['@apg', '@tabs-automatic'] }, () => {
   let interpreter: TestPlanInterpreter;
 
   test.beforeAll(() => {
@@ -71,7 +71,7 @@ test.describe('W3C APG Tabs (Automatic Activation) - Conformance Stubs', () => {
     });
   });
 
-  test.describe('Broken Tabs Stub (Negative TDD Tests)', () => {
+  test.describe('Broken Tabs Stub (Negative TDD Tests)', { tag: '@negative' }, () => {
     test('catches missing roving tabindex on inactive tabs in broken stub', async ({
       page,
     }) => {
@@ -107,11 +107,14 @@ test.describe('W3C APG Tabs (Automatic Activation) - Conformance Stubs', () => {
       await page.keyboard.press('ArrowRight');
 
       // In broken stub, ArrowRight does not wrap to tab1
-      const isTab1Focused = await page.locator(
-        '[data-conformance-role="tab"][data-conformance-id="tab-1"]'
-      ).evaluate((el) => el === document.activeElement);
-
-      expect(isTab1Focused).toBe(false);
+      await expect.poll(
+        async () =>
+          page
+            .locator('[data-conformance-role="tab"][data-conformance-id="tab-1"]')
+            .evaluate((el) => el === document.activeElement)
+            .catch(() => false),
+        { message: 'Expected tab-1 not to be document.activeElement', timeout: 3000 }
+      ).toBe(false);
     });
   });
 });

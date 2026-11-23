@@ -20,7 +20,7 @@ fn main() {
         .and_then(|w| w.location().search().ok())
         .unwrap_or_default();
 
-    let is_tabs = search.contains("pattern=tabs-automatic");
+    let is_tabs = search.contains("pattern=tabs-automatic") || search.contains("pattern=tabs");
 
     leptos::mount::mount_to(root, move || {
         view! {

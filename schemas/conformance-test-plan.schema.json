@@ -138,6 +138,42 @@
                     },
                     "axeAudit": {
                       "type": "boolean"
+                    },
+                    "compoundAttributes": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "compoundTransitions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["target"],
+                        "properties": {
+                          "target": {
+                            "type": "string"
+                          },
+                          "focus": {
+                            "type": "boolean"
+                          },
+                          "visible": {
+                            "type": "boolean"
+                          },
+                          "hidden": {
+                            "type": "boolean"
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }

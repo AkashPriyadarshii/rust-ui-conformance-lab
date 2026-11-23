@@ -44,63 +44,64 @@
         },
         {
           "step": 2,
-          "description": "Press ArrowRight to move focus and selection to tab 2",
+          "description": "Press ArrowRight to move focus and selection to tab 2 while deselecting tab 1",
           "action": {
             "type": "key_press",
             "key": "ArrowRight"
           },
           "expected": {
             "focus": "tab2",
-            "targetForAttributes": "tab2",
-            "attributes": {
-              "aria-selected": "true",
-              "tabindex": "0"
+            "compoundAttributes": {
+              "tab2": {
+                "aria-selected": "true",
+                "tabindex": "0"
+              },
+              "tab1": {
+                "aria-selected": "false",
+                "tabindex": "-1"
+              }
             }
           }
         },
         {
           "step": 3,
-          "description": "Verify previous tab 1 now has tabindex -1 and is not selected",
-          "action": {
-            "type": "wait"
-          },
-          "expected": {
-            "targetForAttributes": "tab1",
-            "attributes": {
-              "aria-selected": "false",
-              "tabindex": "-1"
-            }
-          }
-        },
-        {
-          "step": 4,
-          "description": "Press ArrowRight to move focus to tab 3",
+          "description": "Press ArrowRight to move focus and selection to tab 3 while deselecting tab 2",
           "action": {
             "type": "key_press",
             "key": "ArrowRight"
           },
           "expected": {
             "focus": "tab3",
-            "targetForAttributes": "tab3",
-            "attributes": {
-              "aria-selected": "true",
-              "tabindex": "0"
+            "compoundAttributes": {
+              "tab3": {
+                "aria-selected": "true",
+                "tabindex": "0"
+              },
+              "tab2": {
+                "aria-selected": "false",
+                "tabindex": "-1"
+              }
             }
           }
         },
         {
-          "step": 5,
-          "description": "Press ArrowRight on last tab to wrap focus back to tab 1",
+          "step": 4,
+          "description": "Press ArrowRight on last tab to wrap focus and selection back to tab 1 while deselecting tab 3",
           "action": {
             "type": "key_press",
             "key": "ArrowRight"
           },
           "expected": {
             "focus": "tab1",
-            "targetForAttributes": "tab1",
-            "attributes": {
-              "aria-selected": "true",
-              "tabindex": "0"
+            "compoundAttributes": {
+              "tab1": {
+                "aria-selected": "true",
+                "tabindex": "0"
+              },
+              "tab3": {
+                "aria-selected": "false",
+                "tabindex": "-1"
+              }
             }
           }
         }

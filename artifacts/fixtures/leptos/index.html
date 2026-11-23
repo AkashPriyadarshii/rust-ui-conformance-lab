@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leptos 0.7 APG Conformance Fixture</title>
+
+<script type="module">
+import init, * as bindings from '/conformance-fixture-leptos-1db11ce4360d8717ee2eca9ce54e7f859005e8d2aebfad24074a0026a7ffe2cd080fe056615803cae9b208087da5e015.js';
+init('/conformance-fixture-leptos-1db11ce4360d8717ee2eca9ce54e7f859005e8d2aebfad24074a0026a7ffe2cd080fe056615803cae9b208087da5e015_bg.wasm');
+window.wasmBindings = bindings;
+
+</script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px;
+      margin: 0;
+      color: #111827;
+      background: #f9fafb;
+    }
+    .btn {
+      padding: 8px 16px;
+      font-size: 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+    .btn:focus, input:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+    [data-conformance-role="backdrop"] {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+    }
+    [data-conformance-role="dialog"] {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      width: 320px;
+    }
+    .form-group {
+      margin: 16px 0;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 8px 12px;
+      box-sizing: border-box;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+    }
+  </style>
+
+<link rel="preload" href="/conformance-fixture-leptos-1db11ce4360d8717ee2eca9ce54e7f859005e8d2aebfad24074a0026a7ffe2cd080fe056615803cae9b208087da5e015_bg.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" integrity="sha384-HbEc5DYNhxfuLsqc5U5_hZAF6NKuv60kB0oAJqf_4s0ID-BWYVgDyumyCAh9peAV">
+<link rel="modulepreload" href="/conformance-fixture-leptos-1db11ce4360d8717ee2eca9ce54e7f859005e8d2aebfad24074a0026a7ffe2cd080fe056615803cae9b208087da5e015.js" crossorigin="anonymous" integrity="sha384-8EiKGSrl9_62oAAPcyqKemkqAja6FvDYXwQTP1MFlFUKHY9ouA1NKZYRstYO25DR"></head>
+<body>
+  <div id="conformance-root"></div>
+
+
+</body></html>

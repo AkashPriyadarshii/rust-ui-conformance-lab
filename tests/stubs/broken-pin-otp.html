@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Broken PIN & OTP Input - TDD Negative Stub</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 24px;
+    }
+    .pin-grid {
+      display: flex;
+      gap: 8px;
+    }
+    .pin-input {
+      width: 40px;
+      height: 48px;
+      font-size: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="conformance-root" data-conformance-ready="true">
+    <div>
+      <h1>Broken PIN Input (Negative TDD Stub)</h1>
+      <p>This implementation lacks accessible names, does NOT advance focus, and does NOT retreat on Backspace.</p>
+
+      <!-- INTENTIONALLY BROKEN: Missing role="group" and aria-label -->
+      <div data-conformance-role="group" class="pin-grid">
+        <!-- INTENTIONALLY BROKEN: Missing aria-label on each slot -->
+        <input
+          type="text"
+          data-conformance-role="pin-slot"
+          data-slot-index="0"
+          class="pin-input"
+        />
+        <input
+          type="text"
+          data-conformance-role="pin-slot"
+          data-slot-index="1"
+          class="pin-input"
+        />
+        <input
+          type="text"
+          data-conformance-role="pin-slot"
+          data-slot-index="2"
+          class="pin-input"
+        />
+        <input
+          type="text"
+          data-conformance-role="pin-slot"
+          data-slot-index="3"
+          class="pin-input"
+        />
+      </div>
+
+      <div data-conformance-role="alert"></div>
+    </div>
+  </div>
+
+  <script>
+    // INTENTIONALLY BROKEN:
+    // No focus advancement on digit typing.
+    // No focus retreat on Backspace.
+    // No ArrowLeft / ArrowRight traversal.
+  </script>
+</body>
+</html>

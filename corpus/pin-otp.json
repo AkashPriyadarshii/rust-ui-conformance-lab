@@ -1,0 +1,188 @@
+{
+  "$schema": "../schemas/conformance-test-plan.schema.json",
+  "patternId": "pin-otp",
+  "version": "1.0.0",
+  "title": "W3C APG Segmented PIN & OTP Input Conformance",
+  "w3cSpec": "https://www.w3.org/WAI/ARIA/apg/patterns/",
+  "wcagCriteria": ["2.1.1", "2.1.2", "2.4.3", "4.1.2"],
+  "fixtures": {
+    "route": "/conformance?pattern=pin-otp",
+    "rootRole": "group",
+    "selectors": {
+      "group": "[data-conformance-role='group']",
+      "slot0": "[data-conformance-role='pin-slot'][data-slot-index='0']",
+      "slot1": "[data-conformance-role='pin-slot'][data-slot-index='1']",
+      "slot2": "[data-conformance-role='pin-slot'][data-slot-index='2']",
+      "slot3": "[data-conformance-role='pin-slot'][data-slot-index='3']",
+      "alert": "[data-conformance-role='alert']"
+    }
+  },
+  "tests": [
+    {
+      "testId": "pin-otp-advance",
+      "title": "Typing digit in slot 0 advances focus to slot 1, etc.",
+      "wcagMapping": ["2.1.1", "2.4.3"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Focus slot 0 and type digit '1' to advance focus to slot 1",
+          "action": {
+            "type": "key_press",
+            "target": "slot0",
+            "key": "1"
+          },
+          "expected": {
+            "focus": "slot1"
+          }
+        },
+        {
+          "step": 2,
+          "description": "Type digit '2' in slot 1 to advance focus to slot 2",
+          "action": {
+            "type": "key_press",
+            "key": "2"
+          },
+          "expected": {
+            "focus": "slot2"
+          }
+        },
+        {
+          "step": 3,
+          "description": "Type digit '3' in slot 2 to advance focus to slot 3",
+          "action": {
+            "type": "key_press",
+            "key": "3"
+          },
+          "expected": {
+            "focus": "slot3"
+          }
+        },
+        {
+          "step": 4,
+          "description": "Type digit '4' in slot 3 keeping focus on last slot",
+          "action": {
+            "type": "key_press",
+            "key": "4"
+          },
+          "expected": {
+            "focus": "slot3"
+          }
+        }
+      ]
+    },
+    {
+      "testId": "pin-otp-backspace",
+      "title": "Backspace on empty slot retreats focus to previous slot",
+      "wcagMapping": ["2.1.1", "2.4.3"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Focus slot 1",
+          "action": {
+            "type": "focus",
+            "target": "slot1"
+          },
+          "expected": {
+            "focus": "slot1"
+          }
+        },
+        {
+          "step": 2,
+          "description": "Press Backspace on empty slot 1 to retreat focus to slot 0",
+          "action": {
+            "type": "key_press",
+            "key": "Backspace"
+          },
+          "expected": {
+            "focus": "slot0"
+          }
+        },
+        {
+          "step": 3,
+          "description": "Focus slot 2",
+          "action": {
+            "type": "focus",
+            "target": "slot2"
+          },
+          "expected": {
+            "focus": "slot2"
+          }
+        },
+        {
+          "step": 4,
+          "description": "Press Backspace on empty slot 2 to retreat focus to slot 1",
+          "action": {
+            "type": "key_press",
+            "key": "Backspace"
+          },
+          "expected": {
+            "focus": "slot1"
+          }
+        },
+        {
+          "step": 5,
+          "description": "Focus slot 3",
+          "action": {
+            "type": "focus",
+            "target": "slot3"
+          },
+          "expected": {
+            "focus": "slot3"
+          }
+        },
+        {
+          "step": 6,
+          "description": "Press Backspace on empty slot 3 to retreat focus to slot 2",
+          "action": {
+            "type": "key_press",
+            "key": "Backspace"
+          },
+          "expected": {
+            "focus": "slot2"
+          }
+        }
+      ]
+    },
+    {
+      "testId": "pin-otp-aria",
+      "title": "Accessible group role and per-slot aria-labels",
+      "wcagMapping": ["4.1.2"],
+      "sequence": [
+        {
+          "step": 1,
+          "description": "Verify group container and per-slot aria-labels with axe audit",
+          "action": {
+            "type": "focus",
+            "target": "slot0"
+          },
+          "expected": {
+            "focus": "slot0",
+            "axeAudit": true,
+            "compoundAttributes": {
+              "group": {
+                "role": "group",
+                "aria-label": "Verification PIN"
+              },
+              "slot0": {
+                "aria-label": "Digit 1 of 4",
+                "inputmode": "numeric"
+              },
+              "slot1": {
+                "aria-label": "Digit 2 of 4",
+                "inputmode": "numeric"
+              },
+              "slot2": {
+                "aria-label": "Digit 3 of 4",
+                "inputmode": "numeric"
+              },
+              "slot3": {
+                "aria-label": "Digit 4 of 4",
+                "inputmode": "numeric"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Compliant Segmented PIN & OTP Input - Conformance Stub</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 32px;
+      margin: 0;
+      color: #111827;
+      background: #f9fafb;
+    }
+    .card {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin: 0 0 8px 0;
+      color: #111827;
+    }
+    p {
+      font-size: 0.875rem;
+      color: #374151;
+      margin: 0 0 20px 0;
+    }
+    .pin-grid {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .pin-input {
+      width: 48px;
+      height: 56px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      text-align: center;
+      border: 2px solid #9ca3af;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #111827;
+      outline: none;
+    }
+    .pin-input:focus {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.25);
+    }
+    .alert-box {
+      min-height: 24px;
+      font-size: 0.875rem;
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <div id="conformance-root" data-conformance-ready="true">
+    <main class="card">
+      <h1>Enter Verification PIN</h1>
+      <p>Please enter the 4-digit code sent to your authentication device.</p>
+
+      <div
+        role="group"
+        aria-label="Verification PIN"
+        data-conformance-role="group"
+        class="pin-grid"
+      >
+        <input
+          type="text"
+          inputmode="numeric"
+          maxlength="1"
+          pattern="[0-9]"
+          autocomplete="one-time-code"
+          aria-label="Digit 1 of 4"
+          data-conformance-role="pin-slot"
+          data-slot-index="0"
+          class="pin-input"
+        />
+        <input
+          type="text"
+          inputmode="numeric"
+          maxlength="1"
+          pattern="[0-9]"
+          autocomplete="one-time-code"
+          aria-label="Digit 2 of 4"
+          data-conformance-role="pin-slot"
+          data-slot-index="1"
+          class="pin-input"
+        />
+        <input
+          type="text"
+          inputmode="numeric"
+          maxlength="1"
+          pattern="[0-9]"
+          autocomplete="one-time-code"
+          aria-label="Digit 3 of 4"
+          data-conformance-role="pin-slot"
+          data-slot-index="2"
+          class="pin-input"
+        />
+        <input
+          type="text"
+          inputmode="numeric"
+          maxlength="1"
+          pattern="[0-9]"
+          autocomplete="one-time-code"
+          aria-label="Digit 4 of 4"
+          data-conformance-role="pin-slot"
+          data-slot-index="3"
+          class="pin-input"
+        />
+      </div>
+
+      <div
+        role="alert"
+        aria-live="assertive"
+        data-conformance-role="alert"
+        class="alert-box"
+      ></div>
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      const slots = Array.from(document.querySelectorAll('[data-conformance-role="pin-slot"]'));
+
+      slots.forEach((slot, idx) => {
+        slot.addEventListener('keydown', (ev) => {
+          if (ev.key >= '0' && ev.key <= '9') {
+            ev.preventDefault();
+            slot.value = ev.key;
+            if (idx < slots.length - 1) {
+              slots[idx + 1].focus();
+              slots[idx + 1].select();
+            }
+            return;
+          }
+
+          if (ev.key === 'Backspace') {
+            if (slot.value === '') {
+              ev.preventDefault();
+              if (idx > 0) {
+                slots[idx - 1].focus();
+                slots[idx - 1].select();
+              }
+            } else {
+              slot.value = '';
+              ev.preventDefault();
+            }
+            return;
+          }
+
+          if (ev.key === 'ArrowLeft') {
+            ev.preventDefault();
+            if (idx > 0) {
+              slots[idx - 1].focus();
+              slots[idx - 1].select();
+            }
+            return;
+          }
+
+          if (ev.key === 'ArrowRight') {
+            ev.preventDefault();
+            if (idx < slots.length - 1) {
+              slots[idx + 1].focus();
+              slots[idx + 1].select();
+            }
+            return;
+          }
+
+          if (ev.key === 'Delete') {
+            slot.value = '';
+            ev.preventDefault();
+            return;
+          }
+        });
+
+        slot.addEventListener('input', (ev) => {
+          const val = slot.value.replace(/\D/g, '');
+          if (val.length > 0) {
+            slot.value = val.slice(-1);
+            if (idx < slots.length - 1) {
+              slots[idx + 1].focus();
+              slots[idx + 1].select();
+            }
+          }
+        });
+
+        slot.addEventListener('paste', (ev) => {
+          ev.preventDefault();
+          const text = (ev.clipboardData || window.clipboardData).getData('text');
+          const digits = text.replace(/\D/g, '');
+          for (let i = 0; i < digits.length && (idx + i) < slots.length; i++) {
+            slots[idx + i].value = digits[i];
+          }
+          const nextIdx = Math.min(idx + digits.length, slots.length - 1);
+          slots[nextIdx].focus();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

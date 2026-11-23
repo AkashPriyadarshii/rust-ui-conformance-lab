@@ -22,7 +22,8 @@
         "tabs-manual",
         "menu-actions",
         "treeview-navigation",
-        "accordion"
+        "accordion",
+        "pin-otp"
       ]
     },
     "version": {

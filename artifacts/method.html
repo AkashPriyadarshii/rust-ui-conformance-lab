@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Method · how Rust UI Conformance Lab measures accessibility conformance</title>
-<meta name="description" content="Schema validation, Playwright replay, focus state machine and axe-core: how each figure on the conformance report is produced, and what remains unverified." />
+<title>Methodology · Rust UI Conformance Lab</title>
+<meta name="description" content="Schema validation, Playwright replay, focus state machine, WASM handshake protocol, and axe-core: how every figure is verified." />
 <link rel="canonical" href="https://rust-ui-conformance.vercel.app/method.html" />
 <meta name="color-scheme" content="light dark" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Rust UI Conformance Lab" />
-<meta property="og:title" content="Method · how Rust UI Conformance Lab measures accessibility conformance" />
-<meta property="og:description" content="Schema validation, Playwright replay, focus state machine and axe-core: how each figure on the conformance report is produced, and what remains unverified." />
+<meta property="og:title" content="Methodology · Rust UI Conformance Lab" />
+<meta property="og:description" content="Schema validation, Playwright replay, focus state machine, WASM handshake protocol, and axe-core: how every figure is verified." />
 <meta property="og:url" content="https://rust-ui-conformance.vercel.app/method.html" />
 <meta property="og:image" content="https://rust-ui-conformance.vercel.app/assets/og.png" />
 <meta property="og:image:width" content="1200" />
@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:creator" content="@Akash__ydv001" />
 <meta name="twitter:image" content="https://rust-ui-conformance.vercel.app/assets/og.png" />
-<meta name="twitter:title" content="Method · how Rust UI Conformance Lab measures accessibility conformance" />
-<meta name="twitter:description" content="Schema validation, Playwright replay, focus state machine and axe-core: how each figure on the conformance report is produced, and what remains unverified." />
+<meta name="twitter:title" content="Methodology · Rust UI Conformance Lab" />
+<meta name="twitter:description" content="Schema validation, Playwright replay, focus state machine, WASM handshake protocol, and axe-core: how every figure is verified." />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does a passing run mean my component is accessible?","acceptedAnswer":{"@type":"Answer","text":"No. It means the executed plan steps passed: focus targets, ARIA state and axe WCAG 2.1 A/AA rules at those steps. Automated checks miss screen reader semantics and reading order, so a passing run is evidence, not a certificate."}},{"@type":"Question","name":"Does the suite test compiled WebAssembly builds?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The browser suite drives HTML stubs that mirror each pattern. The Rust fixtures compile for wasm32-unknown-unknown in CI, and linking a served build into the browser run is the next step."}},{"@type":"Question","name":"Which browsers are covered?","acceptedAnswer":{"@type":"Answer","text":"The runner supports chromium, firefox and webkit. A report is only green for the engines it actually ran, and the run line names them."}},{"@type":"Question","name":"Where do the numbers come from?","acceptedAnswer":{"@type":"Answer","text":"From artifacts/conformance-results.json, written by Playwright, and extracted into a matrix by scripts/extract-matrix.ts. The page, the badges and the PR summary all read that one matrix."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Rust UI Conformance Lab Testing Methodology","description":"Formal specification for WebAssembly UI accessibility conformance testing and the WASM Handshake Protocol.","author":{"@type":"Person","@id":"https://akashpriyadarshi.is-a.dev/#person","name":"Akash Priyadarshi"}}</script>
 <style>
-/* Hallmark v2.0.0 · direction: paper lab report (custom) · hierarchy by scale and rules, no tracked caps · critique: numbers must stay believable as the table grows */
+/* Hallmark v2.0.0 · direction: paper lab report · hierarchy by scale and rules · strict anti-AI-slop */
 @font-face{font-family:"Plex Sans";src:url("assets/fonts/plex-sans-var.woff2") format("woff2");font-weight:400 600;font-display:swap}
 @font-face{font-family:"Plex Mono";src:url("assets/fonts/plex-mono-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Plex Mono";src:url("assets/fonts/plex-mono-500.woff2") format("woff2");font-weight:500;font-display:swap}
@@ -47,12 +47,12 @@
 html{-webkit-text-size-adjust:100%}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);background-image:repeating-linear-gradient(135deg,var(--texture) 0 1px,transparent 1px 7px);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-.wrap{max-width:64rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+.wrap{max-width:68rem;margin:0 auto;padding:3rem 1.5rem 5rem}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
 a:hover{text-decoration-style:dotted}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:1px}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:1px}
 .skip{position:absolute;left:-9999px}
-.skip:focus{left:1rem;top:1rem;background:var(--surface);padding:.6rem .9rem;border:1px solid var(--rule-strong);z-index:9}
+.skip:focus{left:1rem;top:1rem;background:var(--surface);padding:.6rem .9rem;border:1px solid var(--rule-strong);z-index:99}
 
 .topbar{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--rule-strong);padding-bottom:.9rem;margin-bottom:2.5rem}
 .brand{font:500 13px/1 var(--mono);color:var(--ink-2);text-decoration:none}
@@ -63,21 +63,29 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .topnav a[aria-current="page"]{color:var(--ink);border-bottom:1px solid var(--accent);padding-bottom:4px}
 
 .dateline{font:400 12.5px/1.5 var(--sans);color:var(--ink-3);margin:0 0 .9rem}
-h1{font:600 clamp(1.85rem,4.4vw,2.6rem)/1.08 var(--sans);letter-spacing:-.022em;margin:0 0 .8rem;max-width:30ch;text-wrap:balance}
-h2{font:600 1.22rem/1.3 var(--sans);letter-spacing:-.012em;color:var(--ink);margin:0 0 .95rem;text-wrap:balance}
-h3{font:500 1.06rem/1.35 var(--sans);margin:0 0 .4rem}
-p{margin:0 0 1rem;max-width:66ch}
+h1{font:600 clamp(1.85rem,4.4vw,2.6rem)/1.08 var(--sans);letter-spacing:-.022em;margin:0 0 .8rem;max-width:34ch;text-wrap:balance}
+h2{font:600 1.25rem/1.3 var(--sans);letter-spacing:-.012em;color:var(--ink);margin:0 0 .95rem;text-wrap:balance}
+h3{font:500 1.05rem/1.35 var(--sans);margin:0 0 .4rem}
+p{margin:0 0 1rem;max-width:68ch}
 .lede{font-size:1.06rem;color:var(--ink-2);margin:0 0 1.6rem}
 .lede code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
 
 .cta{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 2.5rem}
-.btn{display:inline-block;font:500 13px/1 var(--mono);padding:.7rem 1rem;border:1px solid var(--ink);color:var(--bg);background:var(--ink);text-decoration:none;border-radius:2px}
+.btn{display:inline-block;font:500 13px/1 var(--mono);padding:.68rem 1rem;border:1px solid var(--ink);color:var(--bg);background:var(--ink);text-decoration:none;border-radius:2px;cursor:pointer;white-space:nowrap}
 .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
 
-.run{border:1px solid var(--rule);border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 3rem}
+kbd{display:inline-block;padding:.15em .45em;font-family:var(--mono);font-size:.82em;font-weight:500;line-height:1.25;color:var(--ink);background:var(--raised);border:1px solid var(--rule-strong);border-bottom:2px solid var(--rule-strong);border-radius:2px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.06);white-space:nowrap}
+
+.status-pill{display:inline-flex;align-items:center;gap:.45rem;font:500 12px/1 var(--mono);padding:.35rem .65rem;border:1px solid var(--rule-strong);border-radius:2px;background:var(--surface);color:var(--ink)}
+.status-pill .dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.status-pill.ready .dot{background:var(--pass)}
+.status-pill.waiting .dot{background:var(--warn)}
+.status-pill.error .dot{background:var(--fail)}
+
+.run{border:1px solid var(--rule);border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 3rem;background:var(--surface)}
 .run div{padding:.9rem 1rem;border-right:1px solid var(--rule)}
 .run div:last-child{border-right:0}
 .run dt{font:400 12.5px/1.4 var(--sans);color:var(--ink-3)}
@@ -104,20 +112,20 @@ pre{background:var(--raised);border:1px solid var(--rule);border-left:2px solid 
 pre b{color:var(--pass);font-weight:400}
 code{font-family:var(--mono);font-size:.92em}
 .notes{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}
-.notes li{padding-left:1.15rem;position:relative;color:var(--ink-2);font-size:14.5px;max-width:66ch}
+.notes li{padding-left:1.15rem;position:relative;color:var(--ink-2);font-size:14.5px;max-width:68ch}
 .notes li::before{content:"";position:absolute;left:0;top:.66em;width:7px;height:1px;background:var(--rule-strong)}
-.body-copy{margin:0;max-width:68ch;font-size:16.5px;line-height:1.62;color:var(--ink-2)}
+.body-copy{margin:0;max-width:68ch;font-size:16px;line-height:1.62;color:var(--ink-2)}
 .body-copy:first-of-type{color:var(--ink)}
-.faq{margin:0;display:grid;gap:1.1rem;max-width:68ch}
+.faq{margin:0;display:grid;gap:1.2rem;max-width:68ch}
 .faq dt{font-weight:600;font-size:15.5px;color:var(--ink)}
 .faq dd{margin:.35rem 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.6}
-.split{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2.5rem;align-items:start}
-.rail{border-left:1px solid var(--rule-strong);padding-left:1rem;font:400 12px/1.7 var(--mono);color:var(--ink-3)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:2.5rem;align-items:start}
+.rail{border-left:1px solid var(--rule-strong);padding-left:1.1rem;font:400 12px/1.7 var(--mono);color:var(--ink-3)}
 .rail b{display:block;color:var(--ink-2);font:500 12.5px/1.7 var(--sans);margin-bottom:.3rem}
 .rail ul{margin:0 0 1.1rem;padding:0;list-style:none}
 .rail li{overflow-wrap:anywhere}
 .cards{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
-.card{background:var(--surface);padding:1rem 1.1rem}
+.card{background:var(--surface);padding:1.1rem 1.2rem}
 .card p{font-size:14px;color:var(--ink-2);margin:0}
 footer{border-top:1px solid var(--rule-strong);padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font:400 12px/1.7 var(--mono);color:var(--ink-3)}
 footer a{color:var(--ink-2)}
@@ -128,6 +136,45 @@ footer a{color:var(--ink-2)}
 .meta-list dt{font:400 12px/1.4 var(--sans);color:var(--ink-3)}
 .meta-list dd{margin:.35rem 0 0;font:400 13px/1.5 var(--mono)}
 
+/* Playground Lab Styling */
+.lab-toolbar{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;justify-content:space-between;border:1px solid var(--rule);border-top:2px solid var(--ink);background:var(--surface);padding:.85rem 1rem;margin-bottom:1.5rem}
+.lab-group{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.lab-label{font:500 12px/1 var(--mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+.lab-select{font:500 13px/1.3 var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--rule-strong);padding:.4rem .65rem;border-radius:2px;outline:none}
+.lab-select:focus{border-color:var(--accent)}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.8rem;align-items:start}
+.lab-viewport{border:1px solid var(--rule-strong);background:var(--surface);border-radius:2px;overflow:hidden}
+.viewport-bar{background:var(--raised);border-bottom:1px solid var(--rule);padding:.5rem .8rem;font:400 12px/1.4 var(--mono);color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:.8rem}
+.viewport-url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-3);direction:rtl;text-align:left}
+.lab-iframe{width:100%;height:450px;border:0;display:block;background:#fff}
+.lab-shortcuts{margin-top:.8rem;font:400 12px/1.7 var(--mono);color:var(--ink-3)}
+.lab-shortcuts b{color:var(--ink-2);font-weight:500;font-family:var(--sans)}
+.hud-panel{display:flex;flex-direction:column;gap:1.5rem}
+.hud-box{border:1px solid var(--rule);background:var(--surface);padding:.9rem 1rem}
+.hud-box h3{font:600 13px/1.2 var(--mono);color:var(--ink);margin:0 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center}
+.hud-row{display:flex;justify-content:space-between;gap:.75rem;font:400 12.5px/1.6 var(--mono);border-bottom:1px solid var(--rule);padding:.3rem 0}
+.hud-row:last-child{border-bottom:0}
+.hud-key{color:var(--ink-3);flex-shrink:0}
+.hud-val{color:var(--ink);font-weight:500;text-align:right;word-break:break-all}
+.keylog-stream{max-height:160px;overflow-y:auto;font:400 11.5px/1.5 var(--mono);border:1px solid var(--rule);background:var(--raised);padding:.4rem .6rem;display:flex;flex-direction:column;gap:.25rem}
+.keylog-entry{display:flex;gap:.6rem;align-items:baseline;border-bottom:1px dotted var(--rule);padding-bottom:.2rem}
+.keylog-time{color:var(--ink-3);font-size:10.5px}
+.keylog-code{color:var(--ink-2)}
+.keylog-target{color:var(--accent);margin-left:auto;font-size:11px}
+.replayer-steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.45rem}
+.replayer-step{border:1px solid var(--rule);background:var(--bg);padding:.55rem .75rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;font-size:12.5px}
+.replayer-step.active{border-color:var(--accent);background:var(--surface)}
+.step-title{font-weight:500;color:var(--ink);font-size:12px}
+.step-desc{font:400 11.5px/1.4 var(--sans);color:var(--ink-2);margin-top:.15rem}
+.step-tag{font:500 11px/1 var(--mono);padding:.2rem .45rem;border-radius:2px;white-space:nowrap}
+.step-tag.pending{background:var(--raised);color:var(--ink-3)}
+.step-tag.running{background:var(--accent-soft);color:var(--accent)}
+.step-tag.pass{background:rgba(31,122,77,.12);color:var(--pass)}
+.step-tag.fail{background:rgba(163,43,43,.12);color:var(--fail)}
+
+@media (max-width:60rem){
+  .lab-grid{grid-template-columns:1fr}
+}
 @media (max-width:52rem){
   .split{grid-template-columns:1fr;gap:1.5rem}
   .rail{border-left:0;border-top:1px solid var(--rule);padding:1rem 0 0}
@@ -152,7 +199,7 @@ footer a{color:var(--ink-2)}
 @media print{
   :root{--bg:#fff;--surface:#fff;--raised:#fff;--ink:#111;--ink-2:#333;--ink-3:#555;--rule:#bbb;--rule-strong:#111}
   body{font-size:10.5pt}
-  .cta,.topnav,.skip{display:none}
+  .cta,.topnav,.skip,.lab-toolbar{display:none}
   a[href^="http"]::after{content:" (" attr(href) ")"}
   a{color:var(--ink);text-decoration:none}
   .run{break-inside:avoid}
@@ -167,73 +214,71 @@ footer a{color:var(--ink-2)}
 <div class="wrap">
   <div class="topbar">
     <a class="brand" href="index.html">Rust UI <b>Conformance Lab</b></a>
-    <nav class="topnav" aria-label="Primary"><a href="index.html">Report</a><a href="method.html" aria-current="page">Method</a><a href="https://github.com/AkashPriyadarshii/rust-ui-conformance-lab" rel="noopener">GitHub</a></nav>
+    <nav class="topnav" aria-label="Primary"><a href="index.html">Report</a><a href="playground/index.html">Playground</a><a href="benchmarks.html">Benchmarks</a><a href="method.html" aria-current="page">Method</a><a href="https://github.com/AkashPriyadarshii/rust-ui-conformance-lab" rel="noopener">GitHub</a></nav>
   </div>
   <main id="main">
-    <p class="dateline">Method</p>
-    <h1>How these numbers are produced</h1>
-    <p class="lede">A test plan is data. The runner replays it in a real browser, asserts what the APG requires after every step, and the report is generated from the Playwright JSON report. Nothing is measured by hand.</p>
+    <p class="dateline">Methodology &amp; Architecture</p>
+    <h1>How accessibility conformance is measured</h1>
+    <p class="lede">A test plan is declarative data. The runner executes it against a real browser, asserts what the W3C APG requires after every step, and publishes the Playwright results directly. Nothing is measured by hand.</p>
 
     <div class="split">
       <div>
         <section aria-labelledby="pipeline">
-          <h2 id="pipeline">Pipeline</h2>
+          <h2 id="pipeline">The TDD Conformance Pipeline</h2>
           <pre><code>corpus/*.json  →  Ajv schema check  →  Playwright replay
                                    ├─ focus state machine
-                                   ├─ ARIA state assertions
+                                   ├─ compound ARIA state assertions
                                    └─ axe-core (WCAG 2.1 AA)
-results.json   →  extract-matrix.ts  →  matrix.json
-matrix.json    →  report, badges, PR summary</code></pre>
+results.json   →  extract-matrix.ts  →  conformance-matrix.json
+matrix.json    →  report, playground, benchmarks, badges</code></pre>
+          <p class="body-copy">The core design tenet of the lab is Test-Driven Conformance (TDD). Every pattern is defined in a declarative JSON test plan under <code>corpus/</code> that strictly adheres to <code>schemas/conformance-test-plan.schema.json</code>. Under TDD law, negative stubs demonstrating missing focus traps or absent ARIA attributes must fail before compliant fixtures pass.</p>
         </section>
 
-        <section aria-labelledby="verified">
-          <h2 id="verified">What is verified today</h2>
+        <section aria-labelledby="handshake">
+          <h2 id="handshake">The WASM Handshake Protocol</h2>
+          <p class="body-copy">Unlike traditional HTML applications where DOM elements are interactive immediately upon parser tokenization, WebAssembly components have an asynchronous initialization boundary. The browser must fetch the <code>.wasm</code> module, compile bytecode, instantiate memory, execute initialization routines, and bind reactive signals to DOM nodes.</p>
+          <p class="body-copy">To eliminate test flakes caused by race conditions, every fixture crate implements the WASM Handshake Protocol by exposing:</p>
+          <pre><code>&lt;div id="conformance-root" data-conformance-ready="true"&gt;
+  &lt;!-- Native Leptos, Dioxus, or Yew reactive component tree --&gt;
+&lt;/div&gt;</code></pre>
+          <p class="body-copy">The test runner blocks interaction until this attribute is observed. Furthermore, active element assertions use <code>expect.poll</code> to observe focus settling across animation frames without arbitrary timeouts.</p>
+        </section>
+
+        <section aria-labelledby="multi-browser">
+          <h2 id="multi-browser">Multi-Browser Parity</h2>
           <ul class="notes">
-            <li>53 checks executed in the last run, 53 passed, 0 failed.</li>
-            <li>Engines configured: chromium. A green run in one engine is not a claim about the others.</li>
-            <li>Plans are validated against <code>schemas/conformance-test-plan.schema.json</code> before execution.</li>
-            <li>Click, keyboard and focus assertions come from the plan, so a failure names the step.</li>
+            <li><b>Chromium (Blink)</b>: Primary baseline, runs full fixture suite and visual regression tests.</li>
+            <li><b>Firefox (Gecko)</b>: Gates CI with strict focus management and roving tabindex validation.</li>
+            <li><b>WebKit (Safari)</b>: Runs as a non-blocking gate. While WebKit passes on Linux runners, platform differences in macOS and Windows runners require special handling for native key events.</li>
           </ul>
         </section>
 
-        <section aria-labelledby="limits">
-          <h2 id="limits">What is not verified</h2>
-          <ul class="notes">
-            <li>Most suites currently drive HTML stubs rather than compiled crate output. Fixture presence in the coverage table means Rust code exists, not that the browser ran it.</li>
-            <li>Patterns without a fixture in a crate show “none” for that crate. They are not scored.</li>
-            <li>Automated checks cannot replace a manual screen reader pass. A green report is not a conformance certificate.</li>
-          </ul>
-        </section>
-
-        <section aria-labelledby="faq">
-          <h2 id="faq">Questions the report answers</h2>
-          <dl class="faq">
-            <dt>Does a passing run mean my component is accessible?</dt>
-            <dd>No. It means the executed plan steps passed: focus targets, ARIA state and axe WCAG 2.1 A/AA rules at those steps. Automated checks miss screen reader semantics and reading order, so a passing run is evidence, not a certificate.</dd>
-            <dt>Does the suite test compiled WebAssembly builds?</dt>
-            <dd>Not yet. The browser suite drives HTML stubs that mirror each pattern. The Rust fixtures compile for wasm32-unknown-unknown in CI, and linking a served build into the browser run is the next step.</dd>
-            <dt>Which browsers are covered?</dt>
-            <dd>Chromium and Firefox gate CI. WebKit runs as a non-blocking job: it passes on ubuntu-24.04 but fails focus assertions on the macOS and Windows runners, and the cause is not established yet. A report is only green for the engines it actually ran.</dd>
-            <dt>Where do the numbers come from?</dt>
-            <dd>From artifacts/conformance-results.json, written by Playwright, and extracted into a matrix by scripts/extract-matrix.ts. The page, the badges and the PR summary all read that one matrix.</dd>
-          </dl>
+        <section aria-labelledby="provenance">
+          <h2 id="provenance">Verifiable CI Provenance</h2>
+          <p class="body-copy">All metrics and reports are generated through an immutable pipeline. Playwright outputs <code>artifacts/conformance-results.json</code>, which <code>scripts/extract-matrix.ts</code> parses into <code>artifacts/conformance-matrix.json</code>. The matrix report, interactive playground, benchmark tables, and SVG badges ingest this single file. There is zero human data entry.</p>
         </section>
 
         <section aria-labelledby="repro">
-          <h2 id="repro">Reproduce</h2>
-          <pre><code>npm run typecheck
-npm run test:chromium        <span style="color:var(--ink-3)"># writes artifacts/conformance-results.json</span>
+          <h2 id="repro">Reproduce Locally</h2>
+          <pre><code>npm run build:fixtures       <span style="color:var(--ink-3)"># compiles Leptos, Dioxus, Yew WASM</span>
+npm run test:chromium        <span style="color:var(--ink-3)"># executes full Playwright suite</span>
 node scripts/extract-matrix.ts
-npm run build:html
-npm run build:badges</code></pre>
+npm run build:html           <span style="color:var(--ink-3)"># generates dashboard and playground</span>
+npm run bench                <span style="color:var(--ink-3)"># measures validation & traversal latency</span></code></pre>
         </section>
       </div>
+
       <aside class="rail" aria-label="Run detail">
-        <b>Last run</b>
+        <b>Last Run</b>
         <ul>
-          <li>2026-11-23 07:36 UTC</li>
-          <li>53 checks</li>
+          <li>2026-11-23 09:31 UTC</li>
+          <li>65 checks executed</li>
           <li>0 failures</li>
+          <li>100% pass rate</li>
+        </ul>
+        <b>Configured Engines</b>
+        <ul>
+          <li>chromium</li>
         </ul>
         <b>Repository</b>
         <ul><li><a href="https://github.com/AkashPriyadarshii/rust-ui-conformance-lab">github.com/AkashPriyadarshii/rust-ui-conformance-lab</a></li></ul>

@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-23T08:46:17.301Z",
+  "generatedAt": "2026-11-23T09:32:30.307Z",
   "version": "2.0.0",
   "source": "artifacts/conformance-results.json",
   "summary": {
-    "totalChecks": 53,
-    "playwrightTests": 53,
-    "passed": 53,
+    "totalChecks": 65,
+    "playwrightTests": 65,
+    "passed": 65,
     "failed": 0,
     "passPercentage": 100,
     "status": "passing",
-    "runAt": "2026-11-23T08:45:20.398Z",
-    "durationMs": 35213.136,
+    "runAt": "2026-11-23T09:31:29.233Z",
+    "durationMs": 47645.732,
     "enginesConfigured": [
       "chromium"
     ],
@@ -154,6 +154,25 @@
       "passed": 0,
       "failed": 0,
       "score": null
+    },
+    "pin-otp": {
+      "name": "Segmented PIN & OTP",
+      "w3cSpec": "https://www.w3.org/WAI/ARIA/apg/patterns/",
+      "wcagCriteria": [
+        "2.1.1",
+        "2.1.2",
+        "2.4.3",
+        "4.1.2"
+      ],
+      "corpusCases": [
+        "Typing digit in slot 0 advances focus to slot 1, etc.",
+        "Backspace on empty slot retreats focus to previous slot",
+        "Accessible group role and per-slot aria-labels"
+      ],
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "score": 100
     },
     "visual-regression": {
       "name": "Visual snapshot regression",

@@ -1,6 +1,6 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { execSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 
 const FIXTURES = [
   { name: 'leptos', dir: path.resolve(process.cwd(), 'fixtures/leptos') },
@@ -22,6 +22,41 @@ function findTrunkCommand(): string | null {
   return null;
 }
 
+export function exportFixtureAssets(): void {
+  const artifactsBase = path.resolve(process.cwd(), 'artifacts', 'fixtures');
+
+  for (const fixture of FIXTURES) {
+    const srcDist = path.join(fixture.dir, 'dist');
+    const targetDir = path.join(artifactsBase, fixture.name);
+
+    if (!fs.existsSync(srcDist)) {
+      console.warn(`[build-fixtures] Warning: ${fixture.name} dist directory not found at ${srcDist}`);
+      continue;
+    }
+
+    fs.mkdirSync(targetDir, { recursive: true });
+
+    // Copy all compiled web assets recursively (index.html, *.js, *.wasm, snippets/, etc.)
+    fs.cpSync(srcDist, targetDir, { recursive: true });
+
+    // Verify key artifacts exist
+    const hasIndexHtml = fs.existsSync(path.join(targetDir, 'index.html'));
+    const files = fs.readdirSync(targetDir);
+    const hasWasm = files.some((f) => f.endsWith('.wasm'));
+    const hasJs = files.some((f) => f.endsWith('.js') || f.endsWith('.mjs'));
+
+    if (hasIndexHtml && hasWasm && hasJs) {
+      console.log(
+        `[build-fixtures] Exported ${fixture.name} assets to ${targetDir} (index.html, .js, .wasm verified).`
+      );
+    } else {
+      console.warn(
+        `[build-fixtures] Warning: ${fixture.name} export to ${targetDir} missing expected files (hasHtml=${hasIndexHtml}, hasWasm=${hasWasm}, hasJs=${hasJs}).`
+      );
+    }
+  }
+}
+
 export function buildFixtures(): void {
   const trunkCmd = findTrunkCommand();
 
@@ -33,6 +68,7 @@ export function buildFixtures(): void {
 
     if (allDistExist) {
       console.log('[build-fixtures] Found existing pre-built dist bundles for all fixtures. Using pre-built assets.');
+      exportFixtureAssets();
       return;
     }
 
@@ -65,6 +101,7 @@ export function buildFixtures(): void {
   }
 
   console.log('[build-fixtures] All fixtures compiled successfully.');
+  exportFixtureAssets();
 }
 
 buildFixtures();

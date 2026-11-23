@@ -19,6 +19,7 @@ const PATTERNS: PatternDef[] = [
   { id: 'menu-actions', name: 'Menu button', spec: 'https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/', fixtureFile: 'menu.rs', match: ['menu'] },
   { id: 'treeview-navigation', name: 'Tree view', spec: 'https://www.w3.org/WAI/ARIA/apg/patterns/treeview/', fixtureFile: 'treeview.rs', match: ['treeview', 'tree view'] },
   { id: 'accordion', name: 'Accordion', spec: 'https://www.w3.org/WAI/ARIA/apg/patterns/accordion/', fixtureFile: 'accordion.rs', match: ['accordion'] },
+  { id: 'pin-otp', name: 'Segmented PIN & OTP', spec: 'https://www.w3.org/WAI/ARIA/apg/patterns/', fixtureFile: 'pin_otp.rs', match: ['pin', 'otp'] },
   { id: 'visual-regression', name: 'Visual snapshot regression', spec: 'https://playwright.dev/docs/test-snapshots', fixtureFile: '', match: ['visual'] },
 ];
 

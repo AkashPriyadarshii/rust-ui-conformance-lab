@@ -6,6 +6,7 @@ export type PatternId =
   | 'menu-actions'
   | 'treeview-navigation'
   | 'accordion'
+  | 'pin-otp'
   | (string & {});
 
 export type ActionType = 'click' | 'key_press' | 'focus' | 'type_text' | 'wait';

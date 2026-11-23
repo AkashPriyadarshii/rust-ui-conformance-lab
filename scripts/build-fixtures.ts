@@ -39,6 +39,16 @@ export function exportFixtureAssets(): void {
     // Copy all compiled web assets recursively (index.html, *.js, *.wasm, snippets/, etc.)
     fs.cpSync(srcDist, targetDir, { recursive: true });
 
+    // Convert absolute root paths (/conformance-fixture- and /snippets/) to relative and normalize slashes for static hosting compatibility
+    const targetHtml = path.join(targetDir, 'index.html');
+    if (fs.existsSync(targetHtml)) {
+      let html = fs.readFileSync(targetHtml, 'utf-8');
+      html = html.replace(/snippets\\[^"'\s>]+/g, (m) => m.replace(/\\/g, '/'));
+      html = html.replace(/(['"])\/(conformance-fixture-[^'"]+)(['"])/g, '$1./$2$3');
+      html = html.replace(/(['"])\/(snippets\/[^'"]+)(['"])/g, '$1./$2$3');
+      fs.writeFileSync(targetHtml, html, 'utf-8');
+    }
+
     // Verify key artifacts exist
     const hasIndexHtml = fs.existsSync(path.join(targetDir, 'index.html'));
     const files = fs.readdirSync(targetDir);

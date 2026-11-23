@@ -23,6 +23,11 @@ export interface FixtureServerConfig {
 
 export const FIXTURE_CONFIGS: FixtureServerConfig[] = [
   {
+    name: 'artifacts',
+    port: 8080,
+    distDir: path.resolve(process.cwd(), 'artifacts'),
+  },
+  {
     name: 'leptos',
     port: 8081,
     distDir: path.resolve(process.cwd(), 'fixtures/leptos/dist'),

@@ -73,6 +73,10 @@ test('playground/index.html contains iframe, activeElement HUD, key logger, and 
   assert.match(content, /id="keylog-stream"/);
   assert.match(content, /id="replayer-steps"/);
   assert.match(content, /kbd/);
+
+  // Cross-origin warning banner
+  assert.match(content, /id="cross-origin-warning"/);
+  assert.match(content, /class="lab-warning-banner"/);
 });
 
 test('benchmarks.html renders all 4 performance telemetry tables from benchmarks.json', () => {

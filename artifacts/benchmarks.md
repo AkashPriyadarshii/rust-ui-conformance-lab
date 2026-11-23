@@ -1,4 +1,4 @@
-# Performance Benchmarks — Rust UI Conformance Lab
+# Performance Benchmarks: Rust UI Conformance Lab
 
 **Execution Timestamp**: `2026-11-23T08:46:23.433Z`
 **Environment**: Node `v24.22.2` / V8 `13.6.233.17-node.63` on `win32 x64` (4 CPUs, 11th Gen Intel(R) Core(TM) i3-1115G4 @ 3.00GHz)

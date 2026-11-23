@@ -719,7 +719,7 @@ export async function runWasmBenchmarks(browser: Browser): Promise<{
 
 export function formatConsoleTables(report: BenchmarkReport): void {
   console.log('\n================================================================================');
-  console.log('            RUST UI CONFORMANCE LAB — PERFORMANCE BENCHMARK SUITE');
+  console.log('            RUST UI CONFORMANCE LAB : PERFORMANCE BENCHMARK SUITE');
   console.log('================================================================================');
   console.log(`Timestamp:   ${report.timestamp}`);
   console.log(`Node / V8:   ${report.environment.nodeVersion} / ${report.environment.v8Version}`);
@@ -820,7 +820,7 @@ export function formatConsoleTables(report: BenchmarkReport): void {
 }
 
 export function generateMarkdownReport(report: BenchmarkReport): string {
-  let md = `# Performance Benchmarks — Rust UI Conformance Lab\n\n`;
+  let md = `# Performance Benchmarks: Rust UI Conformance Lab\n\n`;
   md += `**Execution Timestamp**: \`${report.timestamp}\`\n`;
   md += `**Environment**: Node \`${report.environment.nodeVersion}\` / V8 \`${report.environment.v8Version}\` on \`${report.environment.platform} ${report.environment.arch}\` (${report.environment.cpus} CPUs, ${report.environment.cpuModel})\n\n`;
 

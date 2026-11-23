@@ -164,155 +164,160 @@ function style(depth: number): string {
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 html,body{overflow-x:clip}
-body{margin:0;background:var(--bg);background-image:repeating-linear-gradient(135deg,var(--texture) 0 1px,transparent 1px 7px);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 .wrap{max-width:68rem;margin:0 auto;padding:3rem 1.5rem 5rem}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
 a:hover{text-decoration-style:dotted}
-a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:1px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:1px}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:1rem;top:1rem;background:var(--surface);padding:.6rem .9rem;border:1px solid var(--rule-strong);z-index:99}
 
-.topbar{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--rule-strong);padding-bottom:.9rem;margin-bottom:2.5rem}
-.brand{font:500 13px/1 var(--mono);color:var(--ink-2);text-decoration:none}
+.topbar{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule-strong);padding-bottom:.9rem;margin-bottom:2.5rem}
+.brand{font:500 13px/1 var(--mono);color:var(--ink-2);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .brand b{color:var(--ink);font-weight:500}
-.topnav{display:flex;gap:1.1rem;font:400 13px/1 var(--mono);flex-wrap:wrap}
-.topnav a{color:var(--ink-2);text-decoration:none}
+.topnav{display:flex;gap:.4rem .8rem;font:400 13px/1 var(--mono);flex-wrap:wrap;align-items:center}
+.topnav a{color:var(--ink-2);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 .4rem;box-sizing:border-box}
 .topnav a:hover{color:var(--ink)}
-.topnav a[aria-current="page"]{color:var(--ink);border-bottom:1px solid var(--accent);padding-bottom:4px}
+.topnav a[aria-current="page"]{color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:2px}
 
 .dateline{font:400 12.5px/1.5 var(--sans);color:var(--ink-3);margin:0 0 .9rem}
-h1{font:600 clamp(1.85rem,4.4vw,2.6rem)/1.08 var(--sans);letter-spacing:-.022em;margin:0 0 .8rem;max-width:34ch;text-wrap:balance}
-h2{font:600 1.25rem/1.3 var(--sans);letter-spacing:-.012em;color:var(--ink);margin:0 0 .95rem;text-wrap:balance}
-h3{font:500 1.05rem/1.35 var(--sans);margin:0 0 .4rem}
-p{margin:0 0 1rem;max-width:68ch}
-.lede{font-size:1.06rem;color:var(--ink-2);margin:0 0 1.6rem}
-.lede code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+h1{font:600 clamp(1.85rem,4.4vw,2.6rem)/1.08 var(--sans);letter-spacing:-.022em;margin:0 0 .8rem;max-width:34ch;text-wrap:balance;overflow-wrap:break-word}
+h2{font:600 1.25rem/1.3 var(--sans);letter-spacing:-.012em;color:var(--ink);margin:0 0 .95rem;text-wrap:balance;overflow-wrap:break-word}
+h3{font:500 1.05rem/1.35 var(--sans);margin:0 0 .4rem;overflow-wrap:break-word}
+p{margin:0 0 1rem;max-width:68ch;overflow-wrap:break-word}
+.lede{font-size:1.06rem;color:var(--ink-2);margin:0 0 1.6rem;overflow-wrap:break-word}
+.lede code{font-family:var(--mono);font-size:.92em;color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
 
 .cta{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 2.5rem}
-.btn{display:inline-block;font:500 13px/1 var(--mono);padding:.68rem 1rem;border:1px solid var(--ink);color:var(--bg);background:var(--ink);text-decoration:none;border-radius:2px;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:500 13px/1 var(--mono);padding:.68rem 1rem;min-height:44px;min-width:44px;border:1px solid var(--ink);color:var(--bg);background:var(--ink);text-decoration:none;border-radius:2px;cursor:pointer;white-space:nowrap;box-sizing:border-box}
 .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
 
-kbd{display:inline-block;padding:.15em .45em;font-family:var(--mono);font-size:.82em;font-weight:500;line-height:1.25;color:var(--ink);background:var(--raised);border:1px solid var(--rule-strong);border-bottom:2px solid var(--rule-strong);border-radius:2px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.06);white-space:nowrap}
+.btn-sm{display:inline-flex;align-items:center;justify-content:center;font:500 12px/1 var(--mono);padding:.3rem .65rem;min-height:36px;border:1px solid var(--rule-strong);color:var(--ink);background:transparent;text-decoration:none;border-radius:2px;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+.btn-sm:hover{border-color:var(--accent);color:var(--accent)}
 
-.status-pill{display:inline-flex;align-items:center;gap:.45rem;font:500 12px/1 var(--mono);padding:.35rem .65rem;border:1px solid var(--rule-strong);border-radius:2px;background:var(--surface);color:var(--ink)}
+kbd{display:inline-block;padding:.18em .45em;font-family:var(--mono);font-size:max(11px,.85em);font-weight:500;line-height:1.25;color:var(--ink);background:var(--raised);border:1px solid var(--rule-strong);border-bottom:2px solid var(--rule-strong);border-radius:2px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.06);white-space:nowrap}
+
+.status-pill{display:inline-flex;align-items:center;gap:.45rem;font:500 12px/1 var(--mono);padding:.35rem .65rem;min-height:36px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--surface);color:var(--ink);box-sizing:border-box}
 .status-pill .dot{width:7px;height:7px;border-radius:50%;display:inline-block}
 .status-pill.ready .dot{background:var(--pass)}
 .status-pill.waiting .dot{background:var(--warn)}
 .status-pill.error .dot{background:var(--fail)}
+.status-pill.restricted .dot{background:#d97706}
+
+.lab-warning-banner{display:flex;align-items:flex-start;gap:.75rem;background:rgba(217,119,6,.08);border:1px solid rgba(217,119,6,.35);border-left:4px solid #d97706;padding:.75rem 1rem;margin-bottom:1.2rem;font:400 13px/1.4 var(--sans);color:var(--ink);border-radius:2px}
+.warning-icon{font-size:16px;color:#d97706;flex-shrink:0;line-height:1.2}
 
 .run{border:1px solid var(--rule);border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 3rem;background:var(--surface)}
-.run div{padding:.9rem 1rem;border-right:1px solid var(--rule)}
+.run div{padding:.9rem 1rem;border-right:1px solid var(--rule);min-width:0}
 .run div:last-child{border-right:0}
-.run dt{font:400 12.5px/1.4 var(--sans);color:var(--ink-3)}
-.run dd{margin:.45rem 0 0;font:500 1.5rem/1 var(--mono);font-variant-numeric:tabular-nums}
-.run dd small{display:block;font:400 11.5px/1.5 var(--sans);color:var(--ink-2);margin-top:.4rem;letter-spacing:0}
+.run dt{font:400 12.5px/1.4 var(--sans);color:var(--ink-3);overflow-wrap:break-word}
+.run dd{margin:.45rem 0 0;font:500 clamp(1.2rem,4vw,1.5rem)/1 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.run dd small{display:block;font:400 11.5px/1.5 var(--sans);color:var(--ink-2);margin-top:.4rem;letter-spacing:0;overflow-wrap:break-word}
 .v-pass{color:var(--pass)}.v-fail{color:var(--fail)}.v-warn{color:var(--warn)}
 
 section{margin:0 0 3rem}
-.tablewrap{overflow-x:auto;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-table{border-collapse:collapse;width:100%;font:400 13.5px/1.45 var(--mono);font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);max-width:100%;margin:0 0 2rem}
+table{border-collapse:collapse;width:100%;min-width:32rem;font:400 13.5px/1.45 var(--mono);font-variant-numeric:tabular-nums}
 caption{text-align:left;color:var(--ink-2);font:400 12.5px/1.55 var(--sans);padding:.9rem 0 .2rem;caption-side:bottom}
-th,td{text-align:left;padding:.62rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top}
-thead th{font:500 12px/1.4 var(--sans);color:var(--ink-3);border-bottom:1px solid var(--rule-strong);white-space:nowrap}
+th,td{text-align:left;padding:.62rem .7rem;border-bottom:1px solid var(--rule);vertical-align:middle}
+thead th{font:500 12px/1.4 var(--sans);color:var(--ink-2);border-bottom:1px solid var(--rule-strong);white-space:nowrap;background:var(--bg)}
 tbody th{font-weight:400}
+tbody th a{display:inline-flex;align-items:center;min-height:44px}
 tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
-th:first-child,td:first-child{position:sticky;left:0;background:var(--bg)}
+th:first-child,td:first-child{position:sticky;left:0;background:var(--bg);box-shadow:1px 0 0 var(--rule-strong);z-index:1}
+thead th:first-child{z-index:2}
 td.n{text-align:right}
 .state{font-size:12.5px;white-space:nowrap}
 .state.yes{color:var(--pass)}
 .state.wip{color:var(--warn)}
 .state.no{color:var(--ink-3)}
 
-pre{background:var(--raised);border:1px solid var(--rule);border-left:2px solid var(--accent);border-radius:2px;padding:.9rem 1rem;overflow-x:auto;margin:0 0 1.4rem;font:400 12.8px/1.65 var(--mono);color:var(--ink)}
+pre{background:var(--raised);border:1px solid var(--rule);border-left:2px solid var(--accent);border-radius:2px;padding:.9rem 1rem;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;box-sizing:border-box;margin:0 0 1.4rem;font:400 12.8px/1.65 var(--mono);color:var(--ink)}
 pre b{color:var(--pass);font-weight:400}
-code{font-family:var(--mono);font-size:.92em}
+code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;word-break:break-word}
 .notes{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}
-.notes li{padding-left:1.15rem;position:relative;color:var(--ink-2);font-size:14.5px;max-width:68ch}
+.notes li{padding-left:1.15rem;position:relative;color:var(--ink-2);font-size:14.5px;max-width:68ch;overflow-wrap:break-word}
 .notes li::before{content:"";position:absolute;left:0;top:.66em;width:7px;height:1px;background:var(--rule-strong)}
-.body-copy{margin:0;max-width:68ch;font-size:16px;line-height:1.62;color:var(--ink-2)}
+.body-copy{margin:0;max-width:68ch;font-size:16px;line-height:1.62;color:var(--ink-2);overflow-wrap:break-word}
 .body-copy:first-of-type{color:var(--ink)}
 .faq{margin:0;display:grid;gap:1.2rem;max-width:68ch}
-.faq dt{font-weight:600;font-size:15.5px;color:var(--ink)}
-.faq dd{margin:.35rem 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.6}
+.faq dt{font-weight:600;font-size:15.5px;color:var(--ink);overflow-wrap:break-word}
+.faq dd{margin:.35rem 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.6;overflow-wrap:break-word}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:2.5rem;align-items:start}
-.rail{border-left:1px solid var(--rule-strong);padding-left:1.1rem;font:400 12px/1.7 var(--mono);color:var(--ink-3)}
+.split > *{min-width:0}
+.rail{border-left:1px solid var(--rule-strong);padding-left:1.1rem;font:400 12px/1.7 var(--mono);color:var(--ink-3);min-width:0}
 .rail b{display:block;color:var(--ink-2);font:500 12.5px/1.7 var(--sans);margin-bottom:.3rem}
 .rail ul{margin:0 0 1.1rem;padding:0;list-style:none}
 .rail li{overflow-wrap:anywhere}
 .cards{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
-.card{background:var(--surface);padding:1.1rem 1.2rem}
-.card p{font-size:14px;color:var(--ink-2);margin:0}
-footer{border-top:1px solid var(--rule-strong);padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font:400 12px/1.7 var(--mono);color:var(--ink-3)}
-footer a{color:var(--ink-2)}
+.card{background:var(--surface);padding:1.1rem 1.2rem;min-width:0}
+.card p{font-size:14px;color:var(--ink-2);margin:0;overflow-wrap:break-word}
+footer{border-top:1px solid var(--rule-strong);padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:center;font:400 12px/1.7 var(--mono);color:var(--ink-3)}
+footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44px;padding:0 .2rem}
 .back{font:400 12.5px/1.5 var(--mono);margin:0 0 1.5rem}
-.back a{text-decoration:none}
+.back a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 .2rem}
 .meta-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 2rem}
-.meta-list div{background:var(--surface);padding:.8rem 1rem}
+.meta-list div{background:var(--surface);padding:.8rem 1rem;min-width:0}
 .meta-list dt{font:400 12px/1.4 var(--sans);color:var(--ink-3)}
-.meta-list dd{margin:.35rem 0 0;font:400 13px/1.5 var(--mono)}
+.meta-list dd{margin:.35rem 0 0;font:400 13px/1.5 var(--mono);overflow-wrap:break-word}
 
 /* Playground Lab Styling */
 .lab-toolbar{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;justify-content:space-between;border:1px solid var(--rule);border-top:2px solid var(--ink);background:var(--surface);padding:.85rem 1rem;margin-bottom:1.5rem}
 .lab-group{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .lab-label{font:500 12px/1 var(--mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
-.lab-select{font:500 13px/1.3 var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--rule-strong);padding:.4rem .65rem;border-radius:2px;outline:none}
+.lab-select{font:500 13px/1.3 var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--rule-strong);padding:.45rem .75rem;min-height:44px;border-radius:2px;outline:none;box-sizing:border-box}
 .lab-select:focus{border-color:var(--accent)}
 .lab-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.8rem;align-items:start}
-.lab-viewport{border:1px solid var(--rule-strong);background:var(--surface);border-radius:2px;overflow:hidden}
-.viewport-bar{background:var(--raised);border-bottom:1px solid var(--rule);padding:.5rem .8rem;font:400 12px/1.4 var(--mono);color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:.8rem}
-.viewport-url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-3);direction:rtl;text-align:left}
+.lab-grid > *{min-width:0}
+.lab-viewport{border:1px solid var(--rule-strong);background:var(--surface);border-radius:2px;overflow:hidden;min-width:0}
+.viewport-bar{background:var(--raised);border-bottom:1px solid var(--rule);padding:.5rem .8rem;font:400 12px/1.4 var(--mono);color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:.8rem;min-width:0}
+.viewport-url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-3);direction:rtl;text-align:left;min-width:0;flex:1 1 auto}
 .lab-iframe{width:100%;height:450px;border:0;display:block;background:#fff}
-.lab-shortcuts{margin-top:.8rem;font:400 12px/1.7 var(--mono);color:var(--ink-3)}
+.lab-shortcuts{margin-top:.8rem;font:400 12.5px/1.7 var(--mono);color:var(--ink-3);overflow-wrap:break-word}
 .lab-shortcuts b{color:var(--ink-2);font-weight:500;font-family:var(--sans)}
-.hud-panel{display:flex;flex-direction:column;gap:1.5rem}
-.hud-box{border:1px solid var(--rule);background:var(--surface);padding:.9rem 1rem}
-.hud-box h3{font:600 13px/1.2 var(--mono);color:var(--ink);margin:0 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center}
+.hud-panel{display:flex;flex-direction:column;gap:1.5rem;min-width:0}
+.hud-box{border:1px solid var(--rule);background:var(--surface);padding:.9rem 1rem;min-width:0}
+.hud-box :is(h2,h3){font:600 13px/1.2 var(--mono);color:var(--ink);margin:0 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center}
 .hud-row{display:flex;justify-content:space-between;gap:.75rem;font:400 12.5px/1.6 var(--mono);border-bottom:1px solid var(--rule);padding:.3rem 0}
 .hud-row:last-child{border-bottom:0}
 .hud-key{color:var(--ink-3);flex-shrink:0}
-.hud-val{color:var(--ink);font-weight:500;text-align:right;word-break:break-all}
-.keylog-stream{max-height:160px;overflow-y:auto;font:400 11.5px/1.5 var(--mono);border:1px solid var(--rule);background:var(--raised);padding:.4rem .6rem;display:flex;flex-direction:column;gap:.25rem}
-.keylog-entry{display:flex;gap:.6rem;align-items:baseline;border-bottom:1px dotted var(--rule);padding-bottom:.2rem}
-.keylog-time{color:var(--ink-3);font-size:10.5px}
+.hud-val{color:var(--ink);font-weight:500;text-align:right;overflow-wrap:anywhere;word-break:break-word}
+.keylog-stream{max-height:160px;overflow-y:auto;overflow-x:hidden;font:400 11.5px/1.5 var(--mono);border:1px solid var(--rule);background:var(--raised);padding:.4rem .6rem;display:flex;flex-direction:column;gap:.25rem}
+.keylog-entry{display:flex;gap:.6rem;align-items:baseline;border-bottom:1px dotted var(--rule);padding-bottom:.2rem;overflow-wrap:anywhere;word-break:break-word}
+.keylog-time{color:var(--ink-3);font-size:11.5px}
 .keylog-code{color:var(--ink-2)}
-.keylog-target{color:var(--accent);margin-left:auto;font-size:11px}
+.keylog-target{color:var(--accent);margin-left:auto;font-size:11.5px}
 .replayer-steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.45rem}
-.replayer-step{border:1px solid var(--rule);background:var(--bg);padding:.55rem .75rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;font-size:12.5px}
+.replayer-step{border:1px solid var(--rule);background:var(--bg);padding:.55rem .75rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;font-size:12.5px;min-width:0}
 .replayer-step.active{border-color:var(--accent);background:var(--surface)}
 .step-title{font-weight:500;color:var(--ink);font-size:12px}
 .step-desc{font:400 11.5px/1.4 var(--sans);color:var(--ink-2);margin-top:.15rem}
-.step-tag{font:500 11px/1 var(--mono);padding:.2rem .45rem;border-radius:2px;white-space:nowrap}
+.step-tag{font:500 11.5px/1 var(--mono);padding:.2rem .45rem;border-radius:2px;white-space:nowrap}
 .step-tag.pending{background:var(--raised);color:var(--ink-3)}
 .step-tag.running{background:var(--accent-soft);color:var(--accent)}
 .step-tag.pass{background:rgba(31,122,77,.12);color:var(--pass)}
 .step-tag.fail{background:rgba(163,43,43,.12);color:var(--fail)}
 
 @media (max-width:60rem){
-  .lab-grid{grid-template-columns:1fr}
+  .lab-grid{grid-template-columns:100%;gap:1.5rem}
 }
 @media (max-width:52rem){
-  .split{grid-template-columns:1fr;gap:1.5rem}
+  .split{grid-template-columns:100%;gap:1.5rem}
   .rail{border-left:0;border-top:1px solid var(--rule);padding:1rem 0 0}
 }
 @media (max-width:40rem){
-  .wrap{padding:2rem 1rem 3.5rem}
+  .wrap{padding:1.5rem 1rem 3.5rem}
   .run{grid-template-columns:repeat(2,minmax(0,1fr))}
   .run div:nth-child(2){border-right:0}
   .run div:nth-child(1),.run div:nth-child(2){border-bottom:1px solid var(--rule)}
-  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  table,tbody,tr,td,th{display:block;width:100%}
-  table caption{display:block;width:100%;margin:0 0 .9rem;text-align:left}
-  tbody tr{border-bottom:1px solid var(--rule-strong);padding:.4rem 0}
-  tbody tr:last-child{border-bottom:0}
-  td,tbody th{border:0;padding:.28rem .2rem;display:flex;justify-content:space-between;gap:1rem;text-align:right}
-  td::before,tbody th::before{content:attr(data-label);font:400 12px/1.6 var(--sans);color:var(--ink-3);text-align:left}
-  th:first-child,td:first-child{position:static}
-  tbody th{font-weight:500;font-size:14.5px;margin-bottom:.2rem}
-  tbody th::before{display:none}
-  td.n{text-align:right}
+  .btn-sm{min-height:44px;min-width:44px;padding:.5rem .75rem}
+  .status-pill{min-height:44px}
+  .lab-group{width:100%}
+  .cta{gap:.5rem}
+  .cta .btn{flex:1 1 auto;text-align:center}
 }
 @media print{
   :root{--bg:#fff;--surface:#fff;--raised:#fff;--ink:#111;--ink-2:#333;--ink-3:#555;--rule:#bbb;--rule-strong:#111}
@@ -389,10 +394,10 @@ ${ld}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-  <div class="topbar">
+  <header class="topbar">
     <a class="brand" href="${up}index.html">Rust UI <b>Conformance Lab</b></a>
     <nav class="topnav" aria-label="Primary">${nav}</nav>
-  </div>
+  </header>
   <main id="main">
 ${opts.body}
   </main>
@@ -484,7 +489,7 @@ function indexPage(matrix: Matrix): string {
 
     <section aria-labelledby="what">
       <h2 id="what">What this is</h2>
-      <p class="body-copy">Rust UI Conformance Lab is an automated, cross-framework test suite for Rust WebAssembly components built with Leptos, Dioxus, or Yew. It replays declarative W3C APG interaction plans in Playwright and asserts focus targets, ARIA attribute states, and axe-core WCAG 2.1 AA accessibility checks after every step. The latest run executed ${s.totalChecks} checks over ${planCases} plan cases: ${s.passed} passed, ${s.failed} failed. Every check is derived from Playwright execution outputs without synthetic metrics.</p>
+      <p class="body-copy">Rust UI Conformance Lab is an automated, cross-framework test suite for Rust WebAssembly components built with Leptos, Dioxus, or Yew. It replays declarative W3C APG interaction plans in Playwright and asserts focus targets, ARIA attribute states, and axe-core WCAG 2.1 AA accessibility checks after every step. The latest run executed ${s.totalChecks} checks over ${planCases} plan cases: ${s.passed} passed, ${s.failed} failed. Every check derives from Playwright execution outputs without synthetic metrics.</p>
     </section>
 
     <div class="split">
@@ -524,9 +529,9 @@ function indexPage(matrix: Matrix): string {
     <section aria-labelledby="why">
       <h2 id="why">Why this exists</h2>
       <div class="cards">
-        <div class="card"><h3>Focus is a state machine</h3><p>Roving tabindex, focus traps and Escape handling are asserted step by step, not sniffed from a static DOM snapshot.</p></div>
-        <div class="card"><h3>Plans, not prose</h3><p>Each pattern is a JSON file validated against a strict schema, so a failure points at an exact step instead of a vague complaint.</p></div>
-        <div class="card"><h3>Nothing is hand-typed</h3><p>The report, the playground, the benchmarks and the badges all read verified execution files. No figure is authored by hand.</p></div>
+        <div class="card"><h3>Focus is a state machine</h3><p>The runner asserts roving tabindex, focus traps, and Escape handling step by step instead of inspecting a static DOM snapshot.</p></div>
+        <div class="card"><h3>Plans, not prose</h3><p>Each pattern is a JSON file validated against schemas/conformance-test-plan.schema.json, pinpointing failures to an exact step.</p></div>
+        <div class="card"><h3>Nothing is hand-typed</h3><p>The report, playground, benchmarks, and badges ingest verified execution artifacts directly. No figure is authored by hand.</p></div>
       </div>
     </section>`;
 
@@ -583,19 +588,27 @@ function playgroundPage(): string {
       </div>
     </div>
 
+    <div id="cross-origin-warning" class="lab-warning-banner" style="display:none;" role="alert">
+      <span class="warning-icon" aria-hidden="true">⚠</span>
+      <div>
+        <strong>Cross-Origin / Security Sandbox Active:</strong>
+        <span> Direct DOM inspection and keystroke telemetry are restricted across different origins. Serve on the same origin (e.g. <code>http://127.0.0.1:8080/playground/index.html</code>) to enable full activeElement HUD telemetry and APG sequence verification.</span>
+      </div>
+    </div>
+
     <div class="lab-grid">
       <div>
         <div class="lab-viewport">
           <div class="viewport-bar">
             <span id="viewport-label">SANDBOX VIEWPORT</span>
             <span class="viewport-url" id="viewport-url">../fixtures/leptos/index.html?pattern=dialog</span>
-            <button class="btn ghost" id="btn-reload-frame" style="padding:.2rem .5rem;font-size:11px">Reload</button>
+            <button class="btn ghost btn-sm" id="btn-reload-frame">Reload</button>
           </div>
           <iframe id="wasm-frame" class="lab-iframe" src="../fixtures/leptos/index.html?pattern=dialog" title="Rust WebAssembly Component Sandbox"></iframe>
         </div>
 
         <div class="lab-shortcuts">
-          <b>Keyboard Controls:</b> <kbd>Tab</kbd> advance focus · <kbd>Shift</kbd>+<kbd>Tab</kbd> retreat · <kbd>Escape</kbd> dismiss · <kbd>→</kbd> / <kbd>←</kbd> rove tabs · <kbd>0</kbd>–<kbd>9</kbd> input digit · <kbd>Backspace</kbd> delete
+          <b>Keyboard Controls:</b> <kbd>Tab</kbd> advance focus · <kbd>Shift</kbd>+<kbd>Tab</kbd> retreat · <kbd>Escape</kbd> dismiss · <kbd>ArrowRight (→)</kbd> / <kbd>ArrowLeft (←)</kbd> rove tabs · <kbd>0</kbd>–<kbd>9</kbd> input digit · <kbd>Backspace</kbd> delete
         </div>
 
         <div style="margin-top:1.5rem">
@@ -606,10 +619,10 @@ function playgroundPage(): string {
 
       <div class="hud-panel">
         <div class="hud-box">
-          <h3>
+          <h2>
             <span>activeElement HUD</span>
-            <small style="font-weight:400;color:var(--ink-3);font-size:11px" id="hud-poll-status">polling 60ms</small>
-          </h3>
+            <small style="font-weight:400;color:var(--ink-3);font-size:11.5px" id="hud-poll-status">polling 60ms</small>
+          </h2>
           <div class="hud-row"><span class="hud-key">Element</span><span class="hud-val" id="hud-element">BODY</span></div>
           <div class="hud-row"><span class="hud-key">Role</span><span class="hud-val" id="hud-role">none</span></div>
           <div class="hud-row"><span class="hud-key">tabindex</span><span class="hud-val" id="hud-tabindex">none</span></div>
@@ -618,20 +631,20 @@ function playgroundPage(): string {
         </div>
 
         <div class="hud-box">
-          <h3>
+          <h2>
             <span>Keystroke Stream (<span id="keylog-count">0</span>)</span>
-            <button class="btn ghost" id="btn-clear-log" style="padding:.15rem .45rem;font-size:11px">Clear</button>
-          </h3>
+            <button class="btn ghost btn-sm" id="btn-clear-log">Clear</button>
+          </h2>
           <div class="keylog-stream" id="keylog-stream">
             <div class="keylog-entry"><span class="keylog-time">00:00.000</span><span>Logger initialized. Interact with the sandbox above.</span></div>
           </div>
         </div>
 
         <div class="hud-box">
-          <h3>
+          <h2>
             <span>APG Step Replayer</span>
-            <small style="font-weight:400;color:var(--ink-3);font-size:11px" id="replayer-status">Ready</small>
-          </h3>
+            <small style="font-weight:400;color:var(--ink-3);font-size:11.5px" id="replayer-status">Ready</small>
+          </h2>
           <ol class="replayer-steps" id="replayer-steps"></ol>
         </div>
       </div>
@@ -639,12 +652,22 @@ function playgroundPage(): string {
 
     <script>
       (function() {
+        function escapeHtml(s) {
+          return String(s || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
         const frame = document.getElementById('wasm-frame');
         const fwSelect = document.getElementById('framework-select');
         const patSelect = document.getElementById('pattern-select');
         const urlDisplay = document.getElementById('viewport-url');
         const handshakePill = document.getElementById('handshake-pill');
         const handshakeText = document.getElementById('handshake-text');
+        const warningBanner = document.getElementById('cross-origin-warning');
         const btnPlay = document.getElementById('btn-play');
         const btnStep = document.getElementById('btn-step');
         const btnReset = document.getElementById('btn-reset');
@@ -663,18 +686,10 @@ function playgroundPage(): string {
 
         let keyEventCounter = 0;
         let currentStepIndex = 0;
-        let playInterval = null;
+        let isPlaying = false;
+        let isStepping = false;
+        let playTimer = null;
         let startTime = Date.now();
-
-        // Parse initial URL query params
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('framework')) fwSelect.value = urlParams.get('framework');
-        if (urlParams.get('pattern')) {
-          const p = urlParams.get('pattern');
-          if (p === 'dialog-modal' || p === 'dialog') patSelect.value = 'dialog';
-          else if (p === 'tabs-automatic' || p === 'tabs') patSelect.value = 'tabs';
-          else if (p === 'pin-otp') patSelect.value = 'pin-otp';
-        }
 
         const APG_SEQUENCES = {
           dialog: [
@@ -698,11 +713,29 @@ function playgroundPage(): string {
           ]
         };
 
+        function setCrossOriginRestricted(restricted, err) {
+          if (restricted) {
+            if (warningBanner) warningBanner.style.display = 'flex';
+            handshakePill.className = 'status-pill restricted';
+            handshakeText.textContent = 'Telemetry Restricted';
+            hudElement.textContent = 'restricted (cross-origin)';
+            hudRole.textContent = 'n/a';
+            hudTabindex.textContent = 'n/a';
+            hudAria.textContent = 'n/a';
+            hudText.textContent = 'n/a';
+            if (err) {
+              console.warn('Cross-origin frame inspection restricted:', err.message || err);
+            }
+          } else {
+            if (warningBanner) warningBanner.style.display = 'none';
+          }
+        }
+
         function getFixtureUrl() {
           const fw = fwSelect.value;
           const pat = patSelect.value;
           if (pat === 'pin-otp') {
-            return '../fixtures/pin-otp/index.html';
+            return '../fixtures/pin-otp/index.html?pattern=pin-otp';
           }
           return '../fixtures/' + fw + '/index.html?pattern=' + pat;
         }
@@ -717,10 +750,24 @@ function playgroundPage(): string {
           renderSteps();
         }
 
+        function reloadFrame() {
+          handshakePill.className = 'status-pill waiting';
+          handshakeText.textContent = 'Reloading WASM...';
+          currentStepIndex = 0;
+          renderSteps();
+          try {
+            if (frame.contentWindow && frame.contentWindow.location) {
+              frame.contentWindow.location.reload();
+              return;
+            }
+          } catch(e) {}
+          frame.src = getFixtureUrl();
+        }
+
         function renderSteps() {
           const steps = APG_SEQUENCES[patSelect.value] || [];
           stepsList.innerHTML = '';
-          steps.forEach((s, idx) => {
+          steps.forEach(function(s, idx) {
             const li = document.createElement('li');
             li.className = 'replayer-step' + (idx === currentStepIndex ? ' active' : '');
             li.id = 'step-item-' + idx;
@@ -750,8 +797,15 @@ function playgroundPage(): string {
 
         function updateHud() {
           try {
-            const doc = frame.contentDocument || (frame.contentWindow ? frame.contentWindow.document : null);
+            let doc = null;
+            try {
+              doc = frame.contentDocument || (frame.contentWindow ? frame.contentWindow.document : null);
+            } catch (secErr) {
+              setCrossOriginRestricted(true, secErr);
+              return;
+            }
             if (!doc) return;
+            setCrossOriginRestricted(false);
             const el = doc.activeElement;
             if (!el) return;
 
@@ -777,40 +831,66 @@ function playgroundPage(): string {
             if (val.length > 25) val = val.slice(0, 25) + '…';
             hudText.textContent = val || '(empty)';
           } catch(err) {
-            // cross-origin protection if frame differs
+            setCrossOriginRestricted(true, err);
           }
         }
 
         function checkHandshake() {
           try {
-            const doc = frame.contentDocument;
+            let doc = null;
+            try {
+              doc = frame.contentDocument;
+            } catch (secErr) {
+              setCrossOriginRestricted(true, secErr);
+              return;
+            }
             if (!doc) return;
             const root = doc.querySelector('#conformance-root[data-conformance-ready="true"]');
             if (root) {
               handshakePill.className = 'status-pill ready';
               handshakeText.textContent = 'WASM Ready (#conformance-root)';
             }
-          } catch(e) {}
+          } catch(e) {
+            setCrossOriginRestricted(true, e);
+          }
         }
 
         function attachFrameListeners() {
           try {
-            const win = frame.contentWindow;
-            const doc = frame.contentDocument;
+            let win = null;
+            let doc = null;
+            try {
+              win = frame.contentWindow;
+              doc = frame.contentDocument;
+            } catch (secErr) {
+              setCrossOriginRestricted(true, secErr);
+              return;
+            }
             if (!win || !doc) return;
+
+            try {
+              win.removeEventListener('keydown', logKeystroke, true);
+              win.removeEventListener('focusin', updateHud, true);
+              win.removeEventListener('focusout', updateHud, true);
+            } catch (e) {}
 
             win.addEventListener('keydown', logKeystroke, true);
             win.addEventListener('focusin', updateHud, true);
             win.addEventListener('focusout', updateHud, true);
 
+            setCrossOriginRestricted(false);
             checkHandshake();
             updateHud();
           } catch(err) {
-            console.warn('Cross-origin frame inspection restricted:', err);
+            setCrossOriginRestricted(true, err);
           }
         }
 
         frame.addEventListener('load', attachFrameListeners);
+        if (frame.contentDocument && frame.contentDocument.readyState === 'complete') {
+          attachFrameListeners();
+        }
+
         setInterval(function() {
           checkHandshake();
           updateHud();
@@ -824,7 +904,9 @@ function playgroundPage(): string {
           const tag = document.getElementById('step-tag-' + stepIndex);
           const item = document.getElementById('step-item-' + stepIndex);
 
-          document.querySelectorAll('.replayer-step').forEach(el => el.classList.remove('active'));
+          document.querySelectorAll('.replayer-step').forEach(function(el) {
+            el.classList.remove('active');
+          });
           if (item) item.classList.add('active');
           if (tag) {
             tag.className = 'step-tag running';
@@ -832,8 +914,16 @@ function playgroundPage(): string {
           }
 
           try {
-            const doc = frame.contentDocument;
-            const win = frame.contentWindow;
+            let doc = null;
+            let win = null;
+            try {
+              doc = frame.contentDocument;
+              win = frame.contentWindow;
+            } catch (secErr) {
+              setCrossOriginRestricted(true, secErr);
+              throw new Error('Frame restricted by cross-origin security');
+            }
+
             if (!doc || !win) throw new Error('Frame unavailable');
 
             const t0 = performance.now();
@@ -852,74 +942,141 @@ function playgroundPage(): string {
               active.dispatchEvent(evDown);
               const evUp = new win.KeyboardEvent('keyup', { key: s.key, code: s.code, keyCode: s.keyCode, which: s.keyCode, bubbles: true });
               active.dispatchEvent(evUp);
+
+              if (!evDown.defaultPrevented && s.key === 'Tab') {
+                const focusables = Array.from(doc.querySelectorAll('button:not([disabled]), input:not([disabled]), [tabindex="0"]'))
+                  .filter(function(el) {
+                    return !el.closest('[inert]') && !el.closest('[aria-hidden="true"]');
+                  });
+                const curIdx = focusables.indexOf(active);
+                if (curIdx !== -1) {
+                  const nextIdx = s.shiftKey ? (curIdx - 1 + focusables.length) % focusables.length : (curIdx + 1) % focusables.length;
+                  focusables[nextIdx].focus();
+                }
+              }
             } else if (s.action === 'key_digit') {
+              if (s.target) {
+                const targetEl = doc.querySelector(s.target);
+                if (targetEl) targetEl.focus();
+              }
               const active = doc.activeElement;
               if (active) {
                 active.value = s.digit;
                 active.dispatchEvent(new win.Event('input', { bubbles: true }));
-                active.dispatchEvent(new win.KeyboardEvent('keydown', { key: s.digit, code: 'Digit' + s.digit, keyCode: 48 + parseInt(s.digit), bubbles: true }));
+                active.dispatchEvent(new win.KeyboardEvent('keydown', { key: s.digit, code: 'Digit' + s.digit, keyCode: 48 + parseInt(s.digit, 10), bubbles: true }));
               }
             }
 
-            await new Promise(r => setTimeout(r, 120));
+            await new Promise(function(r) { setTimeout(r, 120); });
             updateHud();
 
             const tElapsed = (performance.now() - t0).toFixed(1);
+            let pass = true;
+            if (s.expectFocus) {
+              const active = doc.activeElement;
+              try {
+                pass = active ? active.matches(s.expectFocus) : false;
+              } catch (e) {
+                pass = false;
+              }
+            }
+
             if (tag) {
-              tag.className = 'step-tag pass';
-              tag.textContent = 'PASS (' + tElapsed + 'ms)';
+              if (pass) {
+                tag.className = 'step-tag pass';
+                tag.textContent = 'PASS (' + tElapsed + 'ms)';
+              } else {
+                tag.className = 'step-tag fail';
+                tag.textContent = 'FAIL (focus mismatch)';
+              }
             }
             currentStepIndex = stepIndex + 1;
             replayerStatus.textContent = 'Step ' + currentStepIndex + '/' + steps.length;
-            return true;
+            return pass;
           } catch(err) {
             if (tag) {
               tag.className = 'step-tag fail';
               tag.textContent = 'FAIL';
             }
+            replayerStatus.textContent = 'Step failed: ' + (err && err.message ? err.message : 'error');
             return false;
           }
         }
 
-        btnStep.addEventListener('click', function() {
+        function stopPlayback() {
+          isPlaying = false;
+          if (playTimer) {
+            clearTimeout(playTimer);
+            playTimer = null;
+          }
+          btnPlay.textContent = '▶ Play Sequence';
+        }
+
+        async function playNextStep() {
+          if (!isPlaying) return;
           const steps = APG_SEQUENCES[patSelect.value] || [];
-          if (currentStepIndex >= steps.length) currentStepIndex = 0;
-          executeStep(currentStepIndex);
+          if (currentStepIndex >= steps.length) {
+            stopPlayback();
+            return;
+          }
+          const success = await executeStep(currentStepIndex);
+          if (!success || !isPlaying) {
+            stopPlayback();
+            return;
+          }
+          if (currentStepIndex < steps.length && isPlaying) {
+            playTimer = setTimeout(playNextStep, 600);
+          } else {
+            stopPlayback();
+          }
+        }
+
+        btnStep.addEventListener('click', function() {
+          if (isPlaying) stopPlayback();
+          if (isStepping) return;
+          const steps = APG_SEQUENCES[patSelect.value] || [];
+          if (steps.length === 0) return;
+          if (currentStepIndex >= steps.length) {
+            currentStepIndex = 0;
+            renderSteps();
+          }
+          isStepping = true;
+          executeStep(currentStepIndex).catch(function(err) {
+            console.warn('Step execution error:', err);
+          }).finally(function() {
+            isStepping = false;
+          });
         });
 
         btnPlay.addEventListener('click', function() {
-          if (playInterval) {
-            clearInterval(playInterval);
-            playInterval = null;
-            btnPlay.textContent = '▶ Play Sequence';
+          if (isPlaying) {
+            stopPlayback();
             return;
           }
-          currentStepIndex = 0;
-          renderSteps();
+          const steps = APG_SEQUENCES[patSelect.value] || [];
+          if (steps.length === 0) return;
+          if (currentStepIndex >= steps.length) {
+            currentStepIndex = 0;
+            renderSteps();
+          }
+          isPlaying = true;
           btnPlay.textContent = '⏹ Stop';
-          playInterval = setInterval(async function() {
-            const steps = APG_SEQUENCES[patSelect.value] || [];
-            if (currentStepIndex >= steps.length) {
-              clearInterval(playInterval);
-              playInterval = null;
-              btnPlay.textContent = '▶ Play Sequence';
-              return;
-            }
-            await executeStep(currentStepIndex);
-          }, 600);
+          playNextStep().catch(function(err) {
+            console.warn('Play sequence error:', err);
+            stopPlayback();
+          });
         });
 
         btnReset.addEventListener('click', function() {
-          if (playInterval) {
-            clearInterval(playInterval);
-            playInterval = null;
-            btnPlay.textContent = '▶ Play Sequence';
-          }
-          loadFixture();
+          stopPlayback();
+          currentStepIndex = 0;
+          renderSteps();
+          reloadFrame();
         });
 
         btnReload.addEventListener('click', function() {
-          loadFixture();
+          stopPlayback();
+          reloadFrame();
         });
 
         btnClearLog.addEventListener('click', function() {
@@ -928,10 +1085,26 @@ function playgroundPage(): string {
           keylogCount.textContent = '0';
         });
 
-        fwSelect.addEventListener('change', loadFixture);
-        patSelect.addEventListener('change', loadFixture);
+        // Parse initial URL query params
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('framework')) fwSelect.value = urlParams.get('framework');
+        if (urlParams.get('pattern')) {
+          const p = urlParams.get('pattern');
+          if (p === 'dialog-modal' || p === 'dialog') patSelect.value = 'dialog';
+          else if (p === 'tabs-automatic' || p === 'tabs') patSelect.value = 'tabs';
+          else if (p === 'pin-otp') patSelect.value = 'pin-otp';
+        }
 
-        renderSteps();
+        fwSelect.addEventListener('change', function() {
+          stopPlayback();
+          loadFixture();
+        });
+        patSelect.addEventListener('change', function() {
+          stopPlayback();
+          loadFixture();
+        });
+
+        loadFixture();
       })();
     </script>
 `;
@@ -943,6 +1116,13 @@ function playgroundPage(): string {
     canonical: `${SITE}/playground/index.html`,
     current: 'playground',
     body,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'Rust WebAssembly Component Playground',
+      description: 'Interactive sandbox for Leptos, Dioxus, and Yew WebAssembly fixtures with activeElement inspection and APG step replay.',
+      author: { '@type': 'Person', '@id': `${AUTHOR}/#person`, name: 'Akash Priyadarshi', url: AUTHOR },
+    },
   });
 }
 
@@ -1015,6 +1195,14 @@ function benchmarksPage(matrix: Matrix, b: BenchmarkData): string {
 
   const batchRate = b.schemaValidation.aggregateBatch.plansPerSecond ?? b.schemaValidation.aggregateBatch.throughputPlansPerSec ?? 0;
 
+  const fwList = Object.values(b.wasmHandshake.frameworks);
+  const fastestHydration = fwList.reduce(
+    (best, cur) => (cur.warmWasmHydration.p50 < best.warmWasmHydration.p50 ? cur : best),
+    fwList[0]
+  );
+  const fastestWarmHydrationMs = formatLatency(fastestHydration?.warmWasmHydration.p50);
+  const fastestWarmFwName = fastestHydration?.frameworkName.split(' ')[0] ?? 'Yew';
+
   const body = `    <p class="dateline">Measured ${escapeHtml(benchDate)} UTC · Node ${escapeHtml(env.nodeVersion)} · ${escapeHtml(env.cpuModel)}</p>
     <h1>Performance &amp; Latency Telemetry</h1>
     <p class="lede">Empirical throughput and microsecond latency measurements across Ajv schema validation, DOM focus traversal, Rust WASM hydration, and APG step replay.</p>
@@ -1029,7 +1217,7 @@ function benchmarksPage(matrix: Matrix, b: BenchmarkData): string {
       <div><dt>Ajv Compilation</dt><dd>${ajv.opsPerSec}<small>${formatLatency(ajv.p50)} p50 compilation</small></dd></div>
       <div><dt>Batch Validation</dt><dd class="v-pass">${formatOps(batchRate)}<small>6 bundled plans/s</small></dd></div>
       <div><dt>Focus Traversal</dt><dd>${formatOps(b.focusTraversal.trees.small?.metrics.opsPerSec || 0)}<small>small DOM (~25 nodes)</small></dd></div>
-      <div><dt>WASM Hydration</dt><dd class="v-pass">13.4ms<small>fastest warm p50 (Yew)</small></dd></div>
+      <div><dt>WASM Hydration</dt><dd class="v-pass">${fastestWarmHydrationMs}<small>fastest warm p50 (${escapeHtml(fastestWarmFwName)})</small></dd></div>
     </dl>
 
     <section aria-labelledby="bench-schema">
@@ -1122,7 +1310,7 @@ function benchmarksPage(matrix: Matrix, b: BenchmarkData): string {
       </div>
     </section>
 
-    <aside class="rail" style="border-left:0;border-top:1px solid var(--rule-strong);padding:1.5rem 0;margin-top:2rem">
+    <aside class="rail" style="border-left:0;border-top:1px solid var(--rule-strong);padding:1.5rem 0;margin-top:2rem" aria-label="Data Provenance">
       <b>Data Provenance</b>
       <p style="font-size:13px;color:var(--ink-2);margin:.4rem 0">All figures extracted directly from <code>artifacts/benchmarks.json</code> generated by <code>scripts/benchmark.ts</code>. Zero synthetic figures.</p>
     </aside>
@@ -1135,6 +1323,13 @@ function benchmarksPage(matrix: Matrix, b: BenchmarkData): string {
     canonical: `${SITE}/benchmarks.html`,
     current: 'benchmarks',
     body,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: 'Rust UI Conformance Lab Performance & Latency Telemetry',
+      description: 'Measured throughput and latency for Ajv schema validation, DOM focus traversal, Rust WASM hydration, and APG step replay.',
+      author: { '@type': 'Person', '@id': `${AUTHOR}/#person`, name: 'Akash Priyadarshi', url: AUTHOR },
+    },
   });
 }
 
@@ -1164,7 +1359,7 @@ matrix.json    →  report, playground, benchmarks, badges</code></pre>
           <pre><code>&lt;div id="conformance-root" data-conformance-ready="true"&gt;
   &lt;!-- Native Leptos, Dioxus, or Yew reactive component tree --&gt;
 &lt;/div&gt;</code></pre>
-          <p class="body-copy">The test runner blocks interaction until this attribute is observed. Furthermore, active element assertions use <code>expect.poll</code> to observe focus settling across animation frames without arbitrary timeouts.</p>
+          <p class="body-copy">The test runner blocks interaction until the browser exposes this attribute. Active element assertions use <code>expect.poll</code> to observe focus settling across animation frames without arbitrary timeouts.</p>
         </section>
 
         <section aria-labelledby="multi-browser">
@@ -1178,7 +1373,7 @@ matrix.json    →  report, playground, benchmarks, badges</code></pre>
 
         <section aria-labelledby="provenance">
           <h2 id="provenance">Verifiable CI Provenance</h2>
-          <p class="body-copy">All metrics and reports are generated through an immutable pipeline. Playwright outputs <code>artifacts/conformance-results.json</code>, which <code>scripts/extract-matrix.ts</code> parses into <code>artifacts/conformance-matrix.json</code>. The matrix report, interactive playground, benchmark tables, and SVG badges ingest this single file. There is zero human data entry.</p>
+          <p class="body-copy">An immutable pipeline generates all metrics and reports. Playwright outputs <code>artifacts/conformance-results.json</code>, which <code>scripts/extract-matrix.ts</code> parses into <code>artifacts/conformance-matrix.json</code>. The matrix report, interactive playground, benchmark tables, and SVG badges ingest this single file directly. There is zero human data entry.</p>
         </section>
 
         <section aria-labelledby="repro">
@@ -1222,7 +1417,7 @@ npm run bench                <span style="color:var(--ink-3)"># measures validat
       '@type': 'TechArticle',
       headline: 'Rust UI Conformance Lab Testing Methodology',
       description: 'Formal specification for WebAssembly UI accessibility conformance testing and the WASM Handshake Protocol.',
-      author: { '@type': 'Person', '@id': `${AUTHOR}/#person`, name: 'Akash Priyadarshi' },
+      author: { '@type': 'Person', '@id': `${AUTHOR}/#person`, name: 'Akash Priyadarshi', url: AUTHOR },
     },
   });
 }
@@ -1317,7 +1512,7 @@ function patternPage(matrix: Matrix, id: string): string {
       headline: `${p.name} conformance`,
       about: p.w3cSpec,
       isPartOf: { '@type': 'WebSite', name: 'Rust UI Conformance Lab', url: `${SITE}/` },
-      author: { '@type': 'Person', '@id': `${AUTHOR}/#person`, name: 'Akash Priyadarshi' },
+      author: { '@type': 'Person', '@id': `${AUTHOR}/#person`, name: 'Akash Priyadarshi', url: AUTHOR },
     },
   });
 }
@@ -1345,7 +1540,7 @@ function llms(matrix: Matrix): string {
   const caseCount = Object.values(matrix.patterns).reduce((sum, p) => sum + p.corpusCases.length, 0);
   const patternLines = Object.entries(matrix.patterns).map(
     ([id, p]) =>
-      '- [' + p.name + '](' + SITE + '/patterns/' + id + '.html): ' + p.corpusCases.length + ' plan cases, ' + p.passed + '/' + p.total + ' checks passed, spec ' + p.w3cSpec
+      '- [' + p.name + '](' + SITE + '/patterns/' + id + '.html): ' + p.corpusCases.length + ' plan ' + (p.corpusCases.length === 1 ? 'case' : 'cases') + ', ' + p.passed + '/' + p.total + ' checks passed, spec ' + p.w3cSpec
   );
   const lines = [
     '# Rust UI Conformance Lab',
@@ -1353,6 +1548,13 @@ function llms(matrix: Matrix): string {
     '> Open-source keyboard and screen-reader conformance runner for Rust WebAssembly UI built with Leptos, Dioxus or Yew. It replays declarative W3C APG interaction plans in Playwright and asserts focus, ARIA state and axe WCAG 2.1 AA results after each step.',
     '',
     'Last run: ' + s.passed + '/' + s.totalChecks + ' checks passed, ' + s.failed + ' failed. Engines configured: ' + s.enginesConfigured.join(', ') + '. Run at ' + s.runAt + '.',
+    '',
+    '## Author & Project',
+    '',
+    '- Author: Akash Priyadarshi (https://akashpriyadarshi.is-a.dev)',
+    '- GitHub: ' + REPO,
+    '- Canonical Domain: https://akashpriyadarshi.is-a.dev',
+    '- Live Site: ' + SITE,
     '',
     '## Navigation',
     '',
@@ -1433,6 +1635,27 @@ export function generateMatrixHtml(): string {
   if (fs.existsSync(pinOtpStubSource)) {
     fs.mkdirSync(pinOtpFixtureDir, { recursive: true });
     fs.copyFileSync(pinOtpStubSource, pinOtpFixtureTarget);
+  }
+
+  // Ensure WASM framework fixtures exist and index.html files have valid relative URLs
+  for (const fw of ['leptos', 'dioxus', 'yew']) {
+    const srcDist = path.resolve(rootDir, `fixtures/${fw}/dist`);
+    const targetDir = path.resolve(outDir, `fixtures/${fw}`);
+    if (fs.existsSync(srcDist)) {
+      fs.mkdirSync(targetDir, { recursive: true });
+      fs.cpSync(srcDist, targetDir, { recursive: true });
+    }
+    const fwArtifactHtml = path.join(targetDir, 'index.html');
+    if (fs.existsSync(fwArtifactHtml)) {
+      let html = fs.readFileSync(fwArtifactHtml, 'utf-8');
+      const original = html;
+      html = html.replace(/snippets\\[^"'\s>]+/g, (m) => m.replace(/\\/g, '/'));
+      html = html.replace(/(['"])\/(conformance-fixture-[^'"]+)(['"])/g, '$1./$2$3');
+      html = html.replace(/(['"])\/(snippets\/[^'"]+)(['"])/g, '$1./$2$3');
+      if (html !== original) {
+        fs.writeFileSync(fwArtifactHtml, html, 'utf-8');
+      }
+    }
   }
 
   fs.mkdirSync(path.join(outDir, 'patterns'), { recursive: true });

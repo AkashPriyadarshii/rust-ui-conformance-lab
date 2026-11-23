@@ -90,7 +90,7 @@ jobs:
         run: cargo check --manifest-path fixtures/yew/Cargo.toml --target wasm32-unknown-unknown
 
       - name: Install Trunk
-        uses: trunk-rs/trunk-action@v1
+        uses: jetli/trunk-action@1346cc09eace4beb84e403e199a471346d4684c9 # v0.5.1
         with:
           version: 'latest'
 
@@ -126,7 +126,7 @@ jobs:
   report-and-badges:
     name: Generate Conformance Matrix & Badges
     needs: conformance-matrix
-    if: always()
+    if: success() || (always() && contains(needs.conformance-matrix.result, 'success'))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -167,7 +167,7 @@ jobs:
   pr-conformance-report:
     name: Generate PR Conformance Summary
     needs: [conformance-matrix, report-and-badges]
-    if: always()
+    if: needs.report-and-badges.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository

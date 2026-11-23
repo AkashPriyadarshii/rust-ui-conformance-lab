@@ -22,6 +22,7 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
+    "bench": "node scripts/benchmark.ts",
     "build:fixtures": "node scripts/build-fixtures.ts",
     "serve:fixtures": "node scripts/serve-fixtures.ts",
     "test": "playwright test",

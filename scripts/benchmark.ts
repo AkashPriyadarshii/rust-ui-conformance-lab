@@ -821,7 +821,7 @@ export function formatConsoleTables(report: BenchmarkReport): void {
 
 export function generateMarkdownReport(report: BenchmarkReport): string {
   let md = `# Performance Benchmarks — Rust UI Conformance Lab\n\n`;
-  md += `**Execution Timestamp**: \`${report.timestamp}\`  \n`;
+  md += `**Execution Timestamp**: \`${report.timestamp}\`\n`;
   md += `**Environment**: Node \`${report.environment.nodeVersion}\` / V8 \`${report.environment.v8Version}\` on \`${report.environment.platform} ${report.environment.arch}\` (${report.environment.cpus} CPUs, ${report.environment.cpuModel})\n\n`;
 
   md += `## 1. Schema Compilation & Test Plan Validation Throughput\n\n`;

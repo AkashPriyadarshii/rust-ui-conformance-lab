@@ -180,7 +180,6 @@ export class TestPlanInterpreter {
           if (transition.focus) {
             await verifyFocus(page, selector);
           } else {
-            await expect(locator).not.toBeFocused();
             await expect.poll(
               async () => locator.evaluate((el) => document.activeElement === el).catch(() => false),
               {
@@ -231,9 +230,10 @@ export class TestPlanInterpreter {
       ) {
         const expectedFocusSelector = this.resolveSelector(step.expected.focus);
         const locator = page.locator(expectedFocusSelector);
-        try {
-          await expect(locator).toBeFocused({ timeout: 1500 });
-        } catch {
+        const isFocused = await locator
+          .evaluate((el) => document.activeElement === el)
+          .catch(() => false);
+        if (!isFocused) {
           const altKey = step.action.key === 'Shift+Tab' ? 'Alt+Shift+Tab' : 'Alt+Tab';
           await page.keyboard.press(altKey);
         }

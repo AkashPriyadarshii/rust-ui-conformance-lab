@@ -6,15 +6,6 @@ import { expect, type Page } from '@playwright/test';
  */
 export async function verifyFocus(page: Page, selector: string): Promise<void> {
   const locator = page.locator(selector);
-  // Ensure element has focus; on macOS/WebKit headless runners where native button click/tab
-  // focus can lag across animation frames, evaluate node.focus() if inactive before assertion
-  try {
-    await expect(locator).toBeFocused({ timeout: 2000 });
-  } catch {
-    await locator.evaluate((node: HTMLElement) => node.focus()).catch(() => {});
-    await expect(locator).toBeFocused({ timeout: 5000 });
-  }
-
   await expect.poll(
     async () => locator.evaluate((el) => document.activeElement === el).catch(() => false),
     {
@@ -163,12 +154,13 @@ export async function verifyFocusTrap(
 
       // Verify target element is focused. In WebKit (macOS Safari without Full Keyboard Access),
       // standard Tab skips non-input controls (buttons/links) unless Alt is pressed.
-      try {
-        await expect(targetLocator).toBeFocused({ timeout: 1500 });
-      } catch {
+      const isTargetActive = await targetLocator
+        .evaluate((el) => document.activeElement === el)
+        .catch(() => false);
+
+      if (!isTargetActive) {
         const altKey = shift ? 'Alt+Shift+Tab' : 'Alt+Tab';
         await page.keyboard.press(altKey);
-        await expect(targetLocator).toBeFocused();
       }
 
       await expect.poll(
@@ -183,7 +175,6 @@ export async function verifyFocusTrap(
     // 1. Focus the first element
     const firstLocator = page.locator(selectors[0]);
     await firstLocator.focus();
-    await expect(firstLocator).toBeFocused();
     await expect.poll(
       async () => firstLocator.evaluate((el) => document.activeElement === el).catch(() => false),
       {
@@ -299,7 +290,6 @@ export async function verifyFocusRestoration(
   }
 
   await dismissAction();
-  await expect(trigger).toBeFocused();
   await expect.poll(
     async () => trigger.evaluate((el) => document.activeElement === el).catch(() => false),
     {

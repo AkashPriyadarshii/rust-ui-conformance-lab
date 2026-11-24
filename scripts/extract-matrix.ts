@@ -96,10 +96,10 @@ export function extractMatrixFromPlaywrightReport() {
   for (const p of PATTERNS) tally[p.id] = { total: 0, passed: 0, failed: 0 };
 
   for (const spec of specs) {
-    const tags = spec.tags ?? [];
-    if (tags.includes('@negative')) continue;
+    const tags = (spec.tags ?? []).map((t) => t.replace(/^@/, ''));
+    if (tags.includes('negative')) continue;
 
-    const tagged = PATTERNS.find((p) => tags.includes(`@${p.id}`));
+    const tagged = PATTERNS.find((p) => tags.includes(p.id));
     const hay = `${spec.title} ${spec.file ?? ''}`.toLowerCase();
     const match = tagged ?? PATTERNS.find((p) => p.match.some((token) => hay.includes(token))) ?? PATTERNS[PATTERNS.length - 1];
     const bucket = tally[match.id];
@@ -107,7 +107,7 @@ export function extractMatrixFromPlaywrightReport() {
     spec.ok ? bucket.passed++ : bucket.failed++;
   }
 
-  const counted = specs.filter((s) => !(s.tags ?? []).includes('@negative'));
+  const counted = specs.filter((s) => !(s.tags ?? []).map((t) => t.replace(/^@/, '')).includes('negative'));
   const total = counted.length;
   const passed = counted.filter((s) => s.ok).length;
   const failed = total - passed;

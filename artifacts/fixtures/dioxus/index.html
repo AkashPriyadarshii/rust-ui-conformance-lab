@@ -1,12 +1,20 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dioxus 0.6 APG Conformance Fixture</title>
-
+  
 <script type="module">
-import init, * as bindings from './conformance-fixture-dioxus-a1342e22f854d23ac839ab250f7d680641ef2b36ab82fd3b8ced7a990c4ad955728ba2773e7bfc3f1d403ddd518f7aa2.js';
-init('./conformance-fixture-dioxus-a1342e22f854d23ac839ab250f7d680641ef2b36ab82fd3b8ced7a990c4ad955728ba2773e7bfc3f1d403ddd518f7aa2_bg.wasm');
+import init, * as bindings from './conformance-fixture-dioxus-15fd1d7f15f522a1.js';
+
+const wasm = await init({ module_or_path: './conformance-fixture-dioxus-9b9ea260f786ffc5_bg.wasm' });
+
+
 window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
   <style>
@@ -66,21 +74,10 @@ window.wasmBindings = bindings;
       border-radius: 6px;
     }
   </style>
-
-<link rel="preload" href="./conformance-fixture-dioxus-a1342e22f854d23ac839ab250f7d680641ef2b36ab82fd3b8ced7a990c4ad955728ba2773e7bfc3f1d403ddd518f7aa2_bg.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" integrity="sha384-oTQuIvhU0jrIOaslD31oBkHvKzargv07jO16mQxK2VVyi6J3Pnv8Px1APd1Rj3qi">
-<link rel="modulepreload" href="./conformance-fixture-dioxus-a1342e22f854d23ac839ab250f7d680641ef2b36ab82fd3b8ced7a990c4ad955728ba2773e7bfc3f1d403ddd518f7aa2.js" crossorigin="anonymous" integrity="sha384-wByMbtBV96J6JwxPPrBP_NGpbezfh95Q7pSESQ_IasXOcnm5-iAqUxXn-irUaFkZ">
-<link rel="modulepreload" href="./snippets/dioxus-interpreter-js-53424282ea002554/src/js/common.js" crossorigin="anonymous" integrity="sha384-lNXbLTw7Z18z5HtM0HV3R7_8J-II5Ei18I53QeIZolR-l1nGEBr27UjMtT_DJpiC">
-<link rel="modulepreload" href="./snippets/dioxus-web-bf44d47c344f35d0/src/js/eval.js" crossorigin="anonymous" integrity="sha384-2DHjVGrzcpbms06h5LAGWYB1zXEqfWTjATq1YsBBgX1CE2W-T4mRjoljwlXKhTcj">
-<link rel="modulepreload" href="./snippets/dioxus-web-bf44d47c344f35d0/inline0.js" crossorigin="anonymous" integrity="sha384-xqSmg18C2FmchYWi9fb4cSqOW4ZNNo4b7NWZK1eW-fOqg4no-2F-zETwKUf1PJy3">
-<link rel="modulepreload" href="./snippets/dioxus-web-bf44d47c344f35d0/inline1.js" crossorigin="anonymous" integrity="sha384-2v8X0XAeO26J0vmoLhIbIeAjVzFnrY9iLhlYJcksTMp7Ip2tbDcoX4vD_hCan7M7">
-<link rel="modulepreload" href="./snippets/dioxus-interpreter-js-53424282ea002554/src/js/patch_console.js" crossorigin="anonymous" integrity="sha384-5JBHRbmtlt-1itRKLdoRs4hjdIQ0pUfmNhwtAJCq-u7x-x3KJJzzps279xv7KZFv">
-<link rel="modulepreload" href="./snippets/dioxus-cli-config-24e80746d3c500cd/inline0.js" crossorigin="anonymous" integrity="sha384-63GOaGGIhEHCB9m4vzzYEBfUIIUWiAYuNlk_LB2TuDDcjK13LO2II01K9xxO0fFG">
-<link rel="modulepreload" href="./snippets/dioxus-interpreter-js-53424282ea002554/src/js/hydrate.js" crossorigin="anonymous" integrity="sha384-pfz3GoOS0du3Se5f5C1lkvbvMo0g507e24Rcu0dm29CmSCqxguUw3chk5PS1brtF">
-<link rel="modulepreload" href="./snippets/dioxus-interpreter-js-53424282ea002554/inline0.js" crossorigin="anonymous" integrity="sha384-E7XrAE0tjDaRj-uif7xg0rIvO4VMl9KbHNgq94n8VQaTlxijO4YyNOEWxo5jD9IU"></head>
+<link rel="modulepreload" href="./conformance-fixture-dioxus-15fd1d7f15f522a1.js" crossorigin="anonymous" integrity="sha384-kRwxfbCGOsH3UkDTW64pCsMT2Sl3fn6Pwv1kY6RcZryYIrzQIhnpVQTzsYZrJl8F"><link rel="modulepreload" href="./snippets/dioxus-cli-config-24e80746d3c500cd/inline0.js" crossorigin="anonymous" integrity="sha384-63GOaGGIhEHCB9m4vzzYEBfUIIUWiAYuNlk/LB2TuDDcjK13LO2II01K9xxO0fFG"><link rel="modulepreload" href="./snippets/dioxus-interpreter-js-53424282ea002554/src/js/common.js" crossorigin="anonymous" integrity="sha384-lNXbLTw7Z18z5HtM0HV3R7/8J+II5Ei18I53QeIZolR+l1nGEBr27UjMtT/DJpiC"><link rel="modulepreload" href="./snippets/dioxus-interpreter-js-53424282ea002554/inline0.js" crossorigin="anonymous" integrity="sha384-E7XrAE0tjDaRj+uif7xg0rIvO4VMl9KbHNgq94n8VQaTlxijO4YyNOEWxo5jD9IU"><link rel="modulepreload" href="./snippets/dioxus-web-bf44d47c344f35d0/inline1.js" crossorigin="anonymous" integrity="sha384-2v8X0XAeO26J0vmoLhIbIeAjVzFnrY9iLhlYJcksTMp7Ip2tbDcoX4vD/hCan7M7"><link rel="modulepreload" href="./snippets/dioxus-web-bf44d47c344f35d0/inline0.js" crossorigin="anonymous" integrity="sha384-xqSmg18C2FmchYWi9fb4cSqOW4ZNNo4b7NWZK1eW+fOqg4no+2F+zETwKUf1PJy3"><link rel="modulepreload" href="./snippets/dioxus-interpreter-js-53424282ea002554/src/js/patch_console.js" crossorigin="anonymous" integrity="sha384-5JBHRbmtlt+1itRKLdoRs4hjdIQ0pUfmNhwtAJCq+u7x+x3KJJzzps279xv7KZFv"><link rel="modulepreload" href="./snippets/dioxus-web-bf44d47c344f35d0/src/js/eval.js" crossorigin="anonymous" integrity="sha384-2DHjVGrzcpbms06h5LAGWYB1zXEqfWTjATq1YsBBgX1CE2W+T4mRjoljwlXKhTcj"><link rel="modulepreload" href="./snippets/dioxus-interpreter-js-53424282ea002554/src/js/hydrate.js" crossorigin="anonymous" integrity="sha384-pfz3GoOS0du3Se5f5C1lkvbvMo0g507e24Rcu0dm29CmSCqxguUw3chk5PS1brtF"><link rel="preload" href="./conformance-fixture-dioxus-9b9ea260f786ffc5_bg.wasm" crossorigin="anonymous" integrity="sha384-KPeYox0MZvlFGrVXe+kEPlk3jLwjvAMZZlIFv3QD0RH8TDGUOv+a9zOp4fnheOPg" as="fetch" type="application/wasm"></head>
 <body>
   <div id="conformance-root">
     <div id="main"></div>
   </div>
-
-
-</body></html>
+</body>
+</html>

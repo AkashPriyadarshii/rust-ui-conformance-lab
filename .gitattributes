@@ -2,9 +2,11 @@
 * text=auto eol=lf
 *.png binary
 *.woff2 binary
+*.wasm binary
 *.ico binary
 *.icns binary
 *.js linguist-vendored=false
+artifacts/fixtures/** -text
 
 # GitHub language stats: source only, generated report is documentation
 artifacts/** linguist-documentation

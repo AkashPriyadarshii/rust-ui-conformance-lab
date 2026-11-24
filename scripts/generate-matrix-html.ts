@@ -1,5 +1,6 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 interface CornerScore {
   total: number;
@@ -354,6 +355,7 @@ interface PageOptions {
   current: 'report' | 'playground' | 'benchmarks' | 'method' | 'pattern' | null;
   body: string;
   jsonLd?: Record<string, unknown>;
+  generatedAt?: string;
 }
 
 function page(opts: PageOptions): string {
@@ -415,7 +417,7 @@ ${ld}
 ${opts.body}
   </main>
   <footer>
-    <span>Generated ${escapeHtml(new Date().toISOString().slice(0, 10))}</span>
+    <span>Generated ${escapeHtml(new Date(opts.generatedAt || Date.now()).toISOString().slice(0, 10))}</span>
     <a href="${REPO}">${REPO.replace('https://', '')}</a>
     <a href="${AUTHOR}">akashpriyadarshi.is-a.dev</a>
     <span>MIT OR Apache-2.0</span>
@@ -480,7 +482,7 @@ function coverageTable(matrix: Matrix): string {
 function installSnippet(matrix: Matrix): string {
   const s = matrix.summary;
   return `<pre><code><span style="color:var(--ink-3)"># replay any declarative APG plan against any served WebAssembly component</span>
-npx rust-ui-conformance --plan corpus/dialog-modal.json --url http://localhost:8081
+npx rust-ui-conformance --pattern dialog-modal --url http://localhost:8081
 
 <span style="color:var(--ink-3)"># this report: ${s.passed}/${s.totalChecks} checks, ${s.failed} failures, ${escapeHtml(executedEngines(s).join(', ') || 'no engine')}</span></code></pre>`;
 }
@@ -562,7 +564,7 @@ function indexPage(matrix: Matrix): string {
       name: 'Rust UI Conformance Lab',
       description: SUMMARY,
       codeRepository: REPO,
-      license: 'https://spdx.org/licenses/MIT.html OR https://spdx.org/licenses/Apache-2.0.html',
+      license: ['https://spdx.org/licenses/MIT.html', 'https://spdx.org/licenses/Apache-2.0.html'],
       programmingLanguage: ['TypeScript', 'Rust'],
       author: { '@type': 'Person', '@id': `${AUTHOR}/#person`, name: 'Akash Priyadarshi', url: AUTHOR },
     },
@@ -587,7 +589,7 @@ function playgroundPage(): string {
         <select id="pattern-select" class="lab-select">
           <option value="dialog" selected>Modal Dialog (APG 1.2)</option>
           <option value="tabs">Tabs (Automatic Activation)</option>
-          <option value="pin-otp">Segmented PIN &amp; OTP</option>
+          <option value="pin-otp">Segmented PIN &amp; OTP (HTML stub)</option>
         </select>
       </div>
 
@@ -707,6 +709,8 @@ function playgroundPage(): string {
         let isStepping = false;
         let playTimer = null;
         let startTime = Date.now();
+        let fixtureLoadStartedAt = Date.now();
+        let handshakeReady = false;
 
         const APG_SEQUENCES = {
           dialog: [
@@ -763,6 +767,8 @@ function playgroundPage(): string {
           if (fixtureNote) fixtureNote.style.display = isPinOtp ? 'block' : 'none';
           fwSelect.disabled = isPinOtp;
           urlDisplay.textContent = url;
+          handshakeReady = false;
+          fixtureLoadStartedAt = Date.now();
           handshakePill.className = 'status-pill waiting';
           handshakeText.textContent = 'Instantiating WASM...';
           frame.src = url;
@@ -771,6 +777,8 @@ function playgroundPage(): string {
         }
 
         function reloadFrame() {
+          handshakeReady = false;
+          fixtureLoadStartedAt = Date.now();
           handshakePill.className = 'status-pill waiting';
           handshakeText.textContent = 'Reloading WASM...';
           currentStepIndex = 0;
@@ -867,10 +875,14 @@ function playgroundPage(): string {
             if (!doc) return;
             const root = doc.querySelector('#conformance-root[data-conformance-ready="true"]');
             if (root) {
+              handshakeReady = true;
               handshakePill.className = 'status-pill ready';
               handshakeText.textContent = patSelect.value === 'pin-otp'
                 ? 'Fixture Ready (#conformance-root)'
                 : 'WASM Ready (#conformance-root)';
+            } else if (!handshakeReady && Date.now() - fixtureLoadStartedAt > 12000) {
+              handshakePill.className = 'status-pill error';
+              handshakeText.textContent = 'WASM Load Failed / Timeout';
             }
           } catch(e) {
             setCrossOriginRestricted(true, e);
@@ -1109,7 +1121,10 @@ function playgroundPage(): string {
 
         // Parse initial URL query params
         const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('framework')) fwSelect.value = urlParams.get('framework');
+        const reqFw = urlParams.get('framework');
+        if (reqFw === 'leptos' || reqFw === 'dioxus' || reqFw === 'yew') {
+          fwSelect.value = reqFw;
+        }
         if (urlParams.get('pattern')) {
           const p = urlParams.get('pattern');
           if (p === 'dialog-modal' || p === 'dialog') patSelect.value = 'dialog';
@@ -1236,8 +1251,8 @@ function benchmarksPage(matrix: Matrix, b: BenchmarkData): string {
     </div>
 
     <dl class="run">
-      <div><dt>Ajv Compilation</dt><dd>${ajv.opsPerSec}<small>${formatLatency(ajv.p50)} p50 compilation</small></dd></div>
-      <div><dt>Batch Validation</dt><dd class="v-pass">${formatOps(batchRate)}<small>6 bundled plans/s</small></dd></div>
+      <div><dt>Ajv Compilation</dt><dd>${formatOps(ajv.opsPerSec)}<small>${formatLatency(ajv.p50)} p50 compilation</small></dd></div>
+      <div><dt>Batch Validation</dt><dd class="v-pass">${formatOps(batchRate)}<small>${b.schemaValidation.aggregateBatch.totalPlansPerBatch} bundled plans/s</small></dd></div>
       <div><dt>Focus Traversal</dt><dd>${formatOps(b.focusTraversal.trees.small?.metrics.opsPerSec || 0)}<small>small DOM (~25 nodes)</small></dd></div>
       <div><dt>WASM Hydration</dt><dd class="v-pass">${fastestWarmHydrationMs}<small>fastest warm p50 (${escapeHtml(fastestWarmFwName)})</small></dd></div>
     </dl>
@@ -1467,10 +1482,11 @@ function patternPage(matrix: Matrix, id: string): string {
 
   const planExists = fs.existsSync(path.resolve(process.cwd(), 'corpus', `${id}.json`));
   const specLabel = p.w3cSpec.includes('w3.org/WAI/ARIA/apg') ? 'W3C APG Spec ↗' : 'Reference ↗';
-  const specText = p.w3cSpec.replace('https://www.w3.org/WAI/ARIA/apg/patterns/', 'APG ');
+  const apgSlug = p.w3cSpec.replace('https://www.w3.org/WAI/ARIA/apg/patterns/', '').replace(/\/$/, '');
+  const specText = p.w3cSpec.includes('w3.org/WAI/ARIA/apg') ? (apgSlug ? `APG ${apgSlug}` : 'W3C APG Patterns') : p.w3cSpec;
   const runBlock = planExists
-    ? `<pre><code>npx rust-ui-conformance --plan corpus/${escapeHtml(id)}.json \\
-  --url http://localhost:8081</code></pre>`
+    ? `<pre><code>npx rust-ui-conformance --pattern ${escapeHtml(id)} \\
+  --url http://localhost:8081${id === 'tabs-automatic' ? '?pattern=tabs' : ''}</code></pre>`
     : '<p>No corpus plan is authored for this pattern yet, so there is nothing to replay.</p>';
 
   // Only patterns with a live fixture and a playground sequence get the sandbox CTA.
@@ -1590,7 +1606,7 @@ function llms(matrix: Matrix): string {
     '',
     '- Author: Akash Priyadarshi (https://akashpriyadarshi.is-a.dev)',
     '- GitHub: ' + REPO,
-    '- Canonical Domain: https://akashpriyadarshi.is-a.dev',
+    '- Canonical Domain: ' + SITE,
     '- Live Site: ' + SITE,
     '',
     '## Navigation',
@@ -1679,6 +1695,7 @@ export function generateMatrixHtml(): string {
     const srcDist = path.resolve(rootDir, `fixtures/${fw}/dist`);
     const targetDir = path.resolve(outDir, `fixtures/${fw}`);
     if (fs.existsSync(srcDist)) {
+      fs.rmSync(targetDir, { recursive: true, force: true });
       fs.mkdirSync(targetDir, { recursive: true });
       fs.cpSync(srcDist, targetDir, { recursive: true });
     }
@@ -1728,6 +1745,6 @@ export function generateMatrixHtml(): string {
   return matrixPath;
 }
 
-if (process.argv[1] && process.argv[1].endsWith('generate-matrix-html.ts')) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   generateMatrixHtml();
 }

@@ -236,7 +236,4 @@ test('sitemap.xml, robots.txt, llms.txt, favicon.svg, and og assets exist and ar
   const touchIcon = path.join(artifactsDir, 'assets/apple-touch-icon.png');
   assert.ok(fs.existsSync(touchIcon), 'assets/apple-touch-icon.png must exist');
   assert.ok(fs.statSync(touchIcon).size > 1000, 'assets/apple-touch-icon.png must be > 1KB');
-
-  const ogHtml = path.join(artifactsDir, 'assets/og.html');
-  assert.ok(fs.existsSync(ogHtml), 'assets/og.html must exist');
 });

@@ -239,7 +239,7 @@ footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44
         <select id="pattern-select" class="lab-select">
           <option value="dialog" selected>Modal Dialog (APG 1.2)</option>
           <option value="tabs">Tabs (Automatic Activation)</option>
-          <option value="pin-otp">Segmented PIN &amp; OTP</option>
+          <option value="pin-otp">Segmented PIN &amp; OTP (HTML stub)</option>
         </select>
       </div>
 
@@ -359,6 +359,8 @@ footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44
         let isStepping = false;
         let playTimer = null;
         let startTime = Date.now();
+        let fixtureLoadStartedAt = Date.now();
+        let handshakeReady = false;
 
         const APG_SEQUENCES = {
           dialog: [
@@ -415,6 +417,8 @@ footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44
           if (fixtureNote) fixtureNote.style.display = isPinOtp ? 'block' : 'none';
           fwSelect.disabled = isPinOtp;
           urlDisplay.textContent = url;
+          handshakeReady = false;
+          fixtureLoadStartedAt = Date.now();
           handshakePill.className = 'status-pill waiting';
           handshakeText.textContent = 'Instantiating WASM...';
           frame.src = url;
@@ -423,6 +427,8 @@ footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44
         }
 
         function reloadFrame() {
+          handshakeReady = false;
+          fixtureLoadStartedAt = Date.now();
           handshakePill.className = 'status-pill waiting';
           handshakeText.textContent = 'Reloading WASM...';
           currentStepIndex = 0;
@@ -519,10 +525,14 @@ footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44
             if (!doc) return;
             const root = doc.querySelector('#conformance-root[data-conformance-ready="true"]');
             if (root) {
+              handshakeReady = true;
               handshakePill.className = 'status-pill ready';
               handshakeText.textContent = patSelect.value === 'pin-otp'
                 ? 'Fixture Ready (#conformance-root)'
                 : 'WASM Ready (#conformance-root)';
+            } else if (!handshakeReady && Date.now() - fixtureLoadStartedAt > 12000) {
+              handshakePill.className = 'status-pill error';
+              handshakeText.textContent = 'WASM Load Failed / Timeout';
             }
           } catch(e) {
             setCrossOriginRestricted(true, e);
@@ -761,7 +771,10 @@ footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44
 
         // Parse initial URL query params
         const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('framework')) fwSelect.value = urlParams.get('framework');
+        const reqFw = urlParams.get('framework');
+        if (reqFw === 'leptos' || reqFw === 'dioxus' || reqFw === 'yew') {
+          fwSelect.value = reqFw;
+        }
         if (urlParams.get('pattern')) {
           const p = urlParams.get('pattern');
           if (p === 'dialog-modal' || p === 'dialog') patSelect.value = 'dialog';

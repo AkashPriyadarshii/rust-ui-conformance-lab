@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="Keyboard and screen-reader conformance runs for Rust WebAssembly UI: focus traps, ARIA state and axe WCAG 2.1 AA checked after every APG plan step." />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Rust UI Conformance Lab","description":"Declarative W3C APG and WCAG 2.1 AA conformance runs for Leptos, Dioxus and Yew WebAssembly components.","codeRepository":"https://github.com/AkashPriyadarshii/rust-ui-conformance-lab","license":"https://spdx.org/licenses/MIT.html OR https://spdx.org/licenses/Apache-2.0.html","programmingLanguage":["TypeScript","Rust"],"author":{"@type":"Person","@id":"https://akashpriyadarshi.is-a.dev/#person","name":"Akash Priyadarshi","url":"https://akashpriyadarshi.is-a.dev"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Rust UI Conformance Lab","description":"Declarative W3C APG and WCAG 2.1 AA conformance runs for Leptos, Dioxus and Yew WebAssembly components.","codeRepository":"https://github.com/AkashPriyadarshii/rust-ui-conformance-lab","license":["https://spdx.org/licenses/MIT.html","https://spdx.org/licenses/Apache-2.0.html"],"programmingLanguage":["TypeScript","Rust"],"author":{"@type":"Person","@id":"https://akashpriyadarshi.is-a.dev/#person","name":"Akash Priyadarshi","url":"https://akashpriyadarshi.is-a.dev"}}</script>
 <style>
 /* Hallmark v2.0.0 · direction: paper lab report · hierarchy by scale and rules · strict anti-AI-slop */
 @font-face{font-family:"Plex Sans";src:url("assets/fonts/plex-sans-var.woff2") format("woff2");font-weight:400 600;font-display:swap}
@@ -343,7 +343,7 @@ footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44
     <section id="quickstart" aria-labelledby="quickstart-h">
       <h2 id="quickstart-h">Run one plan</h2>
       <pre><code><span style="color:var(--ink-3)"># replay any declarative APG plan against any served WebAssembly component</span>
-npx rust-ui-conformance --plan corpus/dialog-modal.json --url http://localhost:8081
+npx rust-ui-conformance --pattern dialog-modal --url http://localhost:8081
 
 <span style="color:var(--ink-3)"># this report: 65/65 checks, 0 failures, chromium</span></code></pre>
       <p>The runner reads a JSON plan, executes its steps against the browser DOM, and asserts focus, ARIA state and axe violations after each one. You can test live WebAssembly fixtures directly in the <a href="playground/index.html">Interactive Playground</a>.</p>

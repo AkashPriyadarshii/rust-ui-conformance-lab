@@ -1,12 +1,20 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yew 0.21 APG Conformance Fixture</title>
-
+  
 <script type="module">
-import init, * as bindings from './conformance-fixture-yew-faca8ab2468780479f9ca566a3ddaa16259638241fb74597074382c2692a2251d773889ca0f85c772a821a250dccd73b.js';
-init('./conformance-fixture-yew-faca8ab2468780479f9ca566a3ddaa16259638241fb74597074382c2692a2251d773889ca0f85c772a821a250dccd73b_bg.wasm');
+import init, * as bindings from './conformance-fixture-yew-b732d0098846d38d.js';
+
+const wasm = await init({ module_or_path: './conformance-fixture-yew-6edcde8f25a5cf6a_bg.wasm' });
+
+
 window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
   <style>
@@ -66,11 +74,8 @@ window.wasmBindings = bindings;
       border-radius: 6px;
     }
   </style>
-
-<link rel="preload" href="./conformance-fixture-yew-faca8ab2468780479f9ca566a3ddaa16259638241fb74597074382c2692a2251d773889ca0f85c772a821a250dccd73b_bg.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" integrity="sha384--sqKskaHgEefnKVmo92qFiWWOCQft0WXB0OCwmkqIlHXc4icoPhcdyqCGiUNzNc7">
-<link rel="modulepreload" href="./conformance-fixture-yew-faca8ab2468780479f9ca566a3ddaa16259638241fb74597074382c2692a2251d773889ca0f85c772a821a250dccd73b.js" crossorigin="anonymous" integrity="sha384-6ccNufZPk5yYfi_ry0vQYx1debGmHHJQdz_LF2MsSm1J1BI_GkCTkyjf7m640-35"></head>
+<link rel="modulepreload" href="./conformance-fixture-yew-b732d0098846d38d.js" crossorigin="anonymous" integrity="sha384-olpOQfxz12eVmyWNzC6lXx7iZV2Fij2xtp5Tv3BR2AKJPollnkra14gWYuvFRA+0"><link rel="preload" href="./conformance-fixture-yew-6edcde8f25a5cf6a_bg.wasm" crossorigin="anonymous" integrity="sha384-K0pm7bTgbm0rDDqMhd9FiiN/x2OAuICD3NXRQ5Q0IbzInxl15UVHxWOKquMyG8yY" as="fetch" type="application/wasm"></head>
 <body>
   <div id="conformance-root"></div>
-
-
-</body></html>
+</body>
+</html>

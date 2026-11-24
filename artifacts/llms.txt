@@ -8,7 +8,7 @@ Last run: 65/65 checks passed, 0 failed. Engines configured: chromium. Run at 20
 
 - Author: Akash Priyadarshi (https://akashpriyadarshi.is-a.dev)
 - GitHub: https://github.com/AkashPriyadarshii/rust-ui-conformance-lab
-- Canonical Domain: https://akashpriyadarshi.is-a.dev
+- Canonical Domain: https://rust-ui-conformance.vercel.app
 - Live Site: https://rust-ui-conformance.vercel.app
 
 ## Navigation

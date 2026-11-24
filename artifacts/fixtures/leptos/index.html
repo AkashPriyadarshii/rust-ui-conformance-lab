@@ -1,12 +1,20 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Leptos 0.7 APG Conformance Fixture</title>
-
+  
 <script type="module">
-import init, * as bindings from './conformance-fixture-leptos-1db11ce4360d8717ee2eca9ce54e7f859005e8d2aebfad24074a0026a7ffe2cd080fe056615803cae9b208087da5e015.js';
-init('./conformance-fixture-leptos-1db11ce4360d8717ee2eca9ce54e7f859005e8d2aebfad24074a0026a7ffe2cd080fe056615803cae9b208087da5e015_bg.wasm');
+import init, * as bindings from './conformance-fixture-leptos-dda8610238509502.js';
+
+const wasm = await init({ module_or_path: './conformance-fixture-leptos-f3b18137e3947d44_bg.wasm' });
+
+
 window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
   <style>
@@ -66,11 +74,8 @@ window.wasmBindings = bindings;
       border-radius: 6px;
     }
   </style>
-
-<link rel="preload" href="./conformance-fixture-leptos-1db11ce4360d8717ee2eca9ce54e7f859005e8d2aebfad24074a0026a7ffe2cd080fe056615803cae9b208087da5e015_bg.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" integrity="sha384-HbEc5DYNhxfuLsqc5U5_hZAF6NKuv60kB0oAJqf_4s0ID-BWYVgDyumyCAh9peAV">
-<link rel="modulepreload" href="./conformance-fixture-leptos-1db11ce4360d8717ee2eca9ce54e7f859005e8d2aebfad24074a0026a7ffe2cd080fe056615803cae9b208087da5e015.js" crossorigin="anonymous" integrity="sha384-8EiKGSrl9_62oAAPcyqKemkqAja6FvDYXwQTP1MFlFUKHY9ouA1NKZYRstYO25DR"></head>
+<link rel="modulepreload" href="./conformance-fixture-leptos-dda8610238509502.js" crossorigin="anonymous" integrity="sha384-Na9sqWPje2u5agbt9sbeJbYSQAwGiLPCG5lszNo/VoEFwb8u1QwfXrBVYxgxXnak"><link rel="preload" href="./conformance-fixture-leptos-f3b18137e3947d44_bg.wasm" crossorigin="anonymous" integrity="sha384-TlFGhk57l7W/jPqgQ4ZL4cAMmajhmRQcsC8H1unE1VnAp8lIOvE9/xU2Gu4cmc3p" as="fetch" type="application/wasm"></head>
 <body>
   <div id="conformance-root"></div>
-
-
-</body></html>
+</body>
+</html>

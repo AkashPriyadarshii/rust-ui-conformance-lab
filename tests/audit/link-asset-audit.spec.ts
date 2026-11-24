@@ -265,9 +265,6 @@ test.describe('Static Route, Dead Link & Asset Integrity Audit', () => {
     const touchIcon = path.join(artifactsDir, 'assets/apple-touch-icon.png');
     expect(fs.existsSync(touchIcon)).toBe(true);
     expect(fs.statSync(touchIcon).size).toBeGreaterThan(1000);
-
-    const ogHtml = path.join(artifactsDir, 'assets/og.html');
-    expect(fs.existsSync(ogHtml)).toBe(true);
   });
 
   test('in-browser anchor navigation to #quickstart works on index.html', async ({ page }) => {

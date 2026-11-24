@@ -34,6 +34,7 @@ export function exportFixtureAssets(): void {
       continue;
     }
 
+    fs.rmSync(targetDir, { recursive: true, force: true });
     fs.mkdirSync(targetDir, { recursive: true });
 
     // Copy all compiled web assets recursively (index.html, *.js, *.wasm, snippets/, etc.)

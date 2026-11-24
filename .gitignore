@@ -30,6 +30,7 @@ artifacts/*.xml
 Cargo.lock
 pkg/
 *.wasm
+!artifacts/fixtures/**/*.wasm
 
 # Codegraph index
 .codegraph/

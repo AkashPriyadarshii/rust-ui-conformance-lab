@@ -277,6 +277,8 @@ footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44
           <b>Keyboard Controls:</b> <kbd>Tab</kbd> advance focus · <kbd>Shift</kbd>+<kbd>Tab</kbd> retreat · <kbd>Escape</kbd> dismiss · <kbd>ArrowRight (→)</kbd> / <kbd>ArrowLeft (←)</kbd> rove tabs · <kbd>0</kbd>–<kbd>9</kbd> input digit · <kbd>Backspace</kbd> delete
         </div>
 
+        <p id="fixture-note" style="display:none;margin-top:.8rem;font:400 12.5px/1.6 var(--mono);color:var(--ink-3)">PIN &amp; OTP replays a static HTML reference fixture (<code>tests/stubs/compliant-pin-otp.html</code>), not a framework WASM build. The framework selector does not apply.</p>
+
         <div style="margin-top:1.5rem">
           <h2 style="font-size:1.1rem;margin-bottom:.5rem">WASM Handshake Protocol</h2>
           <p style="font-size:14px;color:var(--ink-2)">Every fixture root exposes <code>#conformance-root[data-conformance-ready="true"]</code> once runtime memory is initialized and reactive closures are bound. The test runner observes this handshake before emitting keystrokes.</p>
@@ -333,6 +335,7 @@ footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44
         const urlDisplay = document.getElementById('viewport-url');
         const handshakePill = document.getElementById('handshake-pill');
         const handshakeText = document.getElementById('handshake-text');
+        const fixtureNote = document.getElementById('fixture-note');
         const warningBanner = document.getElementById('cross-origin-warning');
         const btnPlay = document.getElementById('btn-play');
         const btnStep = document.getElementById('btn-step');
@@ -408,6 +411,9 @@ footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44
 
         function loadFixture() {
           const url = getFixtureUrl();
+          const isPinOtp = patSelect.value === 'pin-otp';
+          if (fixtureNote) fixtureNote.style.display = isPinOtp ? 'block' : 'none';
+          fwSelect.disabled = isPinOtp;
           urlDisplay.textContent = url;
           handshakePill.className = 'status-pill waiting';
           handshakeText.textContent = 'Instantiating WASM...';
@@ -514,7 +520,9 @@ footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44
             const root = doc.querySelector('#conformance-root[data-conformance-ready="true"]');
             if (root) {
               handshakePill.className = 'status-pill ready';
-              handshakeText.textContent = 'WASM Ready (#conformance-root)';
+              handshakeText.textContent = patSelect.value === 'pin-otp'
+                ? 'Fixture Ready (#conformance-root)'
+                : 'WASM Ready (#conformance-root)';
             }
           } catch(e) {
             setCrossOriginRestricted(true, e);
@@ -776,7 +784,7 @@ footer a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44
 
   </main>
   <footer>
-    <span>Generated 2026-11-23</span>
+    <span>Generated 2026-11-24</span>
     <a href="https://github.com/AkashPriyadarshii/rust-ui-conformance-lab">github.com/AkashPriyadarshii/rust-ui-conformance-lab</a>
     <a href="https://akashpriyadarshi.is-a.dev">akashpriyadarshi.is-a.dev</a>
     <span>MIT OR Apache-2.0</span>

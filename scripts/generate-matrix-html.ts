@@ -114,6 +114,19 @@ const AUTHOR = 'https://akashpriyadarshi.is-a.dev';
 const SUMMARY = 'Declarative W3C APG and WCAG 2.1 AA conformance runs for Leptos, Dioxus and Yew WebAssembly components.';
 const DESC = 'Keyboard and screen-reader conformance runs for Rust WebAssembly UI: focus traps, ARIA state and axe WCAG 2.1 AA checked after every APG plan step.';
 
+// Patterns with a live WASM fixture and a replay sequence in the playground.
+// Keep in sync with APG_SEQUENCES in playgroundPage().
+const PLAYGROUND_PATTERNS: Record<string, string> = {
+  'dialog-modal': 'dialog',
+  'tabs-automatic': 'tabs',
+  'pin-otp': 'pin-otp',
+};
+
+const executedEngines = (summary: Matrix['summary']): string[] =>
+  summary.enginesExecuted && summary.enginesExecuted.length
+    ? summary.enginesExecuted
+    : summary.enginesConfigured;
+
 const escapeHtml = (value: string): string =>
   value
     .replace(/&/g, '&amp;')
@@ -415,13 +428,14 @@ ${opts.body}
 
 function runStrip(matrix: Matrix): string {
   const s = matrix.summary;
-  const engines = s.enginesConfigured.length ? s.enginesConfigured.join(', ') : 'none recorded';
+  const engines = executedEngines(s);
+  const engineLabel = engines.join(', ') || 'none recorded';
   const durationStr = s.durationMs ? `${(s.durationMs / 1000).toFixed(1)}s` : 'unrecorded';
   return `<dl class="run">
       <div><dt>Checks run</dt><dd>${s.totalChecks}<small>${Object.keys(matrix.patterns).filter((p) => (matrix.patterns[p]?.total ?? 0) > 0).length} patterns exercised</small></dd></div>
       <div><dt>Passed</dt><dd class="v-pass">${s.passed}<small>${fmt(s.passPercentage, '%')} of executed</small></dd></div>
       <div><dt>Failed</dt><dd class="${s.failed > 0 ? 'v-fail' : ''}">${s.failed}<small>${s.failed === 0 ? 'no failures in this run' : 'see pattern pages'}</small></dd></div>
-      <div><dt>Engines &amp; Time</dt><dd>${s.enginesConfigured.length}<small>${escapeHtml(engines)} · ${durationStr}</small></dd></div>
+      <div><dt>Engines &amp; Time</dt><dd>${engines.length}<small>${escapeHtml(engineLabel)} · ${durationStr}</small></dd></div>
     </dl>`;
 }
 
@@ -456,7 +470,7 @@ function coverageTable(matrix: Matrix): string {
 
   return `<div class="tablewrap">
       <table>
-        <caption>A “fixture” cell indicates a WebAssembly implementation exists in the crate. Click any pattern to inspect APG test sequences and launch in Playground.</caption>
+        <caption>A “fixture” cell indicates a WebAssembly implementation exists in the crate. Each pattern page lists its APG test sequences and run command.</caption>
         <thead>${head}</thead>
         <tbody>${rows}</tbody>
       </table>
@@ -468,7 +482,7 @@ function installSnippet(matrix: Matrix): string {
   return `<pre><code><span style="color:var(--ink-3)"># replay any declarative APG plan against any served WebAssembly component</span>
 npx rust-ui-conformance --plan corpus/dialog-modal.json --url http://localhost:8081
 
-<span style="color:var(--ink-3)"># this report: ${s.passed}/${s.totalChecks} checks, ${s.failed} failures, ${escapeHtml(s.enginesConfigured.join(', ') || 'no engine')}</span></code></pre>`;
+<span style="color:var(--ink-3)"># this report: ${s.passed}/${s.totalChecks} checks, ${s.failed} failures, ${escapeHtml(executedEngines(s).join(', ') || 'no engine')}</span></code></pre>`;
 }
 
 function indexPage(matrix: Matrix): string {
@@ -501,7 +515,7 @@ function indexPage(matrix: Matrix): string {
         <b>Source</b>
         <ul>
           <li>${escapeHtml(matrix.source)}</li>
-          <li>${s.totalChecks} checks from ${s.enginesConfigured.length} configured engine${s.enginesConfigured.length === 1 ? '' : 's'}</li>
+          <li>${s.totalChecks} checks across ${executedEngines(s).length} executed engine${executedEngines(s).length === 1 ? '' : 's'}</li>
           <li>${escapeHtml(runDate)} UTC</li>
         </ul>
         <b>Frameworks</b>
@@ -611,6 +625,8 @@ function playgroundPage(): string {
           <b>Keyboard Controls:</b> <kbd>Tab</kbd> advance focus · <kbd>Shift</kbd>+<kbd>Tab</kbd> retreat · <kbd>Escape</kbd> dismiss · <kbd>ArrowRight (→)</kbd> / <kbd>ArrowLeft (←)</kbd> rove tabs · <kbd>0</kbd>–<kbd>9</kbd> input digit · <kbd>Backspace</kbd> delete
         </div>
 
+        <p id="fixture-note" style="display:none;margin-top:.8rem;font:400 12.5px/1.6 var(--mono);color:var(--ink-3)">PIN &amp; OTP replays a static HTML reference fixture (<code>tests/stubs/compliant-pin-otp.html</code>), not a framework WASM build. The framework selector does not apply.</p>
+
         <div style="margin-top:1.5rem">
           <h2 style="font-size:1.1rem;margin-bottom:.5rem">WASM Handshake Protocol</h2>
           <p style="font-size:14px;color:var(--ink-2)">Every fixture root exposes <code>#conformance-root[data-conformance-ready="true"]</code> once runtime memory is initialized and reactive closures are bound. The test runner observes this handshake before emitting keystrokes.</p>
@@ -667,6 +683,7 @@ function playgroundPage(): string {
         const urlDisplay = document.getElementById('viewport-url');
         const handshakePill = document.getElementById('handshake-pill');
         const handshakeText = document.getElementById('handshake-text');
+        const fixtureNote = document.getElementById('fixture-note');
         const warningBanner = document.getElementById('cross-origin-warning');
         const btnPlay = document.getElementById('btn-play');
         const btnStep = document.getElementById('btn-step');
@@ -742,6 +759,9 @@ function playgroundPage(): string {
 
         function loadFixture() {
           const url = getFixtureUrl();
+          const isPinOtp = patSelect.value === 'pin-otp';
+          if (fixtureNote) fixtureNote.style.display = isPinOtp ? 'block' : 'none';
+          fwSelect.disabled = isPinOtp;
           urlDisplay.textContent = url;
           handshakePill.className = 'status-pill waiting';
           handshakeText.textContent = 'Instantiating WASM...';
@@ -848,7 +868,9 @@ function playgroundPage(): string {
             const root = doc.querySelector('#conformance-root[data-conformance-ready="true"]');
             if (root) {
               handshakePill.className = 'status-pill ready';
-              handshakeText.textContent = 'WASM Ready (#conformance-root)';
+              handshakeText.textContent = patSelect.value === 'pin-otp'
+                ? 'Fixture Ready (#conformance-root)'
+                : 'WASM Ready (#conformance-root)';
             }
           } catch(e) {
             setCrossOriginRestricted(true, e);
@@ -1335,6 +1357,8 @@ function benchmarksPage(matrix: Matrix, b: BenchmarkData): string {
 
 function methodPage(matrix: Matrix): string {
   const s = matrix.summary;
+  const engines = executedEngines(s);
+  const engineList = engines.length ? engines.join(', ') : 'none recorded';
   const body = `    <p class="dateline">Methodology &amp; Architecture</p>
     <h1>How accessibility conformance is measured</h1>
     <p class="lede">A test plan is declarative data. The runner executes it against a real browser, asserts what the W3C APG requires after every step, and publishes the Playwright results directly. Nothing is measured by hand.</p>
@@ -1364,10 +1388,11 @@ matrix.json    →  report, playground, benchmarks, badges</code></pre>
 
         <section aria-labelledby="multi-browser">
           <h2 id="multi-browser">Multi-Browser Parity</h2>
+          <p class="body-copy">This published report covers ${escapeHtml(engineList)}. The CI workflow additionally runs Firefox and WebKit, but those runs are not merged into the figures on this page.</p>
           <ul class="notes">
-            <li><b>Chromium (Blink)</b>: Primary baseline, runs full fixture suite and visual regression tests.</li>
-            <li><b>Firefox (Gecko)</b>: Gates CI with strict focus management and roving tabindex validation.</li>
-            <li><b>WebKit (Safari)</b>: Runs as a non-blocking gate. While WebKit passes on Linux runners, platform differences in macOS and Windows runners require special handling for native key events.</li>
+            <li><b>Chromium (Blink)</b>: Baseline for every number in this report; runs the full fixture suite and visual regression tests.</li>
+            <li><b>Firefox (Gecko)</b>: Blocking CI job on ubuntu-24.04, validating focus management and roving tabindex. Results are not merged into this artifact yet.</li>
+            <li><b>WebKit (Safari)</b>: Non-blocking CI job (<code>continue-on-error</code>). Platform differences in key events on macOS and Windows runners require special handling.</li>
           </ul>
         </section>
 
@@ -1394,9 +1419,9 @@ npm run bench                <span style="color:var(--ink-3)"># measures validat
           <li>${s.failed} failures</li>
           <li>${s.passPercentage}% pass rate</li>
         </ul>
-        <b>Configured Engines</b>
+        <b>Engines in this run</b>
         <ul>
-          ${s.enginesConfigured.map((e) => `<li>${escapeHtml(e)}</li>`).join('\n          ')}
+          ${engines.map((e) => `<li>${escapeHtml(e)}</li>`).join('\n          ')}
         </ul>
         <b>Repository</b>
         <ul><li><a href="${REPO}">${REPO.replace('https://', '')}</a></li></ul>
@@ -1440,10 +1465,24 @@ function patternPage(matrix: Matrix, id: string): string {
     ? p.wcagCriteria.map((c) => `<a href="https://www.w3.org/WAI/WCAG21/Understanding/">SC ${escapeHtml(c)}</a>`).join(', ')
     : 'not mapped';
 
-  // Map pattern id to playground query parameter
-  let playgroundPatternQuery = id;
-  if (id === 'dialog-modal') playgroundPatternQuery = 'dialog';
-  else if (id === 'tabs-automatic') playgroundPatternQuery = 'tabs';
+  const planExists = fs.existsSync(path.resolve(process.cwd(), 'corpus', `${id}.json`));
+  const specLabel = p.w3cSpec.includes('w3.org/WAI/ARIA/apg') ? 'W3C APG Spec ↗' : 'Reference ↗';
+  const specText = p.w3cSpec.replace('https://www.w3.org/WAI/ARIA/apg/patterns/', 'APG ');
+  const runBlock = planExists
+    ? `<pre><code>npx rust-ui-conformance --plan corpus/${escapeHtml(id)}.json \\
+  --url http://localhost:8081</code></pre>`
+    : '<p>No corpus plan is authored for this pattern yet, so there is nothing to replay.</p>';
+
+  // Only patterns with a live fixture and a playground sequence get the sandbox CTA.
+  const playgroundPatternQuery = PLAYGROUND_PATTERNS[id];
+  const playgroundCta = playgroundPatternQuery
+    ? `<a class="btn" href="../playground/index.html?pattern=${escapeHtml(playgroundPatternQuery)}">Open in Playground</a>`
+    : planExists
+      ? '<a class="btn" href="#run">Run this plan</a>'
+      : '';
+  const cta = [playgroundCta, `<a class="btn ghost" href="${escapeHtml(p.w3cSpec)}" target="_blank" rel="noopener">${specLabel}</a>`]
+    .filter(Boolean)
+    .join('\n      ');
 
   const body = `    <p class="back"><a href="../index.html">← All patterns</a></p>
     <p class="dateline">Pattern ${escapeHtml(id)}</p>
@@ -1451,8 +1490,7 @@ function patternPage(matrix: Matrix, id: string): string {
     <p class="lede">${p.total > 0 ? `${p.passed} of ${p.total} checks passed in the last run.` : 'This pattern is declared but has no executed checks yet.'} ${p.corpusCases.length} plan case${p.corpusCases.length === 1 ? '' : 's'} authored.</p>
 
     <div class="cta">
-      <a class="btn" href="../playground/index.html?pattern=${escapeHtml(playgroundPatternQuery)}">Open in Playground</a>
-      <a class="btn ghost" href="${escapeHtml(p.w3cSpec)}" target="_blank" rel="noopener">W3C APG Spec ↗</a>
+      ${cta}
     </div>
 
     <dl class="meta-list">
@@ -1470,9 +1508,8 @@ function patternPage(matrix: Matrix, id: string): string {
         </section>
         <section aria-labelledby="run">
           <h2 id="run">Run this plan</h2>
-          <pre><code>npx rust-ui-conformance --plan corpus/${escapeHtml(id)}.json \\
-  --url http://localhost:8081</code></pre>
-          <p>Specification: <a href="${p.w3cSpec}" rel="noopener">${escapeHtml(p.w3cSpec.replace('https://www.w3.org/WAI/ARIA/apg/patterns/', 'APG '))}</a>. WCAG criteria: ${wcag}</p>
+          ${runBlock}
+          <p>Specification: <a href="${p.w3cSpec}" rel="noopener">${escapeHtml(specText)}</a>. WCAG criteria: ${wcag}</p>
         </section>
       </div>
       <aside class="rail" aria-label="Fixtures">
@@ -1483,7 +1520,7 @@ function patternPage(matrix: Matrix, id: string): string {
             .join('\n          ')}
         </ul>
         <b>Corpus</b>
-        <ul><li>corpus/${escapeHtml(id)}.json</li></ul>
+        <ul><li>${planExists ? `corpus/${escapeHtml(id)}.json` : 'no plan authored'}</li></ul>
       </aside>
     </div>
 

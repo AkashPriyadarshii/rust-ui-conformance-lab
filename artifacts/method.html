@@ -251,10 +251,11 @@ matrix.json    →  report, playground, benchmarks, badges</code></pre>
 
         <section aria-labelledby="multi-browser">
           <h2 id="multi-browser">Multi-Browser Parity</h2>
+          <p class="body-copy">This published report covers chromium. The CI workflow additionally runs Firefox and WebKit, but those runs are not merged into the figures on this page.</p>
           <ul class="notes">
-            <li><b>Chromium (Blink)</b>: Primary baseline, runs full fixture suite and visual regression tests.</li>
-            <li><b>Firefox (Gecko)</b>: Gates CI with strict focus management and roving tabindex validation.</li>
-            <li><b>WebKit (Safari)</b>: Runs as a non-blocking gate. While WebKit passes on Linux runners, platform differences in macOS and Windows runners require special handling for native key events.</li>
+            <li><b>Chromium (Blink)</b>: Baseline for every number in this report; runs the full fixture suite and visual regression tests.</li>
+            <li><b>Firefox (Gecko)</b>: Blocking CI job on ubuntu-24.04, validating focus management and roving tabindex. Results are not merged into this artifact yet.</li>
+            <li><b>WebKit (Safari)</b>: Non-blocking CI job (<code>continue-on-error</code>). Platform differences in key events on macOS and Windows runners require special handling.</li>
           </ul>
         </section>
 
@@ -281,7 +282,7 @@ npm run bench                <span style="color:var(--ink-3)"># measures validat
           <li>0 failures</li>
           <li>100% pass rate</li>
         </ul>
-        <b>Configured Engines</b>
+        <b>Engines in this run</b>
         <ul>
           <li>chromium</li>
         </ul>
@@ -293,7 +294,7 @@ npm run bench                <span style="color:var(--ink-3)"># measures validat
     </div>
   </main>
   <footer>
-    <span>Generated 2026-11-23</span>
+    <span>Generated 2026-11-24</span>
     <a href="https://github.com/AkashPriyadarshii/rust-ui-conformance-lab">github.com/AkashPriyadarshii/rust-ui-conformance-lab</a>
     <a href="https://akashpriyadarshi.is-a.dev">akashpriyadarshi.is-a.dev</a>
     <span>MIT OR Apache-2.0</span>

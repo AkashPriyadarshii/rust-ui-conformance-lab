@@ -397,7 +397,7 @@ function page(opts: PageOptions): string {
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Rust UI Conformance Lab: keyboard conformance tests for Rust WebAssembly UI" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:creator" content="@Akash__ydv001" />
+<meta name="twitter:creator" content="@AkashPdarshii" />
 <meta name="twitter:image" content="${SITE}/assets/og.png" />
 <meta name="twitter:title" content="${escapeHtml(opts.title)}" />
 <meta name="twitter:description" content="${escapeHtml(opts.description)}" />
